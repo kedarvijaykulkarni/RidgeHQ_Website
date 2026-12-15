@@ -2,7 +2,7 @@
 title: "AI Copilot for Surf Schools: Role Checks, Confirmations and Real Undo"
 seoTitle: "AI Copilot for Surf Schools: Checks and Undo"
 updatedAt: "2026-12-15"
-description: "How RidgeHQ's AI Copilot helps surf schools move lesson groups and instructors when conditions change, with role checks, confirmations and undo where it is real."
+description: "How RidgeHQ's AI Copilot helps surf schools move lesson groups and instructors when conditions change, with role checks, confirmations and undo where real."
 slug: "ai-permission-gating-operations-surf-schools"
 canonical_url: "https://www.ridgehq.app/blog/ai-permission-gating-operations-surf-schools"
 tags: ["surf school software", "surf lesson scheduling", "ai copilot", "staff permissions", "ridgehq"]

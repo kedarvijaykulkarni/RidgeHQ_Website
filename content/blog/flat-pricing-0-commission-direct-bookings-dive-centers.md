@@ -1,7 +1,7 @@
 ---
 title: "Pricing Structure Built for Operational Scale and Direct Bookings"
 seoTitle: "Flat Pricing for Dive Center Direct Bookings"
-description: "Explore flat monthly pricing with 0% commission on direct bookings, offering scalable solutions for dive center operations, from small shops to multi-location groups."
+description: "Flat monthly pricing with 0% commission on direct bookings, for dive center operations from small shops to multi-location groups."
 slug: "flat-pricing-0-commission-direct-bookings-dive-centers"
 canonical_url: "https://www.ridgehq.app/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
 tags: ["dive-center-operations", "operational-efficiency", "saas-pricing", "dive-booking-software"]

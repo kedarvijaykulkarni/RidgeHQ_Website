@@ -1,7 +1,7 @@
 ---
 title: "Kitesurf School Booking System: Waivers, Kit, and Check-In in One Place"
 seoTitle: "Kitesurf School Waivers, Kit and Check-In"
-description: "How a kitesurf school online booking system can collect waivers and student weight at booking, track kites by size, and check students in, plus what is still on the roadmap."
+description: "How a kitesurf school booking system can collect waivers and student weight at booking, track kites by size and check students in, plus what's still planned."
 slug: "kitesurf-school-waivers-gear-check-in"
 canonical_url: "https://www.ridgehq.app/blog/kitesurf-school-waivers-gear-check-in"
 tags: ["kitesurf schools online booking system", "windsurfing and kitesurfing management software", "booking software for windsurfing and kitesurfing", "gear rental tracking", "waiver management", "ridgehq"]

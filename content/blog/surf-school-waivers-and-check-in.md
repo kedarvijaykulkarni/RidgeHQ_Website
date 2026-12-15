@@ -1,7 +1,7 @@
 ---
 title: "Surf School Waivers and Check-In: From Booking to the Beach"
 seoTitle: "Surf School Waivers and Check-In"
-description: "How surf school software can handle waivers and check-in: per-student e-signatures at booking, conditional health questions, QR self-check-in, and what is still on the roadmap."
+description: "How surf school software handles waivers and check-in: per-student e-signatures at booking, conditional health questions, QR self-check-in, and what's planned."
 slug: "surf-school-waivers-and-check-in"
 canonical_url: "https://www.ridgehq.app/blog/surf-school-waivers-and-check-in"
 tags: ["surf school software", "surf school booking software", "surf lesson scheduling", "waiver management", "check-in", "ridgehq"]

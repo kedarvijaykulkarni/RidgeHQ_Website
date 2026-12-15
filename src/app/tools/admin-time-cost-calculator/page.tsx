@@ -8,7 +8,7 @@ import { ToolRelatedSolutions } from "@/components/marketing/tools/ToolRelatedSo
 
 export const metadata = {
   ...pageSeo("/tools/admin-time-cost-calculator"),
-  title: "Admin Time Cost Calculator for Activity Businesses",
+  title: "Admin Time Cost Calculator for Operators",
   description:
     "Free admin time cost calculator: estimate the annual cost of manually re-keying bookings, waivers, and schedules across separate tools.",
 };

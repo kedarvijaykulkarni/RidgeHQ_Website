@@ -1,6 +1,6 @@
 ---
 title: "Instructor and Guide Scheduling at Scale"
-description: "Matching every booking to a qualified instructor or guide by hand doesn't scale past a handful of staff. Here's what actually breaks, and what a connected schedule changes."
+description: "Matching every booking to a qualified instructor or guide by hand stops scaling past a few staff. What breaks, and what a connected schedule changes."
 slug: "instructor-and-guide-scheduling-at-scale"
 canonical_url: "https://www.ridgehq.app/blog/instructor-and-guide-scheduling-at-scale"
 tags: ["operations", "staff scheduling", "instructor scheduling", "activity business software"]
