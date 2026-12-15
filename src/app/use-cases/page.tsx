@@ -10,7 +10,7 @@ export const metadata = {
   ...pageSeo("/use-cases"),
   title: "Operational Problems RidgeHQ Solves",
   description:
-    "Problem-first guides to specific operational headaches — instructor scheduling, gear coordination — and how RidgeHQ addresses each one, with an honest note on when it may not fit.",
+    "Problem-first guides to operational headaches like instructor scheduling and gear coordination: how RidgeHQ addresses each, and when it may not fit.",
 };
 
 export default function UseCasesIndexPage() {

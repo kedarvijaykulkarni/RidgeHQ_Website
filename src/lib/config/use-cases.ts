@@ -14,6 +14,10 @@
  */
 export interface UseCase {
   slug: string;
+  /** Optional search-result title; falls back to `title`. Keep it under 46 characters (the template adds " | RidgeHQ App"). */
+  metaTitle?: string;
+  /** Optional meta description (at most 160 characters) so the on-page hero tagline can stay longer. */
+  metaDescription?: string;
   /** ISO date — bump when this use case's content is meaningfully updated. Used as the sitemap <lastmod>. */
   lastUpdated: string;
   title: string;
@@ -32,7 +36,8 @@ export interface UseCase {
 export const useCases: UseCase[] = [
   {
     slug: "instructor-scheduling",
-    lastUpdated: "2026-10-06",
+    metaDescription: "Put instructors and guides on the sessions they run, with overlapping assignments refused and each participant's level on the roster, not a whiteboard.",
+    lastUpdated: "2026-12-15",
     title: "Instructor & Guide Scheduling",
     heroHeadline: "Assign instructors and guides in seconds, not a morning of messages.",
     heroTagline:
@@ -64,7 +69,8 @@ export const useCases: UseCase[] = [
   },
   {
     slug: "equipment-coordination",
-    lastUpdated: "2026-10-06",
+    metaDescription: "Rentals, lesson gear and tour equipment from one shared inventory, so a booking never reserves a boat, board or bike that's already out with someone else.",
+    lastUpdated: "2026-12-15",
     title: "Equipment & Gear Coordination",
     heroHeadline: "Know what gear is actually available, right now, before you promise it.",
     heroTagline:

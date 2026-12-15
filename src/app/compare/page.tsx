@@ -8,9 +8,9 @@ import { PageFaq } from "@/components/marketing/PageFaq";
 
 export const metadata = {
   ...pageSeo("/compare"),
-  title: "Compare RidgeHQ",
+  title: "Compare RidgeHQ to Your Current Tools",
   description:
-    "Honest comparisons between RidgeHQ and how activity businesses run today — by category, not by naming specific competitors, with strengths and limitations stated on both sides.",
+    "Honest, category-level comparisons between RidgeHQ and how activity businesses run today, with strengths and limitations stated on both sides.",
 };
 
 export default function ComparePage() {

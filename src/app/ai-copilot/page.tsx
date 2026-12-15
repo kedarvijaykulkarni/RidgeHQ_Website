@@ -11,8 +11,8 @@ import { PageFaq } from "@/components/marketing/PageFaq";
 
 export const metadata = {
   ...pageSeo("/ai-copilot"),
-  title: "AI Copilot",
-  description: "RidgeHQ's AI Copilot answers questions about today's sessions, trips, gear, waivers, and bookings, and can make scheduling changes you confirm first — inside the same permissions as your team.",
+  title: "AI Copilot for Activity Business Operations",
+  description: "RidgeHQ's AI Copilot answers questions about today's sessions, gear, waivers and bookings, and makes scheduling changes you confirm, within your team's roles.",
 };
 
 // Sourced from the Brain vault's Modules/AI-Copilot.md and MCP-Server.md

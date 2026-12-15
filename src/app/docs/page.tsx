@@ -10,7 +10,7 @@ export const metadata = {
   ...pageSeo("/docs"),
   title: "Connect Your AI Assistant (MCP)",
   description:
-    "Connect Claude, ChatGPT, or Claude Code to your RidgeHQ account over MCP. Requires a RidgeHQ account on the Grow or Scale plan. OAuth and personal access token setup, what the assistant can and can't do, and how changes are logged.",
+    "Connect Claude, ChatGPT or Claude Code to your RidgeHQ account over MCP (Grow or Scale plan): OAuth or token setup, what the assistant can do, and logging.",
 };
 
 const canDo = [

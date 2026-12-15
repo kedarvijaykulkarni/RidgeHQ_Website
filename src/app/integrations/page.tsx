@@ -8,9 +8,9 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/integrations"),
-  title: "Integrations",
+  title: "Integrations: Stripe, Booking Widget & More",
   description:
-    "What RidgeHQ connects to today — Stripe payments, your website's booking widget, marine weather, email, calendar feeds, and AI assistants — and what is still on the roadmap.",
+    "What RidgeHQ connects to today: Stripe payments, your website's booking widget, marine weather, email, calendar feeds and AI assistants, plus the roadmap.",
 };
 
 // Grouped explanation of the integration surfaces. Facts from the Brain

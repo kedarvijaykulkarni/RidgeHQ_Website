@@ -18,6 +18,10 @@ export interface Capability {
   id: string;
   title: string;
   slug: string;
+  /** Optional search-result title; falls back to `title`. Keep it under 46 characters (the template adds " | RidgeHQ App"). */
+  metaTitle?: string;
+  /** Optional meta description (at most 160 characters) so the on-page hero tagline can stay longer. */
+  metaDescription?: string;
   description: string;
   icon?: string;
   href: string;
@@ -41,7 +45,8 @@ export const platformCapabilities: Capability[] = [
     id: 'bookings',
     title: 'Online Bookings & POS',
     slug: 'bookings-pos',
-    lastUpdated: '2026-10-05',
+    metaDescription: 'Your website widget, front-desk register, phone bookings and agent referrals all write to one availability and one order, so no sale is re-entered later.',
+    lastUpdated: '2026-12-15',
     href: '/platform/bookings-pos',
     description: 'Sell without creating a second operation. Keep front-desk and online sales connected to the same operational context.',
     heroHeadline: 'One booking record, whichever way the sale comes in.',
@@ -109,7 +114,8 @@ export const platformCapabilities: Capability[] = [
     id: 'scheduling',
     title: 'Scheduling & Dispatch',
     slug: 'scheduling',
-    lastUpdated: '2026-10-06',
+    metaDescription: 'Sessions, instructors, boat trips, participants and local conditions on one weekly board, built from real bookings instead of a morning whiteboard.',
+    lastUpdated: '2026-12-15',
     href: '/platform/scheduling',
     description: "Plan with the full picture. See sessions, instructors, trips, and conditions together in one weekly planner.",
     heroHeadline: "The whole operating day in one planner.",
@@ -180,7 +186,8 @@ export const platformCapabilities: Capability[] = [
     id: 'resources',
     title: 'Gear & Fleet Management',
     slug: 'gear-rentals',
-    lastUpdated: '2026-10-06',
+    metaDescription: 'Rental gear by unit and size, boats and vehicles with inspections and paperwork, and rooms: one view of your physical inventory, so nothing is overpromised.',
+    lastUpdated: '2026-12-15',
     href: '/platform/gear-rentals',
     description: "Protect scarce resources. Know exactly what gear, boats, vehicles, and rooms are committed, out for service, or due an inspection.",
     heroHeadline: "Know what you can actually hand out — and what's due back.",
@@ -246,7 +253,8 @@ export const platformCapabilities: Capability[] = [
     id: 'staff',
     title: 'Staff Coordination',
     slug: 'staff',
-    lastUpdated: '2026-10-06',
+    metaDescription: 'Staff accounts, roles, assignments and fee rules live with the schedule, so who can do what, who works when and what each person is owed come from one record.',
+    lastUpdated: '2026-12-15',
     href: '/platform/staff',
     description: "Assign instructors and guides by role and activity, with overlap checks, clear permissions, and fee rules built in.",
     heroHeadline: "Put the right people on the day — and pay them correctly.",
@@ -314,7 +322,8 @@ export const platformCapabilities: Capability[] = [
     id: 'customers',
     title: 'Customer & Participant Profiles',
     slug: 'customers-participants',
-    lastUpdated: '2026-10-06',
+    metaDescription: 'Certifications, equipment sizes, gear needs, waivers, order history and credit on one record that every booking reuses, so check-in stops repeating questions.',
+    lastUpdated: '2026-12-15',
     href: '/platform/customers-participants',
     description: "Know the participant behind the booking. Keep certifications, sizes, waivers, history, and credits attached to one customer record.",
     heroHeadline: "Every participant's details, ready before they arrive.",
@@ -381,7 +390,8 @@ export const platformCapabilities: Capability[] = [
     id: 'payments',
     title: 'Payments & Reporting',
     slug: 'payments',
-    lastUpdated: '2026-10-06',
+    metaDescription: 'Payments, invoices, credit notes, partner commissions, staff fees and expenses come from the same orders, so the daily close, P&L and commission run all agree.',
+    lastUpdated: '2026-12-15',
     href: '/platform/payments',
     description: "Close the day with context. Payments, invoices, credit notes, staff fees, partner commissions, and reports in one ledger.",
     heroHeadline: "Close the day knowing the numbers are right.",

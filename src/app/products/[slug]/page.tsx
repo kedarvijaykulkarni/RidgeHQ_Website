@@ -42,8 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...pageSeo(`/products/${product.slug}`),
-    title: product.title,
-    description: product.heroTagline ?? product.description,
+    title: product.metaTitle ?? product.title,
+    description: product.metaDescription ?? product.heroTagline ?? product.description,
   };
 }
 

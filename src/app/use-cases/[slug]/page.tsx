@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...pageSeo(`/use-cases/${useCase.slug}`),
-    title: useCase.title,
-    description: useCase.heroTagline,
+    title: useCase.metaTitle ?? useCase.title,
+    description: useCase.metaDescription ?? useCase.heroTagline,
   };
 }
 

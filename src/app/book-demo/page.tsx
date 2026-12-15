@@ -6,8 +6,8 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/book-demo"),
-  title: "Book a Demo",
-  description: "Book a walkthrough of RidgeHQ mapped to how your activity business runs — bookings, the weekly planner, staff, gear, waivers, and payments — so you can judge whether it fits before committing.",
+  title: "Book a RidgeHQ Demo for Your Operation",
+  description: "Book a walkthrough of RidgeHQ mapped to how your activity business runs: bookings, the weekly planner, staff, gear, waivers and payments, before you commit.",
 };
 
 const covers = [
