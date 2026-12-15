@@ -153,6 +153,11 @@ describe("published blog post SEO", () => {
     }
   });
 
+  it("have a meta description of at most 160 characters", () => {
+    const long = published.filter((post) => post.excerpt.length > 160).map((post) => `${post.slug} (${post.excerpt.length})`);
+    expect(long).toEqual([]);
+  });
+
   // The post page renders the title as the only H1; a "# " line in the body
   // would add a second one.
   it("have no H1 heading in the Markdown body", () => {

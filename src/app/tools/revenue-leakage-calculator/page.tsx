@@ -4,7 +4,7 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/tools/revenue-leakage-calculator"),
-  title: "Revenue Leakage Calculator for Activity Businesses",
+  title: "Revenue Leakage Calculator for Operators",
   description:
     "Free revenue leakage calculator: estimate what missed charges, unbilled add-ons, and pricing errors cost your activity business per year.",
 };

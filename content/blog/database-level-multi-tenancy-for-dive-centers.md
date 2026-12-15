@@ -1,7 +1,7 @@
 ---
 title: "Database-Level Multi-Tenancy: How RidgeHQ Isolates Your Dive Center's Data"
 seoTitle: "Multi-Tenancy Data Isolation for Dive Centers"
-description: "How RidgeHQ uses PostgreSQL row-level security to keep each dive center's bookings, waivers, and staff data isolated, and why that matters when leaving spreadsheets."
+description: "How RidgeHQ uses PostgreSQL row-level security to keep each dive center's bookings, waivers and staff data isolated, and why it matters after spreadsheets."
 slug: "database-level-multi-tenancy-for-dive-centers"
 canonical_url: "https://www.ridgehq.app/blog/database-level-multi-tenancy-for-dive-centers"
 tags: ["operations management", "data integrity", "b2b saas", "dive center software", "data security"]

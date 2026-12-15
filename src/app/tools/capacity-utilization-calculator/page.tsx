@@ -4,7 +4,7 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/tools/capacity-utilization-calculator"),
-  title: "Capacity Utilization Calculator for Rental Fleets",
+  title: "Capacity Utilization Calculator for Fleets",
   description:
     "Free capacity utilization calculator: estimate what share of your boats, bikes, rooms, or gear inventory's available time is actually booked.",
 };

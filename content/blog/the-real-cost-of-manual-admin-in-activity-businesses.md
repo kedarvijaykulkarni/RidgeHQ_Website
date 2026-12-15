@@ -1,7 +1,7 @@
 ---
 title: "The Real Cost of Manual Admin in Activity Businesses"
 seoTitle: "Cost of Manual Admin in Activity Businesses"
-description: "Re-keying bookings, waivers, and schedules across separate tools has a real annual cost. Here's how to estimate it for your own operation, and what a connected system changes."
+description: "Re-keying bookings, waivers and schedules across separate tools has a real annual cost. How to estimate it, and what a connected system changes."
 slug: "the-real-cost-of-manual-admin-in-activity-businesses"
 canonical_url: "https://www.ridgehq.app/blog/the-real-cost-of-manual-admin-in-activity-businesses"
 tags: ["business economics", "operational efficiency", "activity business software", "admin cost"]

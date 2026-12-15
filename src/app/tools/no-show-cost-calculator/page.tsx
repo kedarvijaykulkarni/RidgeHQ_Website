@@ -8,7 +8,7 @@ import { ToolRelatedSolutions } from "@/components/marketing/tools/ToolRelatedSo
 
 export const metadata = {
   ...pageSeo("/tools/no-show-cost-calculator"),
-  title: "No-Show Cost Calculator for Activity Businesses",
+  title: "No-Show Cost Calculator for Activity Operators",
   description:
     "Free no-show cost calculator: estimate what no-shows cost your activity business per year, from your own booking volume and no-show rate.",
 };

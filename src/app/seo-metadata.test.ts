@@ -52,6 +52,14 @@ describe("search metadata", () => {
     expect(long).toEqual([]);
   });
 
+  it("keeps full titles within 60 characters", () => {
+    const long = pages
+      .map((p) => ({ path: p.path, length: `${p.title} | RidgeHQ App`.length }))
+      .filter((p) => p.length > 60)
+      .map((p) => `${p.path} (${p.length})`);
+    expect(long).toEqual([]);
+  });
+
   it("puts the target keyword in the title and description", () => {
     const missing = pages
       .filter((p) => {

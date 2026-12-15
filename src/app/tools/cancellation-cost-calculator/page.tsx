@@ -4,7 +4,7 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/tools/cancellation-cost-calculator"),
-  title: "Cancellation Cost Calculator for Activity Businesses",
+  title: "Cancellation Cost Calculator for Operators",
   description:
     "Free cancellation cost calculator: estimate what late cancellations cost your activity business per year, after the slots you manage to rebook.",
 };
