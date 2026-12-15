@@ -17,11 +17,11 @@ video:
   durationSeconds: 67
 ---
 
-_RidgeHQ's AI copilot is built into the operational core of the platform, not bolted on beside it. It reads your live operation, makes scheduling changes through the same rules your staff work under, and asks before it does anything that matters._
+_RidgeHQ's [AI copilot](/ai-copilot) is built into the operational core of the platform, not bolted on beside it. It reads your live operation, makes [scheduling](/platform/scheduling) changes through the same rules your staff work under, and asks before it does anything that matters._
 
 ## Why Spreadsheets Break Down at a Dive Center
 
-Running a dive center means coordinating far more than dive slots. A single trip touches the boat, the instructors, the participants' gear sizes, the booking and its payment, and sometimes a partner who sent the customer. Spreadsheets and legacy booking tools hold each of those in a different place, so every change means cross-checking several screens by hand—and every manual cross-check is a chance to miss something.
+Running a [dive center](/solutions/dive-centers) means coordinating far more than dive slots. A single trip touches the boat, the instructors, the participants' gear sizes, the booking and its payment, and sometimes a partner who sent the customer. Spreadsheets and legacy booking tools hold each of those in a different place, so every change means cross-checking several screens by hand—and every manual cross-check is a chance to miss something.
 
 RidgeHQ starts from a connected operational core. The Event Planner, bookings, POS, staff, catalog, gear rental, accommodation, and partner commissions all live in one system with real, tested business logic. The AI copilot sits on top of that core, which is what makes it useful rather than decorative.
 
@@ -41,7 +41,7 @@ Much of a manager's morning is lookups. The copilot answers them from current re
 - **Availability and bookings:** open capacity on sessions, and the bookings behind them.
 - **Gear:** availability by type and size, and what each diver needs.
 - **Conditions:** weather and marine conditions for a dive site, checked against your per-activity thresholds.
-- **Waivers:** a trip's waiver compliance, so staff can see who still needs to sign before departure.
+- **Waivers:** a trip's [waiver](/products/waiver-app) compliance, so staff can see who still needs to sign before departure.
 - **Patterns over time:** operational insights from your own booking history, such as quieter days of the week, the spread of start times, or a vessel used less than the rest of the fleet—only when there is enough data to say so.
 
 Read-only questions change nothing, so they run without a confirm step.

@@ -19,15 +19,15 @@ Moving critical business functions—scheduling, bookings, the POS, staff manage
 
 Spreadsheets have no enforced boundaries at all. A shared link, a copied tab, or a forwarded file can put customer records in the wrong hands. Many SaaS platforms do better, but they enforce separation only at the application layer: every query in the code has to remember to filter by the right business. That works until one query forgets. A single missed filter in a report or an export is enough for one business's data to appear in another's view.
 
-As more of your operation lives in one system—accommodation, gear rental, partner commissions, waivers—the cost of a separation failure grows with it.
+As more of your operation lives in one system—accommodation, gear rental, partner commissions, [waivers](/products/waiver-app)—the cost of a separation failure grows with it.
 
 ## Implementing Multi-Tenancy at the Database Layer
 
-RidgeHQ enforces multi-tenancy with PostgreSQL row-level security (RLS). Every business-owned row carries its business identifier, and the database applies a policy to every query so that a request on behalf of one business only ever reads or writes that business's rows. The filter is applied by the database engine, not left to each query in the application code.
+RidgeHQ enforces multi-tenancy with PostgreSQL [row-level security](/security) (RLS). Every business-owned row carries its business identifier, and the database applies a policy to every query so that a request on behalf of one business only ever reads or writes that business's rows. The filter is applied by the database engine, not left to each query in the application code.
 
 In production, row-level security has been enforced since 30 September 2026. The API, background worker, and web app connect to the database as dedicated application roles rather than as the database owner, so the policies cannot be silently bypassed. The API also logs a warning at startup if it is ever pointed at a role that could bypass row-level security, which makes a misconfiguration visible instead of silent.
 
-For a dive center operator, the practical difference is where the protection lives. With application-only separation, safety depends on every line of code being right. With database-level isolation, the application code and the database both have to agree before any data is returned.
+For a [dive center](/solutions/dive-centers) operator, the practical difference is where the protection lives. With application-only separation, safety depends on every line of code being right. With database-level isolation, the application code and the database both have to agree before any data is returned.
 
 ## Isolation Across Every Core Function
 
@@ -35,7 +35,7 @@ This separation is not limited to one module. The same row-level policies cover 
 
 Waivers are a good example of why this matters. Each participant's signed waiver—including any answers to medical or conditional questions—is stored against that participant and protected by the same database-level isolation as the booking it belongs to.
 
-Isolation between businesses works alongside isolation within your business. Role-based staff permissions, enforced on the server, decide what each member of your team can see and change: an instructor doesn't need the same access as the owner, and revenue visibility is controlled by role.
+Isolation between businesses works alongside isolation within your business. [Role-based staff permissions](/platform/staff), enforced on the server, decide what each member of your team can see and change: an instructor doesn't need the same access as the owner, and revenue visibility is controlled by role.
 
 ## Keeping AI Inside the Same Boundary
 

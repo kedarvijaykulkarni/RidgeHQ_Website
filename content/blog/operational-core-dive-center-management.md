@@ -11,15 +11,15 @@ pillar: "Operations"
 draft: false
 ---
 
-_Dive shop operations should not require patchwork systems. RidgeHQ provides a fully integrated operational core, handling everything from scheduling and POS to gear rental and accommodation._
+_Dive shop operations should not require patchwork systems. RidgeHQ provides a fully integrated operational core, handling everything from [scheduling](/platform/scheduling) and POS to [gear](/platform/gear-rentals) rental and accommodation._
 
 ## The Problem with Disparate Systems
 
-Many dive centers operate using a combination of tools: a spreadsheet for tracking bookings, a dedicated website tool for reservations, another piece of software for staff payroll, and manual processes for logging gear sign-outs.
+Many [dive centers](/solutions/dive-centers) operate using a combination of tools: a spreadsheet for tracking bookings, a dedicated website tool for reservations, another piece of software for staff payroll, and manual processes for logging gear sign-outs.
 
 This fragmentation introduces systemic risk. Data becomes siloed, reconciliation is time-intensive, and any critical operational data point—like a payment status or a reservation change—exists in multiple places, requiring human intervention to harmonize.
 
-This approach severely restricts scalability and efficiency. It means that core business logic, such as deducting a booked dive session from available staff capacity or linking a gear rental directly to a specific participant's waiver status, is managed manually, introducing points of failure and unnecessary administrative overhead.
+This approach severely restricts scalability and efficiency. It means that core business logic, such as deducting a booked dive session from available staff capacity or linking a gear rental directly to a specific participant's [waiver](/products/waiver-app) status, is managed manually, introducing points of failure and unnecessary administrative overhead.
 
 Effective operational management requires not just a collection of features, but a unified data model that allows processes to flow logically and reliably from booking to final settlement.
 

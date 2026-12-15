@@ -11,11 +11,11 @@ pillar: "Technology"
 draft: false
 ---
 
-_Bookings change all the time. Your financial records shouldn't silently change with them. RidgeHQ treats a paid order as immutable and records every change as a credit note, so the history of each booking stays verifiable._
+_Bookings change all the time. Your financial records shouldn't silently change with them. RidgeHQ treats a paid order as immutable and records every change as a [credit note](/platform/payments), so the history of each [booking](/platform/bookings-pos) stays verifiable._
 
 ## The Problem with Overwriting Records
 
-Dive center revenue comes from many directions: fun dives, courses, gear rental, accommodation, retail at the front desk, and bookings that arrive through partners. Every one of those can change after it is paid—a reschedule, a cancellation, an added participant, a downgrade from a package.
+[Dive center](/solutions/dive-centers) revenue comes from many directions: fun dives, courses, gear rental, accommodation, retail at the front desk, and bookings that arrive through partners. Every one of those can change after it is paid—a reschedule, a cancellation, an added participant, a downgrade from a package.
 
 In a spreadsheet or a basic booking tool, the easy way to handle a change is to edit the original record. That's also the problem. Once the original amount is overwritten, there is no reliable way to show what was sold, what changed, and when. End-of-day cash doesn't match the bookings list, partner commissions are calculated against numbers that have moved, and month-end reconciliation turns into detective work.
 
