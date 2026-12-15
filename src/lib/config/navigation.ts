@@ -238,7 +238,7 @@ export const footerNav = {
     { title: 'Press', href: '/press' },
     { title: 'Contact', href: '/contact' },
     { title: 'Design Partners', href: '/design-partners' },
-    { title: 'Resources', href: '/resources' },
+    { title: 'Blog & Guides', href: '/blog' },
     { title: 'Free Calculators', href: '/tools' },
     { title: 'Use Cases', href: '/use-cases' },
     { title: 'Compare', href: '/compare' },

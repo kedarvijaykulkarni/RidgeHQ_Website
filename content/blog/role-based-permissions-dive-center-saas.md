@@ -11,11 +11,11 @@ pillar: "Technology"
 draft: false
 ---
 
-_Effective staff permissions are crucial for operational integrity and data security. RidgeHQ's built-in roles make sure every team member works with the platform only to the extent their job requires, and the rules are enforced on the server, not just hidden in the menu._
+_Effective staff [permissions](/platform/staff) are crucial for operational integrity and data security. RidgeHQ's built-in roles make sure every team member works with the platform only to the extent their job requires, and the rules are enforced on the server, not just hidden in the menu._
 
 ## Why Role-Based Access Control Matters for Dive Operations
 
-As a dive center grows, so does its team: instructors, divemasters, boat pilots, assistants, front-desk and admin staff, and managers. Each of these jobs needs different data and different powers in the system.
+As a [dive center](/solutions/dive-centers) grows, so does its team: instructors, divemasters, boat pilots, assistants, front-desk and admin staff, and managers. Each of these jobs needs different data and different powers in the system.
 
 Without formal role-based access control, the default is often to give everyone the same login or the same access. That creates real risk. Someone who only needs to see today's roster shouldn't be able to change company settings, edit staff records, or browse revenue reports. Over-permissioning invites accidental changes and leaves the owner manually policing who touched what.
 
@@ -49,7 +49,7 @@ They also work together with order immutability. A paid order is never edited in
 
 ## AI Is Governed by the Same Roles
 
-The AI Copilot doesn't get extra powers. Every AI tool declares a minimum role, and that role is checked before the tool runs. If the user's role is too low, the action doesn't happen. For medium- and high-risk actions—such as assigning or unassigning a participant or rescheduling a session—the copilot also requires an explicit confirmation before anything changes.
+The [AI Copilot](/ai-copilot) doesn't get extra powers. Every AI tool declares a minimum role, and that role is checked before the tool runs. If the user's role is too low, the action doesn't happen. For medium- and high-risk actions—such as assigning or unassigning a participant or rescheduling a session—the copilot also requires an explicit confirmation before anything changes.
 
 The same applies to outside AI assistants connected over MCP. Access tokens are tied to a staff member, hashed, revocable, and capped at Manager-level permissions.
 

@@ -125,7 +125,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   // /case-studies is noindex while caseStudies is empty (see its page.tsx) —
-  // kept out of the sitemap the same way /resources is, and included
+  // kept out of the sitemap the same way /thank-you is, and included
   // automatically the moment a real entry is added, no further code change.
   const caseStudyRoutes =
     caseStudies.length > 0

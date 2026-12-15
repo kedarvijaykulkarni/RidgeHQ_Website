@@ -11,7 +11,7 @@ pillar: "Business Economics"
 draft: false
 ---
 
-_RidgeHQ provides clear, transparent pricing tiers designed for growing dive centers, eliminating hidden commissions while supporting operational complexity from basic booking to multi-location management._
+_RidgeHQ provides clear, transparent pricing tiers designed for growing [dive centers](/solutions/dive-centers), eliminating hidden commissions while supporting operational complexity from basic [booking](/platform/bookings-pos) to multi-location management._
 
 ## The Operational Drag of Legacy Pricing Models
 
@@ -31,7 +31,7 @@ As the center grows, requiring staff workflows, gear inventory management, and m
 
 ## The Value of Flat Fees: From Staffing to Multi-Location Support
 
-The highest level of operational complexity—such as multi-location management, centralized booking, and extensive staff permissions—is addressed in the 'Scale' tier. However, these expanded operational capabilities are delivered with the same core benefit: flat monthly pricing and zero commission on direct bookings.
+The highest level of operational complexity—such as multi-location management, centralized booking, and extensive staff permissions—is addressed in the 'Scale' tier. However, these expanded operational capabilities are delivered with the same core benefit: flat monthly pricing and [zero commission](/pricing) on direct bookings.
 
 This stability is invaluable. Running multiple locations means managing diverse staff permissions, varied equipment catalogs, and interconnected operational processes. Instead of facing proportional cost increases tied to the sheer number of transactions, operators secure a stable operational cost that covers the entire scope of activity.
 

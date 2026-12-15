@@ -118,7 +118,7 @@ describe("sitemap", () => {
 
   // Deliberately kept out of the sitemap — each is `robots: { index: false }`
   // in its page.tsx. /case-studies only while caseStudies is empty.
-  const NOINDEX_ROUTES = ["/resources", "/thank-you", ...(caseStudies.length === 0 ? ["/case-studies"] : [])];
+  const NOINDEX_ROUTES = ["/thank-you", ...(caseStudies.length === 0 ? ["/case-studies"] : [])];
 
   it("lists every static page route, except deliberately noindexed ones", () => {
     const missing = staticPageRoutes().filter(

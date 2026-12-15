@@ -29,6 +29,12 @@ export interface BlogPost {
   updatedAt?: string;
   /** RidgeHQ Academy topic pillar (Phase 6 of the AI-discoverability initiative). */
   pillar: BlogPillar;
+  /**
+   * Industry (`/solutions/<slug>`) pages this post belongs to; each of those
+   * pages lists it under "Guides". From the optional `industries` frontmatter
+   * list, otherwise from the post's own links to `/solutions/<slug>`.
+   */
+  industries: string[];
   readingTime: string;
   /**
    * When true, the post is hidden from the blog index, its route, and the
@@ -46,6 +52,12 @@ export interface BlogPost {
 }
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
+
+/** Unique `/solutions/<slug>` targets of the Markdown links in a post body, in order. */
+function linkedIndustries(content: string): string[] {
+  const slugs = [...content.matchAll(/\]\((?:https:\/\/www\.ridgehq\.app)?\/solutions\/([a-z0-9-]+)\/?(?:#[^)]*)?\)/g)].map((m) => m[1]);
+  return [...new Set(slugs)];
+}
 
 const WORDS_PER_MINUTE = 225;
 
@@ -86,6 +98,12 @@ function loadBlogPosts(): BlogPost[] {
     if (!excerpt) missing.push("excerpt (or description)");
     if (!publishedAt) missing.push("publishedAt (or date)");
     if (!data.pillar) missing.push("pillar");
+    if (
+      data.industries !== undefined &&
+      !(Array.isArray(data.industries) && data.industries.every((i: unknown) => typeof i === "string"))
+    ) {
+      missing.push("industries (as a list of /solutions slugs)");
+    }
     if (data.seoTitle !== undefined && typeof data.seoTitle !== "string") {
       missing.push("seoTitle (as a string)");
     }
@@ -123,6 +141,7 @@ function loadBlogPosts(): BlogPost[] {
       publishedAt: String(publishedAt).slice(0, 10),
       updatedAt: data.updatedAt ? String(data.updatedAt).slice(0, 10) : undefined,
       pillar: data.pillar as BlogPillar,
+      industries: data.industries ?? linkedIndustries(content),
       readingTime: computeReadingTime(content),
       draft: data.draft ?? false,
       video: data.video && !videoPending
@@ -146,3 +165,8 @@ export const blogPosts: BlogPost[] = loadBlogPosts();
 export const visibleBlogPosts: BlogPost[] = blogPosts.filter(
   (post) => process.env.NODE_ENV === "development" || !post.draft,
 );
+
+/** Visible posts for one industry page, newest first. */
+export function postsForIndustry(industrySlug: string): BlogPost[] {
+  return visibleBlogPosts.filter((post) => post.industries.includes(industrySlug));
+}

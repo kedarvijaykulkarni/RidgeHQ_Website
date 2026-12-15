@@ -15,6 +15,8 @@ import { useCases } from "@/lib/config/use-cases";
 import { tools } from "@/lib/config/tools";
 import { comparisons } from "@/lib/config/comparisons";
 import { platformCapabilities } from "@/lib/config/platform";
+import { postsForIndustry } from "@/lib/config/blog";
+import { BlogCard } from "@/components/blog/BlogCard";
 
 const DEFAULT_FEATURE_IMAGES = [
   "/images/product/bookings.webp",
@@ -265,6 +267,22 @@ export default async function VerticalPage({ params }: { params: Promise<{ slug:
               <p className="text-ink-secondary max-w-2xl mx-auto">How RidgeHQ handles {vertical.name.toLowerCase()} edge cases.</p>
             </div>
             <FAQAccordion items={vertical.faqs} />
+          </Container>
+        </Section>
+      )}
+
+      {/* Guides: blog posts about this industry, so every industry page links to its posts */}
+      {postsForIndustry(vertical.slug).length > 0 && (
+        <Section className="border-t border-border">
+          <Container>
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold text-ink">Guides for {vertical.name.toLowerCase()}</h2>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {postsForIndustry(vertical.slug).slice(0, 6).map((post) => (
+                <BlogCard key={post.slug} post={post} />
+              ))}
+            </div>
           </Container>
         </Section>
       )}

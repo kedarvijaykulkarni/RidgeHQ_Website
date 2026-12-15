@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      // /thank-you, /resources, and /case-studies (while it has no real
+      // /thank-you and /case-studies (while it has no real
       // entries) are crawlable so Google can see their `noindex` meta tag;
       // they are kept out of the index that way.
       // /api/public/* (product/industries/features/pricing JSON) is

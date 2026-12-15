@@ -17,11 +17,11 @@ video:
   durationSeconds: 70
 ---
 
-_Dive centers need waivers that are part of the booking, not a stack of forms filed next to it. RidgeHQ builds waiver capture, medical questionnaires, roster checks, and check-in into the same system that runs the day, and is plain about the one piece still on the roadmap._
+_Dive centers need [waivers](/products/waiver-app) that are part of the [booking](/platform/bookings-pos), not a stack of forms filed next to it. RidgeHQ builds waiver capture, medical questionnaires, roster checks, and check-in into the same system that runs the day, and is plain about the one piece still on the roadmap._
 
 ## Why Waivers Belong Inside the Booking
 
-The waiver of liability is a core operational function for any dive center. When it lives on paper, in a separate form tool, or in a spreadsheet, staff end up cross-referencing sign-up sheets against bookings and the boat roster on the morning of the dive. That is slow, and it is where mistakes happen: a diver who never signed, a form attached to the wrong booking, a medical declaration nobody can find.
+The waiver of liability is a core operational function for any [dive center](/solutions/dive-centers). When it lives on paper, in a separate form tool, or in a spreadsheet, staff end up cross-referencing sign-up sheets against bookings and the boat roster on the morning of the dive. That is slow, and it is where mistakes happen: a diver who never signed, a form attached to the wrong booking, a medical declaration nobody can find.
 
 Many operations platforms treat waivers as a separately priced, metered add-on, which means another integration, another monthly line item, and another place where data can drift out of sync. RidgeHQ takes the opposite approach. Waivers are a built-in part of the platform, enforced inside the booking flow and protected by the same per-business data isolation as every other record.
 
@@ -67,7 +67,7 @@ Until that ships, participants sign during booking checkout, by renewal link, or
 
 ## One System of Record
 
-Waivers connect to the rest of RidgeHQ: core scheduling in the Event Planner, bookings and the POS, trip rosters, and staff permissions. Role-based permissions control who can create and edit templates, override a roster block, or see medical answers, and per-business data isolation keeps every center's records separate at the database level. The result is one source of truth for bookings, scheduling, and participant compliance, instead of a form tool you have to reconcile by hand.
+Waivers connect to the rest of RidgeHQ: core [scheduling](/platform/scheduling) in the Event Planner, bookings and the POS, trip rosters, and staff permissions. Role-based permissions control who can create and edit templates, override a roster block, or see medical answers, and per-business data isolation keeps every center's records separate at the database level. The result is one source of truth for bookings, scheduling, and participant compliance, instead of a form tool you have to reconcile by hand.
 
 ## Key takeaways
 

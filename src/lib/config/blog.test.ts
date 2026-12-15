@@ -169,3 +169,71 @@ describe("published blog post SEO", () => {
     }
   });
 });
+
+describe("loadBlogPosts industries", () => {
+  function loadWith(extraFrontmatter: string[], body: string) {
+    const raw = [
+      "---",
+      'title: "Test Post"',
+      'excerpt: "A test post."',
+      'publishedAt: "2026-01-01"',
+      'pillar: "Operations"',
+      ...extraFrontmatter,
+      "---",
+      body,
+    ].join("\n");
+    jest.resetModules();
+    jest.doMock("node:fs", () => ({
+      readdirSync: () => ["test-post.md"],
+      readFileSync: () => raw,
+    }));
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require("./blog");
+  }
+
+  afterEach(() => {
+    jest.dontMock("node:fs");
+  });
+
+  it("derives industries from links to /solutions pages, relative or absolute, once each", () => {
+    const { blogPosts, postsForIndustry } = loadWith(
+      [],
+      "See [dive centers](/solutions/dive-centers) and [resorts](https://www.ridgehq.app/solutions/dive-resorts#faq). Again: [dive](/solutions/dive-centers/).",
+    );
+    expect(blogPosts[0].industries).toEqual(["dive-centers", "dive-resorts"]);
+    expect(postsForIndustry("dive-resorts").map((p: { slug: string }) => p.slug)).toEqual(["test-post"]);
+    expect(postsForIndustry("ski-schools")).toEqual([]);
+  });
+
+  it("uses the industries frontmatter list when present", () => {
+    const { blogPosts } = loadWith(["industries:", "  - ski-schools"], "Links [here](/solutions/dive-centers).");
+    expect(blogPosts[0].industries).toEqual(["ski-schools"]);
+  });
+
+  it("throws when industries is not a list of strings", () => {
+    expect(() => loadWith(['industries: "ski-schools"'], "Body.")).toThrow(/industries/);
+  });
+});
+
+describe("published blog post industries", () => {
+  it("only name industries that have a /solutions page", () => {
+    jest.resetModules();
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const { blogPosts } = require("./blog") as typeof import("./blog");
+    const { verticals } = require("./verticals") as typeof import("./verticals");
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    const known = new Set(verticals.map((v) => v.slug));
+    const unknown = blogPosts.flatMap((p) => p.industries.filter((i) => !known.has(i)).map((i) => `${p.slug}: ${i}`));
+    expect(unknown).toEqual([]);
+  });
+
+  it("put at least one post on most industry pages", () => {
+    jest.resetModules();
+    /* eslint-disable @typescript-eslint/no-require-imports */
+    const { postsForIndustry } = require("./blog") as typeof import("./blog");
+    const { verticals } = require("./verticals") as typeof import("./verticals");
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    const withPosts = verticals.filter((v) => postsForIndustry(v.slug).length > 0).length;
+    expect(withPosts).toBeGreaterThanOrEqual(11);
+  });
+});

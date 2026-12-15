@@ -34,6 +34,8 @@ const nextConfig: NextConfig = {
       { source: "/demo", destination: "/book-demo", permanent: true },
       { source: "/llm.txt", destination: "/llms.txt", permanent: true },
       { source: "/mcp", destination: "/docs", permanent: true },
+      // /resources was a noindexed "coming soon" placeholder; the guides live on /blog.
+      { source: "/resources", destination: "/blog", permanent: true },
       // Blog consolidation (2026-10-09): near-duplicate posts merged into one
       // canonical post per topic. See src/lib/config/blog-redirects.ts.
       ...BLOG_REDIRECTS.map(([from, to]) => ({
