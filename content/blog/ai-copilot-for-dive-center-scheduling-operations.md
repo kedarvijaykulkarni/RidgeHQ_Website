@@ -1,11 +1,12 @@
 ---
 title: "AI Copilot for Dive Center Scheduling and Operations"
+seoTitle: "AI Copilot for Dive Center Scheduling"
 description: "How RidgeHQ's AI copilot handles dive center scheduling and daily reads inside the operational core, with role gating, confirm steps, and a full audit trail."
 slug: "ai-copilot-for-dive-center-scheduling-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-copilot-for-dive-center-scheduling-operations"
 tags: ["dive center operations", "scheduling software", "ai copilot", "dive logistics", "operational management"]
 date: "2026-09-13"
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-15"
 pillar: "Technology"
 draft: false
 video:
@@ -15,8 +16,6 @@ video:
   uploadDate: "2026-10-06T19:42:59-07:00"
   durationSeconds: 67
 ---
-
-# AI Copilot for Dive Center Scheduling and Operations
 
 _RidgeHQ's AI copilot is built into the operational core of the platform, not bolted on beside it. It reads your live operation, makes scheduling changes through the same rules your staff work under, and asks before it does anything that matters._
 

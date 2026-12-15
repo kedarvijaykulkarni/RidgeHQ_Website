@@ -1,12 +1,13 @@
 ---
 title: "Staff Permissions for Dive Resorts: Who Can Change What"
+seoTitle: "Staff Permissions for Dive Resorts"
 description: "A dive resort has front desk, boat crew, instructors and managers working in one system. How seven server-enforced roles keep each person to the job they have."
 slug: "role-based-staff-permissions-dive-resort-software"
 canonical_url: "https://www.ridgehq.app/blog/role-based-staff-permissions-dive-resort-software"
 tags: ["dive resort software", "dive resort booking software", "staff permissions", "ridgehq"]
 keywords: ["dive resort software", "dive resort booking software", "role-based permissions", "RidgeHQ"]
 date: "2026-10-21"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-15"
 pillar: "Operations"
 draft: false
 video:

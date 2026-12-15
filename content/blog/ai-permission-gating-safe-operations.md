@@ -1,5 +1,7 @@
 ---
 title: "Controlled AI for Windsurf Schools: Role Checks, Confirmations, and Undo"
+seoTitle: "Controlled AI for Windsurf Schools"
+updatedAt: "2026-12-15"
 description: "How an AI copilot can help a busy windsurf, wingfoil and SUP centre without taking over: role checks before every tool, confirmation for risky changes, and undo where it is real."
 slug: "ai-permission-gating-safe-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-permission-gating-safe-operations"

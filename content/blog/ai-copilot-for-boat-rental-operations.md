@@ -1,5 +1,7 @@
 ---
 title: "Boat Rental Software With an AI Copilot for Scheduling"
+seoTitle: "Boat Rental Software With an AI Copilot"
+updatedAt: "2026-12-15"
 description: "How RidgeHQ's AI Copilot helps boat rental and course operators read the day and reschedule sessions, within each user's role and behind a confirm step."
 slug: "ai-copilot-for-boat-rental-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-copilot-for-boat-rental-operations"

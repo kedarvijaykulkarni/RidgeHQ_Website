@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...pageSeo(`/blog/${post.slug}`),
-    title: `${post.title} — Blog`,
+    // Template appends " | RidgeHQ App"; seoTitle keeps the result near 60 chars.
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
   };
 }
@@ -54,14 +55,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               "@type": "Article",
               "headline": post.title,
               "description": post.excerpt,
-              "image": `https://www.ridgehq.app/opengraph-image`,
+              "image": `${siteUrl}/blog/${post.slug}/opengraph-image`,
               "url": `${siteUrl}/blog/${post.slug}`,
               "mainEntityOfPage": `${siteUrl}/blog/${post.slug}`,
               "datePublished": post.publishedAt,
               "dateModified": post.updatedAt ?? post.publishedAt,
+              // Posts are written as the company ("RidgeHQ Team"), so the
+              // author is the Organization entity rather than a nameless Person.
               "author": {
-                "@type": "Person",
-                "name": post.author
+                "@id": `${siteUrl}/#organization`
               },
               "publisher": {
                 "@id": "https://www.ridgehq.app/#organization"

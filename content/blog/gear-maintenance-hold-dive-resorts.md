@@ -1,5 +1,7 @@
 ---
 title: "Gear Maintenance Holds for Dive Resorts: No Rentals Until Service Is Confirmed"
+seoTitle: "Gear Maintenance Holds for Dive Resorts"
+updatedAt: "2026-12-15"
 description: "Dive resort software that keeps gear under maintenance out of rentals until its return to service is confirmed, so bookings only draw on kit that is ready."
 slug: "gear-maintenance-hold-dive-resorts"
 canonical_url: "https://www.ridgehq.app/blog/gear-maintenance-hold-dive-resorts"

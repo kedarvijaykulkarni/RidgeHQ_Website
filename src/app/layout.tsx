@@ -48,10 +48,33 @@ export default function RootLayout({
                 "name": "RidgeHQ App",
                 "alternateName": ["RidgeHQ", "RidgeHQ Software"],
                 "url": siteUrl,
+                "description": defaultSeo.description,
                 "logo": {
                   "@type": "ImageObject",
                   "url": `${siteUrl}/images/logo/ridgehq-logo-512x512.png`
                 },
+                // Same headquarters as product-knowledge.ts `company.headquarters`,
+                // /press and llms.txt.
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Thane",
+                  "addressRegion": "Maharashtra",
+                  "addressCountry": "IN"
+                },
+                "contactPoint": [
+                  {
+                    "@type": "ContactPoint",
+                    "contactType": "sales",
+                    "url": `${siteUrl}/book-demo`,
+                    "availableLanguage": "English"
+                  },
+                  {
+                    "@type": "ContactPoint",
+                    "contactType": "customer support",
+                    "url": `${siteUrl}/contact`,
+                    "availableLanguage": "English"
+                  }
+                ],
                 "sameAs": [
                   "https://x.com/ridgehqapp",
                   "https://www.linkedin.com/company/ridgehq",

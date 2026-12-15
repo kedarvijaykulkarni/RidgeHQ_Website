@@ -1,11 +1,12 @@
 ---
 title: "Built-in Waiver Management for Dive Center Operations"
+seoTitle: "Waiver Management for Dive Centers"
 description: "How RidgeHQ builds digital waivers into dive center bookings: per-participant e-signatures, conditional and medical questions, roster checks, and check-in."
 slug: "waiver-system-dive-center-operations"
 canonical_url: "https://www.ridgehq.app/blog/waiver-system-dive-center-operations"
 tags: ["dive center operations", "waiver management", "e-signature", "compliance", "operations software"]
 date: "2026-09-11"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-15"
 pillar: "Operations"
 draft: false
 video:
