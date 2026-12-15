@@ -4,6 +4,9 @@ import path from "path";
 import { verticals } from "@/lib/config/verticals";
 import { comparisons } from "@/lib/config/comparisons";
 import { tools } from "@/lib/config/tools";
+import { products } from "@/lib/config/products";
+import { platformCapabilities } from "@/lib/config/platform";
+import { useCases } from "@/lib/config/use-cases";
 import { generateMetadata as solutionMetadata } from "./solutions/[slug]/page";
 import { generateMetadata as compareMetadata } from "./compare/[slug]/page";
 
@@ -63,5 +66,57 @@ describe("search metadata", () => {
     const dir = path.join(__dirname, "tools");
     const onDisk = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "page.tsx")));
     expect(pages.filter((p) => p.path.startsWith("/tools/")).length).toBe(onDisk.length);
+  });
+});
+
+// Every other indexable page: descriptions must fit a search result and the
+// full title (with the " | RidgeHQ App" template) must be 30–60 characters.
+describe("site-wide search metadata", () => {
+  const SUFFIX = " | RidgeHQ App";
+  const fullTitle = (title: Metadata["title"]): string =>
+    typeof title === "string" ? title + SUFFIX : String((title as { absolute?: string })?.absolute ?? title);
+  const STATIC_PAGES = [
+    "platform", "products", "ai-copilot", "ai", "docs", "tools", "use-cases",
+    "compare", "integrations", "pricing", "solutions", "blog", "contact",
+    "book-demo", "design-partners", "about", "press", "security", "privacy", "terms",
+  ];
+
+  async function collectAll(): Promise<{ path: string; title: string; description: string }[]> {
+    const out: { path: string; title: string; description: string }[] = [];
+    for (const dir of STATIC_PAGES) {
+      const { metadata } = await import(`./${dir}/page`);
+      out.push({ path: `/${dir}`, title: fullTitle(metadata.title), description: String(metadata.description) });
+    }
+    const dynamic: [string, { slug: string }[]][] = [
+      ["products", products],
+      ["platform", platformCapabilities],
+      ["use-cases", useCases],
+    ];
+    for (const [dir, items] of dynamic) {
+      const { generateMetadata } = await import(`./${dir}/[slug]/page`);
+      for (const item of items) {
+        const m: Metadata = await generateMetadata({ params: Promise.resolve({ slug: item.slug }) });
+        out.push({ path: `/${dir}/${item.slug}`, title: fullTitle(m.title), description: String(m.description) });
+      }
+    }
+    return out;
+  }
+
+  let pages: { path: string; title: string; description: string }[];
+  beforeAll(async () => {
+    pages = await collectAll();
+  });
+
+  it("keeps descriptions within 160 characters", () => {
+    const long = pages.filter((p) => p.description.length > 160).map((p) => `${p.path} (${p.description.length})`);
+    expect(long).toEqual([]);
+  });
+
+  it("keeps full titles between 30 and 60 characters", () => {
+    const off = pages
+      .map((p) => ({ path: p.path, length: p.title.length }))
+      .filter((p) => p.length < 30 || p.length > 60)
+      .map((p) => `${p.path} (${p.length})`);
+    expect(off).toEqual([]);
   });
 });

@@ -1,16 +1,15 @@
 ---
 title: "Order Immutability and Credit Notes: Keeping Dive Center Records Accurate"
+seoTitle: "Order Immutability and Credit Notes"
 description: "Why RidgeHQ never rewrites a paid order: changes are recorded as credit notes, so dive center bookings, payments, and revenue reports always reconcile."
 slug: "order-immutability-credit-note-on-change"
 canonical_url: "https://www.ridgehq.app/blog/order-immutability-credit-note-on-change"
 tags: ["dive center operations", "data integrity", "booking management", "financial record keeping", "credit notes", "SaaS"]
 date: "2026-09-18"
-updatedAt: "2026-10-09"
+updatedAt: "2026-12-15"
 pillar: "Technology"
 draft: false
 ---
-
-# Order Immutability and Credit Notes: Keeping Dive Center Records Accurate
 
 _Bookings change all the time. Your financial records shouldn't silently change with them. RidgeHQ treats a paid order as immutable and records every change as a credit note, so the history of each booking stays verifiable._
 

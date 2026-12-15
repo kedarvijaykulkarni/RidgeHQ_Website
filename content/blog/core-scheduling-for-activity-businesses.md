@@ -1,5 +1,7 @@
 ---
 title: "Dive Center Software: One Schedule for Trips, Gear, and Divers"
+seoTitle: "Dive Center Scheduling for Trips, Gear, Divers"
+updatedAt: "2026-12-15"
 description: "What dive center software has to connect: trips with pilot and dive site, boat manifests from confirmed divers, gear by unit and size, certifications and waivers."
 slug: "core-scheduling-for-activity-businesses"
 canonical_url: "https://www.ridgehq.app/blog/core-scheduling-for-activity-businesses"

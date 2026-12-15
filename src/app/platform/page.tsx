@@ -10,7 +10,7 @@ import { PageFaq } from "@/components/marketing/PageFaq";
 export const metadata = {
   ...pageSeo("/platform"),
   title: "Platform Capabilities",
-  description: "How the RidgeHQ software app connects bookings, sessions, staff, resources, payments, changes, and reporting into one live operational system for activity businesses.",
+  description: "How RidgeHQ connects bookings, sessions, staff, resources, payments and reporting into one live operational system for activity businesses.",
 };
 
 export default function PlatformPage() {

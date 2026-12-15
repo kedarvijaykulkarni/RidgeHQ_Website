@@ -1,16 +1,15 @@
 ---
 title: "Operational Core: Unifying Dive Center Management Tools"
+seoTitle: "Unifying Dive Center Management Tools"
 description: "Streamline dive center operations with a single platform for scheduling, POS, bookings, rentals, staff management, and accommodations."
 slug: "operational-core-dive-center-management"
 canonical_url: "https://www.ridgehq.app/blog/operational-core-dive-center-management"
 tags: ["dive center software", "operations management", "booking system", "point of sale", "dive shop"]
 date: "2026-09-16"
-updatedAt: "2026-10-06"
+updatedAt: "2026-12-15"
 pillar: "Operations"
 draft: false
 ---
-
-# Operational Core: Unifying Dive Center Management Tools
 
 _Dive shop operations should not require patchwork systems. RidgeHQ provides a fully integrated operational core, handling everything from scheduling and POS to gear rental and accommodation._
 

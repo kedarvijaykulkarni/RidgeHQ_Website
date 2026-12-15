@@ -8,7 +8,7 @@ import { pageSeo } from "@/lib/config/seo";
 export const metadata = {
   ...pageSeo("/blog"),
   title: "Blog & Resources",
-  description: "RidgeHQ Academy: guides on the business economics, operations, and technology behind running a connected activity business, plus technical deep-dives into RidgeHQ itself.",
+  description: "RidgeHQ Academy: guides on the economics, operations and technology of running a connected activity business, plus deep-dives into RidgeHQ itself.",
 };
 
 const PILLARS: BlogPillar[] = ["Business Economics", "Operations", "Technology"];

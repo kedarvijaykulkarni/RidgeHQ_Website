@@ -1,5 +1,7 @@
 ---
 title: "Core Intelligence: Building AI into Your Operations OS"
+seoTitle: "Building AI into Your Operations OS"
+updatedAt: "2026-12-15"
 description: "Learn how RidgeHQ built AI intelligence directly into the operational core of your kayak rental booking software, ensuring total data integrity and compliance."
 slug: "ai-core-intelligence-operational-os"
 canonical_url: "https://www.ridgehq.app/blog/ai-core-intelligence-operational-os"
@@ -9,8 +11,6 @@ date: "2026-10-09"
 pillar: "Technology"
 draft: false
 ---
-
-# Core Intelligence: Building AI into Your Operations OS
 
 _The next generation of kayak rental booking software integrates AI directly into the operational core, so advanced intelligence improves efficiency without bypassing the rules that keep your data accurate._
 

@@ -4,7 +4,7 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/privacy"),
-  title: "Privacy Policy",
+  title: "RidgeHQ Privacy Policy",
   description: "How RidgeHQ collects, uses, and protects data for dive centers, watersports schools, rental operators, and their customers.",
 };
 

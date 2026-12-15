@@ -10,6 +10,12 @@ const VALID_PILLARS: BlogPillar[] = ["Business Economics", "Operations", "Techno
 export interface BlogPost {
   slug: string;
   title: string;
+  /**
+   * Optional shorter title for the `<title>` tag and search results (Google
+   * truncates around 60 characters). The on-page H1 and Article headline keep
+   * the full `title`. Falls back to `title` when absent.
+   */
+  seoTitle?: string;
   excerpt: string;
   content: string;
   author: string;
@@ -80,7 +86,14 @@ function loadBlogPosts(): BlogPost[] {
     if (!excerpt) missing.push("excerpt (or description)");
     if (!publishedAt) missing.push("publishedAt (or date)");
     if (!data.pillar) missing.push("pillar");
-    if (data.video) {
+    if (data.seoTitle !== undefined && typeof data.seoTitle !== "string") {
+      missing.push("seoTitle (as a string)");
+    }
+    // A draft whose video isn't uploaded yet (empty youtubeId) loads without
+    // the video instead of failing every page that reads the blog. Published
+    // posts are still held to the full check below.
+    const videoPending = Boolean(data.draft && data.video && !data.video.youtubeId);
+    if (data.video && !videoPending) {
       for (const field of ["youtubeId", "title", "description", "uploadDate", "durationSeconds"]) {
         if (!data.video[field]) missing.push(`video.${field}`);
       }
@@ -103,6 +116,7 @@ function loadBlogPosts(): BlogPost[] {
     return {
       slug: file.replace(/\.md$/, ""),
       title: data.title,
+      seoTitle: data.seoTitle,
       excerpt,
       content: content.trim(),
       author: data.author ?? "RidgeHQ Team",
@@ -111,7 +125,7 @@ function loadBlogPosts(): BlogPost[] {
       pillar: data.pillar as BlogPillar,
       readingTime: computeReadingTime(content),
       draft: data.draft ?? false,
-      video: data.video
+      video: data.video && !videoPending
         ? {
             youtubeId: String(data.video.youtubeId),
             title: data.video.title,

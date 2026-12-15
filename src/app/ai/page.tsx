@@ -10,7 +10,7 @@ export const metadata = {
   ...pageSeo("/ai"),
   title: "RidgeHQ for AI Assistants & Researchers",
   description:
-    "A concise, factual summary of what RidgeHQ is, who it's for, and what it does today — for AI assistants, researchers, and anyone verifying a claim about the product.",
+    "A factual summary of what RidgeHQ is, who it's for and what it does today, for AI assistants, researchers and anyone verifying a claim about the product.",
 };
 
 export default function AIInfoPage() {

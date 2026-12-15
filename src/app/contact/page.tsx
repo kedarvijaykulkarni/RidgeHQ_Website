@@ -6,7 +6,7 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/contact"),
-  title: "Contact Us",
+  title: "Contact the RidgeHQ Team",
   description: "Questions about RidgeHQ, the Founding Operator Pilot, security, or a partnership — reach the RidgeHQ team directly, or find the page that already answers it.",
 };
 

@@ -1,5 +1,7 @@
 ---
 title: "Rafting Waivers: Every Participant Signed Before the Put-In"
+seoTitle: "Rafting Waivers Signed Before the Put-In"
+updatedAt: "2026-12-15"
 description: "How rafting and canyoning booking software handles group waivers: one signature per participant, swim-ability questions, roster status and guest check-in."
 slug: "rafting-booking-software-waivers"
 canonical_url: "https://www.ridgehq.app/blog/rafting-booking-software-waivers"

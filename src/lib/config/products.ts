@@ -20,6 +20,10 @@ export interface Product {
   id: string;
   title: string;
   slug: string;
+  /** Optional search-result title; falls back to `title`. Keep it under 46 characters (the template adds " | RidgeHQ App"). */
+  metaTitle?: string;
+  /** Optional meta description (at most 160 characters) so the on-page hero tagline can stay longer. */
+  metaDescription?: string;
   href: string;
   status: ProductStatus;
   /** ISO date — bump when this product's content is meaningfully updated. Used as the sitemap <lastmod>. */
@@ -43,7 +47,8 @@ export const products: Product[] = [
     id: "activity-platform",
     title: "Activity Platform",
     slug: "activity-platform",
-    lastUpdated: "2026-10-06",
+    metaDescription: "Sell, schedule and run the day in one system: walk-in, phone, website and agent bookings share one live availability, with staff, payments and waivers attached.",
+    lastUpdated: "2026-12-15",
     href: "/products/activity-platform",
     status: "available",
     description:
@@ -119,7 +124,9 @@ export const products: Product[] = [
     id: "rental-app",
     title: "Rental App",
     slug: "rental-app",
-    lastUpdated: "2026-10-06",
+    metaTitle: "Rental App for Gear & Equipment Rentals",
+    metaDescription: "Track rental gear by unit and size, keep website and front-desk availability accurate, hold gear in for repair, and close the day with totals you trust.",
+    lastUpdated: "2026-12-15",
     href: "/products/rental-app",
     status: "available",
     description:
@@ -192,7 +199,9 @@ export const products: Product[] = [
     id: "waiver-app",
     title: "Waiver App",
     slug: "waiver-app",
-    lastUpdated: "2026-10-06",
+    metaTitle: "Waiver App With Per-Participant E-Signatures",
+    metaDescription: "Every participant signs their own waiver, with a typed e-signature and questions that adapt to the activity, attached to the booking, not a metered add-on.",
+    lastUpdated: "2026-12-15",
     href: "/products/waiver-app",
     status: "available",
     description:
@@ -263,7 +272,9 @@ export const products: Product[] = [
     id: "channel-manager",
     title: "Channel Manager",
     slug: "channel-manager",
-    lastUpdated: "2026-10-05",
+    metaTitle: "Channel Manager (Early Access)",
+    metaDescription: "Let your live RidgeHQ availability drive external sales channels without a second calendar. Foundations are in place; connectors are being built with operators.",
+    lastUpdated: "2026-12-15",
     href: "/products/channel-manager",
     status: "early-access",
     description:

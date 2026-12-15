@@ -1,12 +1,13 @@
 ---
 title: "Surf Camp Waivers: One Signature Trail from Booking to Check-Out"
+seoTitle: "Surf Camp Waivers from Booking to Check-Out"
 description: "Surf camps sell packages that bundle lessons, gear and beds. How per-guest waivers, conditional questions and renewal links fit a camp week."
 slug: "integrated-waiver-systems-for-surf-camps"
 canonical_url: "https://www.ridgehq.app/blog/integrated-waiver-systems-for-surf-camps"
 tags: ["surf camp booking software", "surf camp software", "waiver management", "ridgehq"]
 keywords: ["surf camp booking software", "surf camp software", "digital waivers", "RidgeHQ"]
 date: "2026-10-21"
-updatedAt: "2026-11-15"
+updatedAt: "2026-12-15"
 pillar: "Operations"
 draft: false
 ---

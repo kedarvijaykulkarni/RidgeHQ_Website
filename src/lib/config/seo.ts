@@ -7,7 +7,7 @@ export const defaultSeo: Metadata = {
     template: '%s | RidgeHQ App',
     default: 'RidgeHQ App | Activity Business OS & Scheduling Software',
   },
-  description: 'Run your entire activity business from one HQ. The RidgeHQ software app connects bookings, schedules, staff, customers, gear, rentals, trips, and payments in one live platform.',
+  description: 'Run your activity business from one HQ. RidgeHQ connects bookings, schedules, staff, customers, gear, rentals, trips and payments in one live platform.',
   alternates: {
     canonical: '/',
   },
@@ -27,7 +27,7 @@ export const defaultSeo: Metadata = {
   // Next injects automatically. Setting `images` here would suppress it.
   openGraph: {
     title: 'RidgeHQ App | Activity Business OS & Scheduling Software',
-    description: 'Run your entire activity business from one HQ. The RidgeHQ software app connects bookings, schedules, staff, customers, gear, rentals, trips, and payments in one live platform.',
+    description: 'Run your activity business from one HQ. RidgeHQ connects bookings, schedules, staff, customers, gear, rentals, trips and payments in one live platform.',
     url: '/',
     siteName: 'RidgeHQ App',
     locale: 'en_US',
@@ -38,7 +38,7 @@ export const defaultSeo: Metadata = {
     site: '@ridgehqapp',
     creator: '@ridgehqapp',
     title: 'RidgeHQ App | Activity Business OS & Scheduling Software',
-    description: 'Run your entire activity business from one HQ. The RidgeHQ software app connects bookings, schedules, staff, customers, gear, rentals, trips, and payments in one live platform.',
+    description: 'Run your activity business from one HQ. RidgeHQ connects bookings, schedules, staff, customers, gear, rentals, trips and payments in one live platform.',
   },
 };
 

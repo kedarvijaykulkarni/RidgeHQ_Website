@@ -1,5 +1,7 @@
 ---
 title: "An AI Copilot Inside Kayak Rental Booking Software, Not Beside It"
+seoTitle: "AI Copilot in Kayak Rental Booking Software"
+updatedAt: "2026-12-15"
 description: "Why an AI copilot built into kayak rental software works on the same tours, boats and roles as your staff, with role checks and confirmation before changes."
 slug: "operational-ai-core-kayak-booking-software"
 canonical_url: "https://www.ridgehq.app/blog/operational-ai-core-kayak-booking-software"

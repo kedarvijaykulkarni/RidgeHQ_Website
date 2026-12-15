@@ -11,9 +11,9 @@ import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/security"),
-  title: "Security",
+  title: "Security & Data Protection",
   description:
-    "How RidgeHQ protects an activity business's data: HTTPS everywhere, per-business data isolation at the database level, role-based permissions enforced on the server, a full audit log, role-controlled revenue visibility, and an AI Copilot that confirms before it acts.",
+    "How RidgeHQ protects your data: HTTPS everywhere, per-business database isolation, server-enforced roles, an audit log and an AI Copilot that confirms first.",
 };
 
 const sections = [

@@ -7,7 +7,7 @@ import { pageSeo } from "@/lib/config/seo";
 export const metadata = {
   ...pageSeo("/design-partners"),
   title: "Design Partner Program",
-  description: "Join RidgeHQ's Founding Operator Pilot as a design partner: founder-led onboarding, help migrating your data, regular feedback calls, and early influence over the booking, scheduling, and gear workflows you use.",
+  description: "Join RidgeHQ's Founding Operator Pilot: founder-led onboarding, data migration help, regular feedback calls and early influence over the workflows you use.",
 };
 
 // Programme terms from the Brain vault's public-page-source-brief.md §5 and

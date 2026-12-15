@@ -1,5 +1,7 @@
 ---
 title: "Direct Card Payments for Sailing Schools: Revenue to Your Own Stripe Account"
+seoTitle: "Direct Card Payments for Sailing Schools"
+updatedAt: "2026-12-15"
 description: "Sailing school booking software where card payments are direct charges on your own Stripe account, with 0% platform commission on direct bookings."
 slug: "retaining-financial-visibility-direct-payments"
 canonical_url: "https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments"

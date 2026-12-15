@@ -93,3 +93,74 @@ describe("published blog post dates", () => {
     }
   });
 });
+
+describe("loadBlogPosts draft with a video not yet uploaded", () => {
+  function loadWithPendingVideo(draftLine: string) {
+    const raw = [
+      "---",
+      'title: "Test Post"',
+      'excerpt: "A test post."',
+      'publishedAt: "2026-01-01"',
+      'pillar: "Operations"',
+      draftLine,
+      "video:",
+      '  youtubeId: ""',
+      '  title: "Video title"',
+      '  description: "Video description."',
+      '  uploadDate: ""',
+      '  durationSeconds: ""',
+      "---",
+      "Body content.",
+    ].join("\n");
+    jest.resetModules();
+    jest.doMock("node:fs", () => ({
+      readdirSync: () => ["test-post.md"],
+      readFileSync: () => raw,
+    }));
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require("./blog");
+  }
+
+  afterEach(() => {
+    jest.dontMock("node:fs");
+  });
+
+  it("loads the draft without its video instead of failing", () => {
+    const { blogPosts } = loadWithPendingVideo("draft: true");
+    expect(blogPosts[0].draft).toBe(true);
+    expect(blogPosts[0].video).toBeUndefined();
+  });
+
+  it("still throws when a published post's video is incomplete", () => {
+    expect(() => loadWithPendingVideo("draft: false")).toThrow(/video\.youtubeId/);
+  });
+});
+
+describe("published blog post SEO", () => {
+  jest.resetModules();
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { blogPosts } = require("./blog") as typeof import("./blog");
+  const published = blogPosts.filter((post) => !post.draft);
+
+  // The root title template appends " | RidgeHQ App"; Google truncates near 60.
+  it("have a search title of at most 60 characters including the suffix", () => {
+    for (const post of published) {
+      const title = `${post.seoTitle ?? post.title} | RidgeHQ App`;
+      expect({ slug: post.slug, length: title.length }).toEqual({
+        slug: post.slug,
+        length: Math.min(title.length, 60),
+      });
+    }
+  });
+
+  // The post page renders the title as the only H1; a "# " line in the body
+  // would add a second one.
+  it("have no H1 heading in the Markdown body", () => {
+    for (const post of published) {
+      expect({ slug: post.slug, h1: /^# /m.test(post.content) }).toEqual({
+        slug: post.slug,
+        h1: false,
+      });
+    }
+  });
+});

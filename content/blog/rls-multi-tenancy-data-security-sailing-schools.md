@@ -1,5 +1,7 @@
 ---
 title: "Sailing School Software and Data Isolation: Row-Level Security Explained"
+seoTitle: "Sailing School Software: Row-Level Security"
+updatedAt: "2026-12-15"
 description: "What database-level row-level security means for a sailing school's students, crew and charter records, and what it does not replace."
 slug: "rls-multi-tenancy-data-security-sailing-schools"
 canonical_url: "https://www.ridgehq.app/blog/rls-multi-tenancy-data-security-sailing-schools"

@@ -11,7 +11,7 @@ import { visibleBlogPosts } from "@/lib/config/blog";
 
 export const metadata = {
   ...pageSeo("/press"),
-  title: "Press Kit",
+  title: "RidgeHQ Press Kit & Media Contact",
   description: "RidgeHQ press kit: company boilerplate, fact sheet, founder bio, brand assets, and media contact for journalists covering activity-business software.",
 };
 
