@@ -1,6 +1,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { Button } from "@/components/ui/Button"
 import { Container } from "@/components/ui/Layout"
 import { footerNav } from "@/lib/config/navigation"
 
@@ -47,26 +48,14 @@ const linkColumns: { heading: string; links: { title: string; href: string }[] }
 
 export function Footer() {
   return (
-    <footer
-      className="relative isolate border-t border-[var(--border)] bg-[var(--bg-elevated)] bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url(/images/footer.svg)" }}
-    >
-      <div
-        className="absolute inset-0 -z-10"
-        style={{
-          backgroundImage:
-            "linear-gradient(to bottom, color-mix(in oklch, var(--bg-elevated) 45%, transparent) 0%, color-mix(in oklch, var(--bg-elevated) 70%, transparent) 45%, color-mix(in oklch, var(--bg-elevated) 88%, transparent) 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      <Container className="py-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-3 lg:grid-cols-7">
-          <div className="col-span-2 flex flex-col gap-4">
+    <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)] pt-16 pb-10">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-3">
             <Link
               href="/"
               aria-label="RidgeHQ Home"
-              className="flex items-center gap-2 font-mono text-lg font-semibold tracking-tight text-[var(--ink)]"
+              className="flex w-fit items-center gap-2.5 rounded-md font-bold tracking-tight text-[var(--ink)]"
             >
               <Image
                 src="/images/logo/ridgehq-logo-128x128.png"
@@ -76,14 +65,16 @@ export function Footer() {
                 className="h-8 w-8 rounded-lg"
               />
               <span>
-                <span className="text-gradient-accent">R</span>idge
-                <span className="text-gradient-accent">HQ</span>
+                Ridge<span className="text-gradient-accent">HQ</span>
               </span>
             </Link>
             <p className="max-w-xs text-sm text-[var(--ink-tertiary)]">
               Run your entire activity business from one HQ.
             </p>
-            <div className="mt-2 flex items-center gap-3">
+            <Button className="mt-2 h-11 w-fit rounded-lg px-5" asChild>
+              <Link href="/book-demo">Book a Demo</Link>
+            </Button>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
@@ -91,7 +82,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] text-[var(--ink-tertiary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-tertiary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -106,33 +97,33 @@ export function Footer() {
             </div>
           </div>
 
-          {linkColumns.map((col) => (
-            <nav key={col.heading} aria-label={col.heading} className="flex flex-col gap-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-                {col.heading}
-              </h2>
-              <ul className="flex flex-col gap-2">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="text-sm text-[var(--ink-tertiary)] link-muted"
-                    >
-                      {l.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
+            {linkColumns.map((col) => (
+              <nav key={col.heading} aria-label={col.heading}>
+                <h2 className="text-sm font-semibold text-[var(--ink)]">{col.heading}</h2>
+                <ul className="mt-3 flex flex-col gap-2">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="text-sm text-[var(--ink-tertiary)] transition-colors hover:text-[var(--ink)]"
+                      >
+                        {l.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-tertiary)] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-tertiary)] sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} RidgeHQ. All rights reserved.</p>
           <div className="flex items-center gap-x-5 gap-y-2">
-            <Link href="/privacy" className="link-muted">Privacy</Link>
-            <Link href="/terms" className="link-muted">Terms</Link>
-            <Link href="/security" className="link-muted">Security</Link>
+            <Link href="/privacy" className="hover:text-[var(--ink)]">Privacy</Link>
+            <Link href="/terms" className="hover:text-[var(--ink)]">Terms</Link>
+            <Link href="/security" className="hover:text-[var(--ink)]">Security</Link>
           </div>
         </div>
       </Container>

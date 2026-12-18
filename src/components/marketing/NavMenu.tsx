@@ -131,7 +131,7 @@ function TwoAxisPanel({ axes }: { axes: Axis[] }) {
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
                 "flex items-center justify-between gap-2 rounded-xl px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
-                selected ? "bg-[var(--bg-elevated)] shadow-sm" : "hover:bg-[var(--accent-soft)]"
+                selected ? "bg-[var(--bg)] shadow-sm" : "hover:bg-[var(--accent-soft)]"
               )}
             >
               <span>
@@ -182,7 +182,7 @@ export function NavMenu() {
 
   return (
     <NavigationMenu.Root className="hidden lg:block" delayDuration={100} data-ga-location="main_nav">
-      <NavigationMenu.List className="flex items-center gap-7">
+      <NavigationMenu.List className="flex items-center gap-1">
         {mainNav.map((item: NavItem) => {
           const active = isActive(pathname, item.href);
           const groups = item.groups ?? [];
@@ -195,8 +195,8 @@ export function NavMenu() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "rounded text-sm font-medium transition-colors hover:text-[var(--accent)]",
-                      active ? "text-[var(--accent)]" : "text-[var(--ink-secondary)]"
+                      "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-[var(--bg-alt)] hover:text-[var(--ink)]",
+                      active ? "text-[var(--ink)]" : "text-[var(--ink-secondary)]"
                     )}
                   >
                     {item.title}
@@ -213,8 +213,8 @@ export function NavMenu() {
             <NavigationMenu.Item key={item.href}>
               <NavigationMenu.Trigger
                 className={cn(
-                  "group inline-flex items-center gap-1 rounded text-sm font-medium transition-colors hover:text-[var(--accent)] data-[state=open]:text-[var(--accent)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
-                  active ? "text-[var(--accent)]" : "text-[var(--ink-secondary)]"
+                  "group inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium transition-colors hover:bg-[var(--bg-alt)] hover:text-[var(--ink)] data-[state=open]:bg-[var(--bg-alt)] data-[state=open]:text-[var(--ink)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
+                  active ? "text-[var(--ink)]" : "text-[var(--ink-secondary)]"
                 )}
               >
                 {item.title}
@@ -281,7 +281,7 @@ export function NavMenu() {
           ancestor), so every panel is centred under the full header instead
           of hanging off its trigger's left edge and overflowing at ~1024px. */}
       <div className="pointer-events-none absolute inset-x-0 top-full flex justify-center px-4 pt-2">
-        <NavigationMenu.Viewport className="pointer-events-auto relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] shadow-2xl shadow-black/20 transition-[width,height] duration-200" />
+        <NavigationMenu.Viewport className="pointer-events-auto relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg)] shadow-xl shadow-black/10 transition-[width,height] duration-200" />
       </div>
     </NavigationMenu.Root>
   );
