@@ -34,7 +34,7 @@ jobs:
         run: |
           rc=0
           pnpm audit --json > audit.json || rc=$?
-          node -e "let a; try { a=JSON.parse(require('fs').readFileSync('audit.json','utf8')) } catch {} const v=a && a.metadata && a.metadata.vulnerabilities; const n=v ? Object.values(v).reduce((x,y)=>x+y,0) : NaN; console.log('vulnerabilities', JSON.stringify(v)); for (const x of Object.values((a && a.advisories)||{})) console.error(x.github_advisory_id, x.severity, x.module_name, x.vulnerable_versions); process.exit(Number.isFinite(n) && n===0 ? 0 : 1)"
+          node -e "let a; try { a=JSON.parse(require('fs').readFileSync('audit.json','utf8')) } catch {} const S=['info','low','moderate','high','critical']; const okCount=(v)=>v&&S.every(k=>Number.isInteger(v[k])&&v[k]>=0); const v=a && a.metadata && a.metadata.vulnerabilities; const n=okCount(v) ? S.reduce((x,k)=>x+v[k],0) : NaN; console.log('vulnerabilities', JSON.stringify(v)); for (const x of Object.values((a && a.advisories)||{})) console.error(x.github_advisory_id, x.severity, x.module_name, x.vulnerable_versions); process.exit(Number.isFinite(n) && n===0 ? 0 : 1)"
           if [ "$rc" -ne 0 ]; then echo "pnpm audit exited $rc"; exit 1; fi
 
       - name: Typecheck

@@ -13,9 +13,9 @@ overrides:
   postcss-selector-parser@<6.1.5: '>=6.1.5 <7.0.0'
   postcss-selector-parser@>=7.0.0 <7.1.6: '>=7.1.6 <8.0.0'
   # GHSA-wq5f-xc86-pv6w, GHSA-rgj7-g3m4-5g8c: sharp.
-  sharp@<0.35.5: '>=0.35.5'
+  sharp@<0.35.5: '>=0.35.5 <1.0.0'
   # GHSA-68fv-2mgg-jv7q: source-map-js.
-  source-map-js@>=1.0.0 <1.2.2: '>=1.2.2'
+  source-map-js@>=1.0.0 <1.2.2: '>=1.2.2 <2.0.0'
   # GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g: glob <=14.0.5 (via jest). Latest jest still pins older majors.
   # Bounded to the major validated with jest (tests + coverage paths).
   glob@<14.0.6: '>=15.0.8 <16.0.0'
