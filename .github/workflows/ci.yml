@@ -74,6 +74,6 @@ jobs:
           done
           if [ "$ok" -ne 1 ]; then echo "next start did not come up"; cat next-start.log; exit 1; fi
           rc=0
-          node scripts/seo-contract/check.mjs --base http://127.0.0.1:3100 --env local --report seo-report.md > /dev/null || rc=$?
+          node scripts/seo-contract/check.mjs --base http://127.0.0.1:3100 --env local --manifest-ref "origin/$base" --report seo-report.md > /dev/null || rc=$?
           if [ -f seo-report.md ]; then cat seo-report.md >> "$GITHUB_STEP_SUMMARY"; cat seo-report.md; fi
           exit $rc

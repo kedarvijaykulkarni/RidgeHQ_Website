@@ -183,7 +183,7 @@ test('an off-site redirect is recorded as a hop but never followed', async () =>
 });
 
 test('check.mjs refuses a --base that is not a bare http(s) origin', () => {
-  for (const b of ['file:///etc', 'http://127.0.0.1:1/sub', 'http://u:p@127.0.0.1:1', 'nope']) {
+  for (const b of ['file:///etc', 'http://127.0.0.1:1/sub', 'http://u:p@127.0.0.1:1', 'http://:p@127.0.0.1:1', 'http://127.0.0.1:1/#f', 'http://127.0.0.1:1/?q', 'nope']) {
     const r = spawnSync(process.execPath, ['scripts/seo-contract/check.mjs', '--base', b, '--env', 'local'], { encoding: 'utf8' });
     assert.equal(r.status, 2, b);
     assert.match(r.stderr, /bare http\(s\) origin/, b);

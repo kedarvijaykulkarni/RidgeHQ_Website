@@ -30,7 +30,7 @@ if (!base || !['production', 'preview', 'local'].includes(env)) {
 }
 let baseUrl;
 try { baseUrl = new URL(base); } catch { baseUrl = null; }
-if (!baseUrl || !/^https?:$/.test(baseUrl.protocol) || baseUrl.pathname !== '/' || baseUrl.search || baseUrl.username) {
+if (!baseUrl || !/^https?:$/.test(baseUrl.protocol) || baseUrl.pathname !== '/' || baseUrl.search || baseUrl.hash || baseUrl.username || baseUrl.password) {
   console.error(`✗ --base must be a bare http(s) origin, got ${base}`);
   process.exit(2);
 }
