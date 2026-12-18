@@ -16,10 +16,18 @@ export function relOrigin(url, origin) {
   return url;
 }
 
-async function get(url, { method = 'GET', headers = {} } = {}) {
+/**
+ * Headers (e.g. the Vercel bypass secret) are sent only to `trusted`, the
+ * candidate's own origin: never to an off-site image URL or redirect target.
+ */
+export function headersFor(url, headers = {}, trusted) {
+  return trusted && new URL(url).origin === new URL(trusted).origin ? headers : {};
+}
+
+async function get(url, { method = 'GET', headers = {}, trusted } = {}) {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await fetch(url, { method, redirect: 'manual', headers: { 'user-agent': UA, ...headers } });
+      return await fetch(url, { method, redirect: 'manual', headers: { 'user-agent': UA, ...headersFor(url, headers, trusted) } });
     } catch (e) {
       if (attempt >= 3) throw e;
       await new Promise((r) => setTimeout(r, 500 * attempt));
@@ -28,12 +36,12 @@ async function get(url, { method = 'GET', headers = {} } = {}) {
 }
 
 /** Follow a redirect chain by hand and record every hop. */
-export async function chain(url, headers) {
+export async function chain(url, headers, trusted) {
   const hops = [];
   let cur = url;
   let res;
   for (let i = 0; i <= MAX_HOPS; i++) {
-    res = await get(cur, { headers });
+    res = await get(cur, { headers, trusted });
     const loc = res.headers.get('location');
     if (res.status >= 300 && res.status < 400 && loc) {
       const next = new URL(loc, cur).toString();
@@ -50,8 +58,9 @@ export async function chain(url, headers) {
 // Next appends a per-build ?hash to generated OG/Twitter image URLs; identity is the path.
 const noQuery = (u) => (u ? u.replace(/\?.*$/, '') : u);
 const attr = (tag, name) => {
-  const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'));
-  return m ? (m[2] ?? m[3]) : null;
+  // Quoted or unquoted attribute values.
+  const m = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'i'));
+  return m ? (m[1] ?? m[2] ?? m[3]) : null;
 };
 const decode = (s) => s == null ? s : s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
@@ -87,8 +96,8 @@ export function parseHtml(html, origin) {
     try { return normalize(JSON.parse(m[1])); } catch { return { __invalid: sha256(m[1]) }; }
   });
   const hrefs = new Set();
-  for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*("([^"]*)"|'([^']*)')/gi)) {
-    const h = decode(m[2] ?? m[3]);
+  for (const m of html.matchAll(/<a\b[^>]*/gi)) {
+    const h = decode(attr(m[0], 'href'));
     if (!h || h.startsWith('#') || /^(mailto|tel|javascript):/i.test(h)) continue;
     let u;
     try { u = new URL(h, origin + '/'); } catch { continue; }
@@ -112,7 +121,7 @@ export function parseHtml(html, origin) {
 /** Capture the contract fields for one path against one origin. */
 export async function capture(path, origin, { headers } = {}) {
   const url = origin + path;
-  const { hops, final, finalUrl } = await chain(url, headers);
+  const { hops, final, finalUrl } = await chain(url, headers, origin);
   const rec = {
     status: hops.length ? hops[0].status : final.status,
     location: hops.length ? relOrigin(hops[0].location, origin) : null,
@@ -133,8 +142,8 @@ export async function capture(path, origin, { headers } = {}) {
   return rec;
 }
 
-export async function headStatus(url, headers) {
-  const r = await get(url, { headers });
+export async function headStatus(url, headers, trusted) {
+  const r = await get(url, { headers, trusted });
   await r.body?.cancel();
   return r.status;
 }

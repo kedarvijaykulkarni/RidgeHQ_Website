@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "jest",
     "seo:capture": "node scripts/seo-contract/capture.mjs",
-    "seo:check": "node scripts/seo-contract/check.mjs"
+    "seo:check": "node scripts/seo-contract/check.mjs",
+    "seo:test": "node --test scripts/seo-contract/*.test.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.0",

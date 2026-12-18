@@ -36,27 +36,46 @@ sitemap.forEach((u) => add(u.loc.replace('{origin}', ''), 'sitemap'));
 const gsc = path.join(root, 'seo-contract', 'inputs', 'gsc-pages-2026-12-15.txt');
 fs.readFileSync(gsc, 'utf8').split(/\r?\n/).filter(Boolean).forEach((p) => add(p, 'gsc'));
 
-// 3. redirects() sources
-const nextConfig = fs.readFileSync(path.join(root, 'next.config.ts'), 'utf8');
-for (const m of nextConfig.matchAll(/source:\s*"([^"]+)"/g)) if (!m[1].includes(':')) add(m[1], 'redirect');
-const blogRedirects = fs.readFileSync(path.join(root, 'src/lib/config/blog-redirects.ts'), 'utf8');
-for (const m of blogRedirects.matchAll(/\[\s*"([^"]+)",\s*"([^"]+)"\s*\]/g)) add(`/blog/${m[1]}`, 'redirect');
+const readJson = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+const routesManifest = readJson(path.join(buildDir, 'routes-manifest.json'));
+const appRoutes = readJson(path.join(buildDir, 'app-path-routes-manifest.json'));
+const prerender = readJson(path.join(buildDir, 'prerender-manifest.json'));
+if (!routesManifest || !appRoutes || !prerender) {
+  console.error(`✗ ${buildDir} has no route manifests. Run "pnpm build" on the baseline commit first.`);
+  process.exit(2);
+}
+const isAsset = (r) => /^\/_|\.(png|jpg|ico|svg|webmanifest)$|opengraph-image|twitter-image|(^|\/)(icon|apple-icon)$/.test(r);
 
-// 4. Static endpoints, public API and verification files
+// 3. Redirect sources, from the built routes manifest (authoritative: covers
+//    every redirects() entry however it is written). Next's own trailing-slash
+//    rule is internal and covered by the slash variants below.
+const patterned = [];
+for (const r of routesManifest.redirects) {
+  if (r.internal) continue;
+  if (/[:(*]/.test(r.source)) patterned.push(r.source);
+  else add(r.source, 'redirect');
+}
+if (patterned.length) console.warn(`! Patterned redirect sources need sample paths in the inventory: ${patterned.join(', ')}`);
+
+// 4. Static endpoints and verification files
 ['/robots.txt', '/sitemap.xml', '/llms.txt', '/openapi.json'].forEach((p) => add(p, 'endpoint'));
-['product', 'industries', 'features', 'pricing'].forEach((p) => add(`/api/public/${p}`, 'api'));
 for (const f of fs.readdirSync(path.join(root, 'public'))) {
   if (/^(google[0-9a-f]+\.html|BingSiteAuth\.xml|[0-9a-f]{32}\.txt|yandex_.*\.html)$/i.test(f)) add('/' + f, 'verification');
 }
 
-// 5. Every route the built source can serve
-const pm = path.join(buildDir, 'prerender-manifest.json');
-if (fs.existsSync(pm)) {
-  for (const r of Object.keys(JSON.parse(fs.readFileSync(pm, 'utf8')).routes)) {
-    if (!/^\/_|\.(png|jpg|ico|svg|webmanifest)$|opengraph-image|twitter-image|icon|apple-icon/.test(r)) add(r === '/index' ? '/' : r, 'build');
-  }
-} else {
-  console.warn(`! ${pm} not found: run "pnpm build" first, or routes not in the sitemap will be missed.`);
+// 5. Every route the built source can serve: all static app routes (pages,
+//    route handlers incl. /api/public/*), every prerendered dynamic path, and a
+//    probe path per dynamic pattern so an unknown slug's response is frozen too.
+const dynamicRoutes = {};
+for (const r of Object.values(appRoutes)) {
+  if (isAsset(r)) continue;
+  if (!r.includes('[')) { add(r, r.startsWith('/api/') ? 'api' : 'build'); continue; }
+  const re = new RegExp('^' + r.replace(/\[\[?\.{0,3}[^\]]+\]\]?/g, '[^/]+') + '$');
+  const served = Object.keys(prerender.routes).filter((x) => re.test(x));
+  served.forEach((x) => add(x, 'build'));
+  const probe = r.replace(/\[\[?\.{0,3}[^\]]+\]\]?/g, '__seo-contract-probe');
+  add(probe, 'probe');
+  dynamicRoutes[r] = { prerendered: served.length, probe };
 }
 
 const paths = [...sources.keys()].sort();
@@ -69,7 +88,7 @@ await pool(paths, 6, async (p) => {
 
 // Host and slash variants for every page that serves 200 directly (production only).
 const variants = {};
-const pages = paths.filter((p) => urls[p].status === 200 && urls[p].contentType === 'text/html');
+const pages = paths.filter((p) => urls[p].status === 200 && urls[p].contentType === 'text/html' && !p.includes('__seo-contract-probe'));
 await pool(pages, 6, async (p) => {
   const v = {};
   const host = new URL(origin).host;
@@ -99,6 +118,7 @@ const manifest = {
   origin,
   baseline: { commit: process.env.BASELINE_COMMIT || null, deployment: process.env.BASELINE_DEPLOYMENT || null },
   counts: { paths: paths.length, sitemap: sitemap.length, pages: pages.length, images: imgUrls.length },
+  dynamicRoutes,
   sitemap,
   urls,
   variants,

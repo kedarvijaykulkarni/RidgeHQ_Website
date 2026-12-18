@@ -30,7 +30,11 @@ if (!base || !['production', 'preview', 'local'].includes(env)) {
 const headers = process.env.VERCEL_AUTOMATION_BYPASS_SECRET ? { 'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET } : {};
 
 let manifestText;
-if (args.manifest) manifestText = fs.readFileSync(args.manifest, 'utf8');
+if (args.manifest) {
+  // A local file is for experiments only: in CI the contract always comes from the base branch.
+  if (process.env.CI) { console.error('✗ --manifest is not allowed in CI; the contract is read from the base branch.'); process.exit(2); }
+  manifestText = fs.readFileSync(args.manifest, 'utf8');
+}
 else {
   const ref = args['manifest-ref'] || `origin/${process.env.GITHUB_BASE_REF || 'develop'}`;
   manifestText = execFileSync('git', ['show', `${ref}:seo-contract/production-manifest.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -46,16 +50,17 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const paths = Object.keys(M.urls);
 const cand = {};
 await pool(paths, 6, async (p) => { cand[p] = await capture(p, base, { headers }); });
+const trustedChain = (u) => chain(u, headers, base);
 
 for (const p of paths) {
   const a = M.urls[p];
   const b = cand[p];
-  for (const f of ['status', 'location', 'hops', 'finalStatus', 'finalUrl']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
+  for (const f of ['status', 'location', 'hops', 'chain', 'finalStatus', 'finalUrl']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
   if (a.finalStatus !== 200 || b.finalStatus !== 200) continue;
+  if (env === 'production' && !eq(a.xRobotsTag, b.xRobotsTag)) fail(p, 'xRobotsTag', a.xRobotsTag, b.xRobotsTag);
 
   if (a.contentType === 'text/html') {
     for (const f of ['canonical', 'robots', 'h1Count', 'ogImage', 'twitterImage']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
-    if (env === 'production' && !eq(a.xRobotsTag, b.xRobotsTag)) fail(p, 'xRobotsTag', a.xRobotsTag, b.xRobotsTag);
     if (env === 'preview' && !/noindex/i.test(b.xRobotsTag || '')) fail(p, 'xRobotsTag', 'noindex on preview hosts', b.xRobotsTag);
     const lost = (a.jsonldTypes || []).filter((t) => !(b.jsonldTypes || []).includes(t));
     if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
@@ -77,12 +82,12 @@ for (const p of paths) {
 // OG/Twitter images must still serve.
 const imgs = [...new Set(Object.values(cand).flatMap((u) => [u.ogImage, u.twitterImage]).filter(Boolean))];
 await pool(imgs, 6, async (u) => {
-  const s = await headStatus(u.replace('{origin}', base), headers);
+  const s = await headStatus(u.replace('{origin}', base), headers, base);
   if (s !== 200) fail(u, 'image status', 200, s);
 });
 
 // Sitemap membership and new URLs.
-const sm = await chain(base + '/sitemap.xml', headers);
+const sm = await trustedChain(base + '/sitemap.xml');
 const candSitemap = parseSitemap(await sm.final.text()).map((u) => ({ ...u, loc: relOrigin(u.loc, base) }));
 const was = new Map(M.sitemap.map((u) => [u.loc, u]));
 const now = new Map(candSitemap.map((u) => [u.loc, u]));
@@ -111,7 +116,7 @@ for (const [from, c] of Object.entries(cand)) for (const l of c.links || []) {
   else if (!known.has(pathOnly)) linkTargets.add(pathOnly);
 }
 await pool([...linkTargets], 6, async (l) => {
-  const { hops, final } = await chain(base + l, headers);
+  const { hops, final } = await trustedChain(base + l);
   await final.body?.cancel();
   if (final.status !== 200) fail(l, 'broken internal link', 200, final.status);
   else if (hops.length) report(l, 'link via redirect', `${hops.length} hop(s)`);
@@ -124,7 +129,7 @@ if (env === 'production') {
     const tries = { apex: `https://${apex}${p}`, http: `http://${host}${p}` };
     if (p !== '/') tries.slash = `${base}${p}/`;
     for (const [k, u] of Object.entries(tries)) {
-      const { hops, final } = await chain(u, headers);
+      const { hops, final } = await trustedChain(u);
       await final.body?.cancel();
       const got = { status: hops[0]?.status ?? final.status, location: hops[0] ? relOrigin(hops[0].location, base) : null, hops: hops.length, finalStatus: final.status };
       if (!eq(M.variants[p][k], got)) fail(`${p} [${k}]`, 'variant', M.variants[p][k], got);
@@ -139,4 +144,5 @@ if (fails.length) md += '### Failures (URL freeze)\n\n| Path | Field | Productio
 if (reports.length) md += '<details><summary>Reported changes (not failures)</summary>\n\n| Path | Field | Detail |\n|---|---|---|\n' + reports.map((r) => `| ${r.p} | ${r.field} | ${String(r.detail).replace(/\|/g, '\\|').slice(0, 300)} |`).join('\n') + '\n\n</details>\n';
 if (args.report) fs.writeFileSync(args.report, md);
 console.log(md);
-process.exit(fails.length ? 1 : 0);
+// exitCode, not process.exit(): exiting with open fetch sockets crashes Node on Windows (libuv async.c assertion).
+process.exitCode = fails.length ? 1 : 0;
