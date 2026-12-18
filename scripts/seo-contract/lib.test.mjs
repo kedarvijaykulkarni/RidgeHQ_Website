@@ -25,6 +25,17 @@ test('parseHtml reads unquoted attributes and links', () => {
   assert.equal(r.h1Count, 1);
 });
 
+test('relative links resolve against the page, not the root', () => {
+  const r = parseHtml('<a href="child">c</a><a href="../up">u</a><a href="/abs">a</a>', O, O + '/blog/post');
+  assert.deepEqual(r.links, ['/abs', '/blog/child', '/up']);
+});
+
+test('check.mjs refuses a non-base --manifest-ref in CI', () => {
+  const r = spawnSync(process.execPath, ['scripts/seo-contract/check.mjs', '--base', 'http://127.0.0.1:1', '--env', 'local', '--manifest-ref', 'HEAD'], { env: { ...process.env, CI: 'true', GITHUB_BASE_REF: 'develop' }, encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /only from the base branch/);
+});
+
 test('parseHtml does not confuse data-content with content', () => {
   const r = parseHtml('<meta name="description" data-content="wrong" content="right">', O);
   assert.equal(r.description, 'right');

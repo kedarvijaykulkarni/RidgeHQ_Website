@@ -82,7 +82,7 @@ export function ldTypes(v, out = new Set()) {
   return out;
 }
 
-export function parseHtml(html, origin) {
+export function parseHtml(html, origin, pageUrl = origin + '/') {
   const metas = html.match(/<meta\b[^>]*>/gi) || [];
   const links = html.match(/<link\b[^>]*>/gi) || [];
   const meta = (key, val) => {
@@ -100,7 +100,7 @@ export function parseHtml(html, origin) {
     const h = decode(attr(m[0], 'href'));
     if (!h || h.startsWith('#') || /^(mailto|tel|javascript):/i.test(h)) continue;
     let u;
-    try { u = new URL(h, origin + '/'); } catch { continue; }
+    try { u = new URL(h, pageUrl); } catch { continue; } // relative to the page, not the root
     if (u.origin === origin || u.origin === PROD_ORIGIN) hrefs.add(u.pathname + u.search);
   }
   return {
@@ -134,7 +134,7 @@ export async function capture(path, origin, { headers } = {}) {
   };
   const body = await final.text();
   if (final.status === 200 && rec.contentType === 'text/html') {
-    Object.assign(rec, parseHtml(body, origin));
+    Object.assign(rec, parseHtml(body, origin, finalUrl));
   } else if (final.status === 200) {
     // Text endpoints: hash with the origin normalised so preview and production compare.
     rec.bodyHash = sha256(body.replace(/\r\n/g, '\n').split(origin).join('{origin}').split(PROD_ORIGIN).join('{origin}'));

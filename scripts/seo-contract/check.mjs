@@ -37,7 +37,12 @@ if (args.manifest) {
   manifestText = fs.readFileSync(args.manifest, 'utf8');
 }
 else {
-  const ref = args['manifest-ref'] || `origin/${process.env.GITHUB_BASE_REF || 'develop'}`;
+  const baseRef = `origin/${process.env.GITHUB_BASE_REF || 'develop'}`;
+  const ref = args['manifest-ref'] || baseRef;
+  if ((process.env.CI || process.env.GITHUB_ACTIONS) && ref !== baseRef) {
+    console.error(`✗ In CI the contract is read only from the base branch (${baseRef}), not ${ref}.`);
+    process.exit(2);
+  }
   manifestText = execFileSync('git', ['show', `${ref}:seo-contract/production-manifest.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 const M = JSON.parse(manifestText);
@@ -104,6 +109,7 @@ for (const [loc, u] of now) {
   if (c.status !== 200) fail(p, 'new URL status', 200, c.status);
   else if (c.canonical !== loc) fail(p, 'new URL canonical', loc, c.canonical);
   else if (/noindex/i.test(c.robots || '')) fail(p, 'new URL robots', 'indexable', c.robots);
+  else if (env !== 'preview' && /noindex/i.test(c.xRobotsTag || '')) fail(p, 'new URL X-Robots-Tag', 'indexable', c.xRobotsTag);
   else report(p, 'new URL', 'in sitemap, 200, self-canonical');
   cand[p] = c;
 }
