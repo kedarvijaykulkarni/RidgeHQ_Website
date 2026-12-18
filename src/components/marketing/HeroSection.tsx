@@ -1,54 +1,53 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Layout";
 import { Button } from "@/components/ui/Button";
+import { ScreenshotFrame } from "@/components/marketing/ScreenshotFrame";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
+// Homepage hero (prototype layout: copy left, product right, faint grid).
+// A server component: no entrance animation, so the h1 paints at once (LCP).
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-[var(--bg)] pt-24 pb-32">
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 z-0 opacity-40 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/kailash-night.webp')" }}
+    <section className="relative overflow-hidden bg-[var(--bg)] pt-12 pb-16 md:pt-20 md:pb-24">
+      <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-[var(--accent)]/10 blur-3xl"
+        aria-hidden="true"
       />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[var(--bg)]/80 to-[var(--bg)] pointer-events-none" />
-      
-      {/* Starfield + ambient dual-tone glow */}
-      <div className="starfield absolute inset-0 z-0 pointer-events-none opacity-50" />
-      <div className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full blur-[100px] pointer-events-none bg-[var(--glow)] z-0" />
-      <div className="absolute top-1/3 -left-40 w-[420px] h-[420px] rounded-full blur-[110px] pointer-events-none bg-[var(--accent-2)] opacity-[0.06] z-0" />
 
-      <Container className="relative z-10 text-center max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <div className="inline-flex items-center gap-2 font-mono text-[11.5px] font-semibold tracking-wide text-[var(--accent)] bg-[var(--accent-soft)] border border-[var(--accent-border)] rounded-full pl-2.5 pr-3.5 py-1.5 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+      <Container className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
+        <div className="lg:col-span-5">
+          <span className="eyebrow font-mono tracking-wide">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--cta)]" aria-hidden="true" />
             THE ACTIVITY BUSINESS OS
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-[var(--ink)]">
+          </span>
+
+          <h1 className="mt-5 text-[38px] leading-[1.05] font-extrabold tracking-tight text-[var(--ink)] md:text-[56px] md:leading-[1.04]">
             Run your entire activity business from <span className="text-gradient-accent">one HQ</span>.
           </h1>
-          
-          <p className="text-xl text-[var(--ink-secondary)] mb-10 max-w-2xl mx-auto leading-relaxed">
+
+          <p className="mt-5 text-[17px] leading-7 text-[var(--ink-secondary)]">
             RidgeHQ connects bookings, schedules, staff, customers, gear, rentals, trips, payments and daily operations in one live system &mdash; with an AI copilot built around the work.
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" asChild>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button size="lg" className="h-12 rounded-lg px-6" asChild>
               <Link href="/book-demo">Book a Demo <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" /></Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" className="h-12 rounded-lg bg-[var(--bg)] px-6" asChild>
               <Link href="/design-partners">Join the Design Partner Program <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)]" /></Link>
             </Button>
           </div>
-        </motion.div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <ScreenshotFrame
+            src="/images/product/event-planner.webp"
+            alt="RidgeHQ event planner showing a day's sessions, staff, and resources on one timeline"
+            priority
+            sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, (min-width: 640px) 92vw, 100vw"
+          />
+        </div>
       </Container>
     </section>
   );
