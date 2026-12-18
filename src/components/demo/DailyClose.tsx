@@ -7,11 +7,21 @@ import * as React from "react";
 import type { DailyCloseFixture } from "@/lib/config/demos/daily-close";
 import { cashVariance, dailyCloseTotals, formatMoney } from "@/components/demo/daily-close-model";
 import { DailyCloseView, type DailyCloseTab } from "@/components/demo/DailyCloseView";
+import type { Restore } from "@/components/demo/DemoIsland";
 
-export function DailyClose({ data, idPrefix }: { data: DailyCloseFixture; idPrefix: string }) {
+export function DailyClose({
+  data,
+  idPrefix,
+  restore,
+}: {
+  data: DailyCloseFixture;
+  idPrefix: string;
+  /** Input values typed into the static markup before this code loaded. */
+  restore?: Restore;
+}) {
   const expected = dailyCloseTotals(data).expected;
   const [tab, setTab] = React.useState<DailyCloseTab>("origin");
-  const [counted, setCounted] = React.useState(expected.toFixed(2));
+  const [counted, setCounted] = React.useState(restore?.[`${idPrefix}-counted`] ?? expected.toFixed(2));
   const [closed, setClosed] = React.useState<{ diff: number } | null>(null);
   const [status, setStatus] = React.useState("");
   const doneRef = React.useRef<HTMLParagraphElement>(null);

@@ -98,4 +98,20 @@ describe("DemoIsland", () => {
     fireEvent.change(screen.getByLabelText(/Counted cash/), { target: { value: "160" } });
     expect(screen.getByText("Over €3.00")).toBeTruthy();
   });
+
+  it("keeps a value typed and replays a click made before the code loaded", async () => {
+    render(
+      <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix: id }}>
+        <DailyCloseView data={dailyCloseDemo} idPrefix={id} tab="origin" counted="157.00" closed={null} />
+      </DemoIsland>,
+    );
+    // jsdom has no IntersectionObserver: nothing loads until intent.
+    const staticInput = screen.getByLabelText(/Counted cash/) as HTMLInputElement;
+    staticInput.value = "137"; // typed into the static (uncontrolled) input
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Simulate close day" }));
+    });
+    await waitFor(() => expect(screen.getByText(/Day closed by Marta/)).toBeTruthy());
+    expect(screen.getByRole("status").textContent).toBe("Day closed. Cash difference −€20.00.");
+  });
 });

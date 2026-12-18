@@ -4,11 +4,17 @@
 // an explicit import(), not next/dynamic, which would still hydrate on load).
 // Until then the server-rendered static markup passed as `children` is shown,
 // so the page works without JS and nothing shifts when the widget upgrades.
+//
+// Nothing the visitor does in the meantime is lost: static and interactive
+// markup share element ids, so on upgrade the island hands over input values
+// (`restore`), the focused element and a click that triggered the load.
 import * as React from "react";
 import type { DailyCloseFixture } from "@/lib/config/demos/daily-close";
 
+export type Restore = Record<string, string>;
+
 type Widgets = {
-  dailyClose: { data: DailyCloseFixture; idPrefix: string };
+  dailyClose: { data: DailyCloseFixture; idPrefix: string; restore?: Restore };
 };
 
 const loaders: { [K in keyof Widgets]: () => Promise<React.ComponentType<Widgets[K]>> } = {
@@ -25,36 +31,39 @@ export function DemoIsland<K extends keyof Widgets>({
   children: React.ReactNode;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [Comp, setComp] = React.useState<React.ComponentType<Widgets[K]> | null>(null);
+  const [loaded, setLoaded] = React.useState<{ Comp: React.ComponentType<Widgets[K]>; restore: Restore } | null>(null);
   const started = React.useRef(false);
-
-  // Static and interactive markup share element ids, so focus taken by the
-  // static version (keyboard intent) is handed to its interactive twin.
   const pendingFocus = React.useRef<string | null>(null);
+  const pendingClick = React.useRef<string | null>(null);
 
   const load = React.useCallback(() => {
     if (started.current) return;
     started.current = true;
-    loaders[widget]().then((C) => {
+    loaders[widget]().then((Comp) => {
+      const root = ref.current;
+      const restore: Restore = {};
+      root?.querySelectorAll<HTMLInputElement>("input[id]").forEach((el) => {
+        restore[el.id] = el.value;
+      });
       const active = document.activeElement;
-      if (active && active.id && ref.current?.contains(active)) pendingFocus.current = active.id;
-      setComp(() => C);
+      if (active && active.id && root?.contains(active)) pendingFocus.current = active.id;
+      setLoaded({ Comp, restore });
     });
   }, [widget]);
 
-  React.useEffect(() => {
-    if (!Comp || !pendingFocus.current) return;
-    document.getElementById(pendingFocus.current)?.focus();
-    pendingFocus.current = null;
-  }, [Comp]);
+  // A click on the static markup starts the load and is replayed on the
+  // interactive twin (same id) once it has mounted.
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (loaded) return;
+    const target = (e.target as HTMLElement).closest<HTMLElement>("button[id]");
+    if (target) pendingClick.current = target.id;
+    load();
+  };
 
   React.useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      load();
-      return;
-    }
+    // Without IntersectionObserver, wait for intent (pointer, focus, click).
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -68,9 +77,17 @@ export function DemoIsland<K extends keyof Widgets>({
     return () => io.disconnect();
   }, [load]);
 
+  React.useEffect(() => {
+    if (!loaded) return;
+    if (pendingFocus.current) document.getElementById(pendingFocus.current)?.focus();
+    if (pendingClick.current) document.getElementById(pendingClick.current)?.click();
+    pendingFocus.current = null;
+    pendingClick.current = null;
+  }, [loaded]);
+
   return (
-    <div ref={ref} onPointerEnter={load} onFocusCapture={load}>
-      {Comp ? <Comp {...props} /> : children}
+    <div ref={ref} onPointerEnter={load} onFocusCapture={load} onClickCapture={onClickCapture}>
+      {loaded ? <loaded.Comp {...props} restore={loaded.restore} /> : children}
     </div>
   );
 }

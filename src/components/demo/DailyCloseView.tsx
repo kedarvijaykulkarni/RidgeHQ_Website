@@ -188,6 +188,7 @@ export function DailyCloseView({
             </div>
             <button
               type="button"
+              id={`${id}-close`}
               onClick={onClose}
               className="app-btn app-btn-primary mt-3 min-h-11 w-full text-sm"
             >
