@@ -126,7 +126,7 @@ const linkTargets = new Set();
 for (const [from, c] of Object.entries(cand)) for (const l of c.links || []) {
   const pathOnly = l.split('?')[0];
   if (pathOnly.length > 1 && pathOnly.endsWith('/')) fail(from, 'trailing-slash link', pathOnly.slice(0, -1), pathOnly);
-  else if (!known.has(pathOnly)) linkTargets.add(pathOnly);
+  else if (!known.has(l)) linkTargets.add(l); // with its query string: /x?q can fail where /x works
 }
 await pool([...linkTargets], 6, async (l) => {
   const { hops, final } = await trustedChain(base + l);
