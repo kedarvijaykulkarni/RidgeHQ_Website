@@ -264,6 +264,36 @@
   @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg)];
 }
 
+/* Product-widget primitives (prototype kit): they mirror web.ridgehq.app's
+   Badge/Button and stay light "screens" in both themes (D3). */
+@utility demo-badge {
+  @apply rounded-md border border-app-border bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-app-muted uppercase;
+}
+@utility app-badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap;
+}
+@utility app-badge-success {
+  @apply border-st-success/20 bg-st-success/10 text-st-success-text;
+}
+@utility app-badge-warning {
+  @apply border-st-warning/20 bg-st-warning/10 text-st-warning-text;
+}
+@utility app-badge-info {
+  @apply border-st-info/20 bg-st-info/10 text-st-info-text;
+}
+@utility app-badge-neutral {
+  @apply border-st-neutral/20 bg-st-neutral/10 text-app-muted;
+}
+@utility app-badge-ai {
+  @apply border-purple-200 bg-purple-50 text-purple-700;
+}
+@utility app-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors;
+}
+@utility app-btn-primary {
+  @apply bg-app-teal-700 text-white shadow-sm hover:bg-app-teal-800;
+}
+
 /* 44px minimum touch target. */
 @utility tap {
   @apply min-h-11 min-w-11;

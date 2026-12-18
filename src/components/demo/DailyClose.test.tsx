@@ -1,0 +1,101 @@
+/**
+ * @jest-environment jsdom
+ */
+import * as React from "react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import { dailyCloseDemo } from "@/lib/config/demos/daily-close";
+import { cashVariance, dailyCloseTotals, formatMoney } from "@/components/demo/daily-close-model";
+import { DailyClose } from "@/components/demo/DailyClose";
+import { DailyCloseView } from "@/components/demo/DailyCloseView";
+import { DemoIsland } from "@/components/demo/DemoIsland";
+
+expect.extend(toHaveNoViolations);
+
+const id = "t-dc";
+
+describe("daily close model", () => {
+  it("adds takings by origin and method, and nets refunds and credit notes", () => {
+    const t = dailyCloseTotals(dailyCloseDemo);
+    expect(t.byOrigin).toEqual({ Online: 103.5, POS: 57, Partner: 90 });
+    expect(t.byMethod).toEqual({ cash: 57, card: 90, stripe: 103.5 });
+    expect(t.takings).toBe(250.5);
+    expect(t.net).toBe(230.5); // 250.50 − 0 refunds − 20 credit note
+    expect(t.commission).toBe(9);
+    expect(t.expected).toBe(157); // float 100 + cash 57
+  });
+
+  it("ignores cancelled orders", () => {
+    const t = dailyCloseTotals({
+      ...dailyCloseDemo,
+      orders: [{ no: "X", origin: "POS", status: "Cancelled", paid: 50, method: "cash", commission: 5 }],
+    });
+    expect(t.takings).toBe(0);
+    expect(t.commission).toBe(0);
+    expect(t.expected).toBe(100);
+  });
+
+  it("computes the variance in cents and treats bad input as 0", () => {
+    expect(cashVariance("137", 157)).toBe(-20);
+    expect(cashVariance("157.10", 157)).toBe(0.1);
+    expect(cashVariance("", 157)).toBe(-157);
+    expect(formatMoney(-20, "EUR")).toBe("−€20.00");
+  });
+});
+
+describe("DailyClose widget", () => {
+  it("shows Matches, then Short when counted cash is below expected, and closes the day", async () => {
+    render(<DailyClose data={dailyCloseDemo} idPrefix={id} />);
+    expect(screen.getByText("Matches")).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/Counted cash/), { target: { value: "137" } });
+    expect(screen.getByText("Short €20.00")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Simulate close day" }));
+    expect(screen.getByText(/Day closed by Marta at 19:05/)).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("Day closed. Cash difference −€20.00.");
+    await waitFor(() => expect(document.activeElement?.textContent).toMatch(/Day closed by/));
+  });
+
+  it("switches tabs with the arrow keys (WAI-ARIA tabs)", () => {
+    render(<DailyClose data={dailyCloseDemo} idPrefix={id} />);
+    const origin = screen.getByRole("tab", { name: "By origin" });
+    origin.focus();
+    fireEvent.keyDown(origin, { key: "ArrowRight" });
+    const method = screen.getByRole("tab", { name: "By method" });
+    expect(method.getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(method);
+    expect(screen.getByRole("tabpanel").id).toBe(`${id}-panel-method`);
+  });
+
+  it("has no axe violations, static or interactive", async () => {
+    const s = render(
+      <DailyCloseView data={dailyCloseDemo} idPrefix="s" tab="origin" counted="157.00" closed={null} />,
+    );
+    expect(await axe(s.container)).toHaveNoViolations();
+    s.unmount();
+    const i = render(<DailyClose data={dailyCloseDemo} idPrefix={id} />);
+    fireEvent.click(screen.getByRole("button", { name: "Simulate close day" }));
+    expect(await axe(i.container)).toHaveNoViolations();
+  });
+});
+
+describe("DemoIsland", () => {
+  it("keeps the static markup until loaded, then hands focus to the interactive twin", async () => {
+    render(
+      <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix: id }}>
+        <DailyCloseView data={dailyCloseDemo} idPrefix={id} tab="origin" counted="157.00" closed={null} />
+      </DemoIsland>,
+    );
+    const input = screen.getByLabelText(/Counted cash/);
+    await act(async () => {
+      input.focus(); // keyboard intent loads the interactive code
+    });
+    // The interactive twin replaces the static input (a new element, same id)
+    // and receives the focus the static one had.
+    await waitFor(() => expect(screen.getByLabelText(/Counted cash/)).not.toBe(input));
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText(/Counted cash/)));
+    fireEvent.change(screen.getByLabelText(/Counted cash/), { target: { value: "160" } });
+    expect(screen.getByText("Over €3.00")).toBeTruthy();
+  });
+});
