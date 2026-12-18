@@ -1,8 +1,8 @@
 version: 2
 updates:
-  # Security and patch updates for the website, as PRs into develop. next and
-  # react are pinned exactly in package.json and updated together in one
-  # grouped PR (next-react); other packages get one PR each.
+  # Version updates go to develop. Dependabot *security* updates always target
+  # the default branch (main), by GitHub's design; the owner merges those.
+  # next and react are pinned exactly and updated together (next-react group).
   - package-ecosystem: npm
     directory: /
     target-branch: develop
