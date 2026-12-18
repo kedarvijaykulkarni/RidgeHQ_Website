@@ -103,7 +103,7 @@ test('check.mjs fails a changed intermediate hop and never leaks the bypass head
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-'));
   fs.writeFileSync(path.join(tmp, 'm.json'), JSON.stringify(manifest));
   const env = { ...process.env, VERCEL_AUTOMATION_BYPASS_SECRET: 'sekret' };
-  delete env.CI;
+  delete env.CI; delete env.GITHUB_ACTIONS; delete env.VERCEL; // this test runs a local-manifest experiment on purpose
   const r = await new Promise((ok) => {
     const ch = spawn(process.execPath, ['scripts/seo-contract/check.mjs', '--base', site.origin, '--env', 'local', '--manifest', path.join(tmp, 'm.json')], { env });
     let out = '';
