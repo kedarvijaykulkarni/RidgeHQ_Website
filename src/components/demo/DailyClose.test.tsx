@@ -66,6 +66,19 @@ describe("DailyClose widget", () => {
     expect(method.getAttribute("aria-selected")).toBe("true");
     expect(document.activeElement).toBe(method);
     expect(screen.getByRole("tabpanel").id).toBe(`${id}-panel-method`);
+
+    const selected = () => screen.getByRole("tab", { selected: true });
+    fireEvent.keyDown(method, { key: "ArrowLeft" });
+    expect(selected().textContent).toBe("By origin");
+    expect(document.activeElement).toBe(selected());
+    fireEvent.keyDown(selected(), { key: "End" });
+    expect(selected().textContent).toBe("By method");
+    expect(document.activeElement).toBe(selected());
+    fireEvent.keyDown(selected(), { key: "Home" });
+    expect(selected().textContent).toBe("By origin");
+    expect(document.activeElement).toBe(selected());
+    fireEvent.keyDown(selected(), { key: "ArrowLeft" }); // wraps
+    expect(selected().textContent).toBe("By method");
   });
 
   it("has no axe violations, static or interactive", async () => {
@@ -97,6 +110,27 @@ describe("DemoIsland", () => {
     await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText(/Counted cash/)));
     fireEvent.change(screen.getByLabelText(/Counted cash/), { target: { value: "160" } });
     expect(screen.getByText("Over €3.00")).toBeTruthy();
+  });
+
+  it("holds the upgrade while a pointer press is in progress, then replays its click", async () => {
+    render(
+      <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix: id }}>
+        <DailyCloseView data={dailyCloseDemo} idPrefix={id} tab="origin" counted="157.00" closed={null} />
+      </DemoIsland>,
+    );
+    const staticButton = screen.getByRole("button", { name: "Simulate close day" });
+    fireEvent.pointerDown(staticButton);
+    // The press starts the load; the chunk resolves mid-press and the static
+    // button must still be there.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 50));
+    });
+    expect(screen.getByRole("button", { name: "Simulate close day" })).toBe(staticButton);
+    await act(async () => {
+      fireEvent.pointerUp(staticButton);
+      fireEvent.click(staticButton);
+    });
+    await waitFor(() => expect(screen.getByText(/Day closed by Marta/)).toBeTruthy());
   });
 
   it("keeps a value typed and replays a click made before the code loaded", async () => {
