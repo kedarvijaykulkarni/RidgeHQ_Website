@@ -17,7 +17,7 @@ export function Header() {
       <Container>
         <div className="flex h-16 items-center justify-between gap-6">
           <div className="flex items-center gap-6">
-            <Link href="/" aria-label="RidgeHQ home" className="flex items-center gap-2.5 rounded-md">
+            <Link href="/" aria-label="RidgeHQ home" className="flex min-h-11 items-center gap-2.5 rounded-md">
               <Image
                 src="/images/logo/ridgehq-logo-128x128.png"
                 alt=""
