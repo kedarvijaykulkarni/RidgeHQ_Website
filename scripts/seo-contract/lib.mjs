@@ -175,7 +175,7 @@ export async function pool(items, n, fn) {
 }
 
 export function parseSitemap(xml) {
-  return [...xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/g)].map((m) => {
+  return [...xml.matchAll(/<url(?=[\s>])[^>]*>([\s\S]*?)<\/url>/g)].map((m) => {
     const loc = (m[1].match(/<loc>([^<]*)<\/loc>/) || [])[1];
     const lastmod = (m[1].match(/<lastmod>([^<]*)<\/lastmod>/) || [])[1] || null;
     const videos = [...m[1].matchAll(/<video:content_loc>([^<]*)<\/video:content_loc>|<video:player_loc[^>]*>([^<]*)<\/video:player_loc>/g)].map((v) => v[1] || v[2]);
