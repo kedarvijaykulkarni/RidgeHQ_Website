@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Security and patch updates for the website. next/react are pinned exactly
+  # in package.json; Dependabot proposes each bump as its own PR into develop.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      next-react:
+        patterns: ["next", "eslint-config-next", "@next/*", "react", "react-dom", "@types/react", "@types/react-dom"]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
