@@ -113,9 +113,9 @@ await pool(pages, 6, async (p) => {
   const tries = { apex: `https://${apex}${p}`, http: `http://${host}${p}` };
   if (p !== '/') tries.slash = `${origin}${p}/`;
   for (const [k, u] of Object.entries(tries)) {
-    const { hops, final } = await chain(u);
+    const { hops, final, finalUrl } = await chain(u);
     await final.body?.cancel();
-    v[k] = { status: hops[0]?.status ?? final.status, location: hops[0] ? relOrigin(hops[0].location, origin) : null, hops: hops.length, finalStatus: final.status };
+    v[k] = { status: hops[0]?.status ?? final.status, location: hops[0] ? relOrigin(hops[0].location, origin) : null, hops: hops.length, chain: hops.map((h) => ({ status: h.status, location: relOrigin(h.location, origin) })), finalStatus: final.status, finalUrl: relOrigin(finalUrl, origin) };
   }
   variants[p] = v;
 });

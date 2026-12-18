@@ -53,6 +53,12 @@ test('a preview redirect to the production host is a change', async () => {
   assert.notEqual(relOrigin(r2.headers.get('location'), s2.origin, { prodToo: false }), a.location);
 });
 
+test('JSON-LD with spaced type attribute and apex links are seen', () => {
+  const r = parseHtml('<script type = "application/ld+json">{bad</script><a href="https://ridgehq.app/deleted">d</a>', O);
+  assert.ok(r.jsonld[0].__invalid);
+  assert.deepEqual(r.links, ['/deleted']);
+});
+
 test('parseHtml does not confuse data-content with content', () => {
   const r = parseHtml('<meta name="description" data-content="wrong" content="right">', O);
   assert.equal(r.description, 'right');

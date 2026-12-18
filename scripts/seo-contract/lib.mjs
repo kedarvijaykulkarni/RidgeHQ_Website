@@ -4,6 +4,8 @@
 import crypto from 'node:crypto';
 
 export const PROD_ORIGIN = 'https://www.ridgehq.app';
+// Hosts whose links count as internal (apex and http variants redirect to www).
+const SITE_ORIGINS = [PROD_ORIGIN, 'https://ridgehq.app', 'http://www.ridgehq.app', 'http://ridgehq.app'];
 const UA = 'RidgeHQ-SEO-Contract/1.0';
 const MAX_HOPS = 10;
 
@@ -97,16 +99,18 @@ export function parseHtml(html, origin, pageUrl = origin + '/') {
   const canonTag = links.find((l) => (attr(l, 'rel') || '').toLowerCase() === 'canonical');
   const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => decode(m[1].replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim());
-  const jsonld = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => {
-    try { return normalize(JSON.parse(m[1])); } catch { return { __invalid: sha256(m[1]) }; }
-  });
+  const jsonld = [...html.matchAll(/(<script\b(?:[^>"']|"[^"]*"|'[^']*')*>)([\s\S]*?)<\/script>/gi)]
+    .filter((m) => (attr(m[1], 'type') || '').trim().toLowerCase() === 'application/ld+json')
+    .map((m) => {
+      try { return normalize(JSON.parse(m[2])); } catch { return { __invalid: sha256(m[2]) }; }
+    });
   const hrefs = new Set();
   for (const m of html.matchAll(TAG('a'))) {
     const h = decode(attr(m[0], 'href'));
     if (!h || h.startsWith('#') || /^(mailto|tel|javascript):/i.test(h)) continue;
     let u;
     try { u = new URL(h, pageUrl); } catch { continue; } // relative to the page, not the root
-    if (u.origin === origin || u.origin === PROD_ORIGIN) hrefs.add(u.pathname + u.search);
+    if (u.origin === origin || SITE_ORIGINS.includes(u.origin)) hrefs.add(u.pathname + u.search);
   }
   return {
     title: title ? decode(title[1]).trim() : null,
@@ -144,10 +148,10 @@ export async function capture(path, origin, { headers } = {}) {
     return rec;
   }
   const body = await final.text();
-  if (final.status === 200 && rec.contentType === 'text/html') {
-    Object.assign(rec, parseHtml(body, origin, finalUrl));
-  } else if (final.status === 200) {
-    // Text endpoints: hash with the origin normalised so preview and production compare.
+  if (final.status === 200 && rec.contentType === 'text/html') Object.assign(rec, parseHtml(body, origin, finalUrl));
+  if (final.status === 200) {
+    // Every text body is hashed (origin and line endings normalised). Pages
+    // report a change; endpoints like robots.txt and verification files fail.
     rec.bodyHash = sha256(body.replace(/\r\n/g, '\n').split(origin).join('{origin}').split(PROD_ORIGIN).join('{origin}'));
   }
   return rec;

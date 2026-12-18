@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-18T12:04:37.359Z",
+ "capturedAt": "2026-12-18T12:07:57.622Z",
  "origin": "https://www.ridgehq.app",
  "baseline": {
   "commit": "08d5d3f3c10a0cb5e93b3e8c050e18838f95b4a6",
@@ -746,7 +746,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "f11ab3c0279f8bbb2150f07695e882838cef17d1ff8d5667052e64543f0a51f7"
   },
   "/96620dc422b84a70b923a33823ead4a1.txt": {
    "sources": [
@@ -938,7 +939,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "485b0baf062e1383093a89c3f47b361b894b440b1887b639a9b9aaaaae004962"
   },
   "/ai": {
    "sources": [
@@ -1165,7 +1167,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "4c71c51d044a5940897b26917cf8055b98ba599f394e589298d18c2667cf4614"
   },
   "/ai-copilot": {
    "sources": [
@@ -1386,7 +1389,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "68842fde09715826110ba886c41c3715a1c1414dbca851a8bdb7625ba7219547"
   },
   "/api/public/features": {
    "sources": [
@@ -1632,7 +1636,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "b0b3f8b6f63b61a525ae6b0134ece8ad9ee1ceaed06c8a5b46ca756be2c23f04"
   },
   "/blog/__seo-contract-probe": {
    "sources": [
@@ -1857,7 +1862,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "a9e9e8959231ff7a076dbe7fdd4c6cd3f0f8fa720796ad3381937bc895bfcfbb"
   },
   "/blog/ai-copilot-for-dive-center-operations": {
    "sources": [
@@ -2070,7 +2076,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8e072bc2930515c06d8968a89ca8bd922f779f694d43c6b3e153fd3a3d3d768d"
   },
   "/blog/ai-copilot-for-dive-center-scheduling-operations": {
    "sources": [
@@ -2280,7 +2287,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8e072bc2930515c06d8968a89ca8bd922f779f694d43c6b3e153fd3a3d3d768d"
   },
   "/blog/ai-copilot-operational-core-dive-management": {
    "sources": [
@@ -2494,7 +2502,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8e072bc2930515c06d8968a89ca8bd922f779f694d43c6b3e153fd3a3d3d768d"
   },
   "/blog/ai-copilot-scheduling-operations-aqua-roster": {
    "sources": [
@@ -2708,7 +2717,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8e072bc2930515c06d8968a89ca8bd922f779f694d43c6b3e153fd3a3d3d768d"
   },
   "/blog/ai-core-intelligence-operational-os": {
    "sources": [
@@ -2906,7 +2916,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "6810f4669035b1cb49c3376253869382fb6561d9614900f82d4424fc05224de6"
   },
   "/blog/ai-permission-gating-operations-surf-schools": {
    "sources": [
@@ -3116,7 +3127,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "2a4025b143e95782e759437d8d47ad409cecb2dc852c8cca8981e471ed4904db"
   },
   "/blog/ai-permission-gating-safe-operations": {
    "sources": [
@@ -3314,7 +3326,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "ea76f3607dd0ad1f7a3654b07a90f63316c811f93d445292802819db9927cc3e"
   },
   "/blog/ai-risk-confirmation-dive-center-operations": {
    "sources": [
@@ -3510,7 +3523,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "98da8caf062db7378d2210c2c3bd2312ce186e206b88207038c399bbd99cf026"
   },
   "/blog/core-scheduling-for-activity-businesses": {
    "sources": [
@@ -3707,7 +3721,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cfe738ca43eb106c82ef240e7b993d53b2477ac153caa62960a5838b2ab15369"
   },
   "/blog/database-level-multi-tenancy-data-security": {
    "sources": [
@@ -3906,7 +3921,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3e09bd5c70653dc0e5226ad479f05652cf0851f5ef222601be1d72a618688bc7"
   },
   "/blog/database-level-multi-tenancy-for-dive-centers": {
    "sources": [
@@ -4102,7 +4118,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3e09bd5c70653dc0e5226ad479f05652cf0851f5ef222601be1d72a618688bc7"
   },
   "/blog/enhancing-waivers-for-center-operations": {
    "sources": [
@@ -4317,7 +4334,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cab861ac77e17fe5306b8d225d6091a8b5cd31630ef30bf6cc8df34e6f8a4dd7"
   },
   "/blog/flat-pricing-0-commission-direct-bookings-dive-centers": {
    "sources": [
@@ -4513,7 +4531,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "9ec00c20d87e5459fa0bafcd023de6cfee73f4f013eaaa66981ce100b227fddb"
   },
   "/blog/flat-pricing-zero-commission-windsurf-schools": {
    "sources": [
@@ -4710,7 +4729,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "b122845686fa0f1982f738fbf9160cf6526be972896b9111b9ed09385bab6e1b"
   },
   "/blog/future-waiver-system-digital-compliance": {
    "sources": [
@@ -4924,7 +4944,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cab861ac77e17fe5306b8d225d6091a8b5cd31630ef30bf6cc8df34e6f8a4dd7"
   },
   "/blog/gear-maintenance-hold-dive-resorts": {
    "sources": [
@@ -5134,7 +5155,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "7399991633c6abfb1e3e2cc7d7935d4c85471349d279ba679cc3a0cf50ea175b"
   },
   "/blog/instructor-and-guide-scheduling-at-scale": {
    "sources": [
@@ -5331,7 +5353,8 @@
     "/tools",
     "/use-cases",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "9168a144f828ff2aa8ff44ccfa6e5515e45a4771e9c92d7218886598451a5a39"
   },
   "/blog/integrated-waiver-system-dive-operations": {
    "sources": [
@@ -5545,7 +5568,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cab861ac77e17fe5306b8d225d6091a8b5cd31630ef30bf6cc8df34e6f8a4dd7"
   },
   "/blog/integrated-waiver-systems-for-surf-camps": {
    "sources": [
@@ -5743,7 +5767,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "78fb537778ed985431e80add59f05778e7349014de7d451c981a99b98ecf8a73"
   },
   "/blog/kitesurf-school-waivers-gear-check-in": {
    "sources": [
@@ -5956,7 +5981,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "9047290a007efa578db0985977832de7d46e00e3216af6b0c05e7187ca039985"
   },
   "/blog/managing-waivers-in-ski-school-software": {
    "sources": [
@@ -6153,7 +6179,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "164b9df0cec7ead713f2948f3348ed77667812cf03b4875437d00a8b1ce99f51"
   },
   "/blog/native-ai-operational-intelligence-ridgehq": {
    "sources": [
@@ -6367,7 +6394,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8e072bc2930515c06d8968a89ca8bd922f779f694d43c6b3e153fd3a3d3d768d"
   },
   "/blog/operational-ai-core-kayak-booking-software": {
    "sources": [
@@ -6564,7 +6592,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "720153cc7c54547785383cc81e0ac11f64fd1c6b3941b7dbdf173de83bb668bc"
   },
   "/blog/operational-core-dive-center-management": {
    "sources": [
@@ -6761,7 +6790,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "b52d361ea1c727381415379afd000711a5d0504b399e94a02eabbfd522cf99a5"
   },
   "/blog/order-immutability-credit-note-on-change": {
    "sources": [
@@ -6958,7 +6988,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "d80542132c87a50897a1fe4d263e85fefedb6f8b656285186de9f28afb67f002"
   },
   "/blog/order-immutability-credit-notes-divescenes": {
    "sources": [
@@ -7159,7 +7190,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "d80542132c87a50897a1fe4d263e85fefedb6f8b656285186de9f28afb67f002"
   },
   "/blog/rafting-booking-software-waivers": {
    "sources": [
@@ -7355,7 +7387,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "ce559869863ebf8d3ed41eadb6f206692046695f829cb5ed0e6413da7f40a3f8"
   },
   "/blog/retaining-financial-visibility-direct-payments": {
    "sources": [
@@ -7566,7 +7599,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "381f67ddd24474d0a7008e6be622e30b373c0a1d95aaa6f21febde1f1103316f"
   },
   "/blog/rls-multi-tenancy-data-security-sailing-schools": {
    "sources": [
@@ -7765,7 +7799,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "a503abb704bf82bef058ef56833d8beddd6c2ab251738df45b8c0400a51ed291"
   },
   "/blog/role-based-permissions-dive-center-operations": {
    "sources": [
@@ -7964,7 +7999,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "e0413178b1db6c6997595ccebc986f4e10a40462eb28fbc5855e6924e55747e7"
   },
   "/blog/role-based-permissions-dive-center-saas": {
    "sources": [
@@ -8160,7 +8196,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "e0413178b1db6c6997595ccebc986f4e10a40462eb28fbc5855e6924e55747e7"
   },
   "/blog/role-based-staff-permissions-dive-resort-software": {
    "sources": [
@@ -8373,7 +8410,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "51d282b614796811bd543718eb07b11732c94d4248ae3f7d9e4bb5724932be8e"
   },
   "/blog/surf-school-waivers-and-check-in": {
    "sources": [
@@ -8585,7 +8623,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "01ac21a3a4c4fd1b424784149f6f67dcc19e59fa526429e3bb5e5c2a29636d4c"
   },
   "/blog/the-real-cost-of-manual-admin-in-activity-businesses": {
    "sources": [
@@ -8783,7 +8822,8 @@
     "/tools",
     "/tools/admin-time-cost-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "dfe22a187ac2ade89b5858537d25b9664cae9398c8a38557ab4d8acdf39855f3"
   },
   "/blog/waiver-system-dive-center-operations": {
    "sources": [
@@ -8994,7 +9034,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cab861ac77e17fe5306b8d225d6091a8b5cd31630ef30bf6cc8df34e6f8a4dd7"
   },
   "/book-demo": {
    "sources": [
@@ -9199,7 +9240,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "a3e92de3e9cb73c274f058ca91e67ae7b44bff95396220851064ca8d222e1029"
   },
   "/case-studies": {
    "sources": [
@@ -9361,7 +9403,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "61e4910dc882f72aa4806becdf8023e0fe00723297362da5d9f245ae62b65336"
   },
   "/case-studies/__seo-contract-probe": {
    "sources": [
@@ -9573,7 +9616,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "aa5ae3eec5a49e613679dc15b903df14c743c8ce3354c4699e3f107e1e2413b1"
   },
   "/compare/__seo-contract-probe": {
    "sources": [
@@ -9756,7 +9800,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "1917bf75efcfc4377591e477af1f76a15d5882f56c0cc810071ac41749358375"
   },
   "/compare/spreadsheets-and-manual-tools": {
    "sources": [
@@ -9927,7 +9972,8 @@
     "/tools",
     "/tools/admin-time-cost-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "402b525a6134b1ca814f449fe72dbf286a0e97d11302cd2cceb130abc90efa7a"
   },
   "/contact": {
    "sources": [
@@ -10091,7 +10137,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8c55757d6fe1ecc7c0f3a2f7a87b16ececcd78e1bad408f9de4eb279e13cbdf7"
   },
   "/demo": {
    "sources": [
@@ -10299,7 +10346,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "a3e92de3e9cb73c274f058ca91e67ae7b44bff95396220851064ca8d222e1029"
   },
   "/design-partners": {
    "sources": [
@@ -10512,7 +10560,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "05c4f33eb0d4fe912fd28b37690ff1dbda8f396883e3552f38eda4997af3fa7c"
   },
   "/docs": {
    "sources": [
@@ -10733,7 +10782,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "69f0f149b9b09b1458045c78675cdd663433614ad62fc4c85934165e5cfb9366"
   },
   "/file.svg": {
    "sources": [
@@ -10785,7 +10835,8 @@
    "h1": [],
    "jsonldTypes": [],
    "jsonld": [],
-   "links": []
+   "links": [],
+   "bodyHash": "46b571d731bbb19c4a27887be40e77b0f5980f857e9e9839b415fb7ceda3eb69"
   },
   "/images/footer.svg": {
    "sources": [
@@ -11362,7 +11413,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "1b348ad48b81becd0116eb24a075403c5f7462691e6d50729f9f22ce5a298ab8"
   },
   "/llm.txt": {
    "sources": [
@@ -11621,7 +11673,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "69f0f149b9b09b1458045c78675cdd663433614ad62fc4c85934165e5cfb9366"
   },
   "/next.svg": {
    "sources": [
@@ -11869,7 +11922,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "c4369278edfd7d2abb003ad4140c18808a0513f6dab9d3c1f4bbbda150344a64"
   },
   "/platform/__seo-contract-probe": {
    "sources": [
@@ -12111,7 +12165,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "5f4fd298bcae0cb0ecf24c2f0658d310c2a1c1ec5e969efafc1e634e944e3b69"
   },
   "/platform/customers-participants": {
    "sources": [
@@ -12342,7 +12397,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "d1639124b9a73c5fc03836cd000d760c9d4ee80daa2373e45d6e556c0a1ccf3e"
   },
   "/platform/gear-rentals": {
    "sources": [
@@ -12568,7 +12624,8 @@
     "/tools",
     "/use-cases",
     "/use-cases/equipment-coordination"
-   ]
+   ],
+   "bodyHash": "35bcc9788621b6b69823f8e79328fc0eee194e943c2bb3c68389533821c74ce7"
   },
   "/platform/payments": {
    "sources": [
@@ -12798,7 +12855,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "b40f3286766824a0a8541aef973342cc6f7e34dc95ef227130defa3e545b1612"
   },
   "/platform/scheduling": {
    "sources": [
@@ -13029,7 +13087,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "65d2b6827fa58957110d9020e2aeed18a40b7e82410e04c325d2536bfeb9115a"
   },
   "/platform/staff": {
    "sources": [
@@ -13251,7 +13310,8 @@
     "/tools",
     "/use-cases",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "1d320172b78db1075e1c69f236c2655cbe8b1b70101a52491bc46ac140827c72"
   },
   "/press": {
    "sources": [
@@ -13478,7 +13538,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "da5830a90745551d4b4ac45ed14d18b067b21d799dc5160a7886b24e102546da"
   },
   "/pricing": {
    "sources": [
@@ -13661,7 +13722,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "25a0cfac71379bcfb800044a705b7740ca30616b29fea631eefbe3fc97d07b70"
   },
   "/privacy": {
    "sources": [
@@ -13825,7 +13887,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "9ccd6f680f32f9c9c4a6752e0f9d11d98363762a92db176e9bedb9935f2cd82b"
   },
   "/products": {
    "sources": [
@@ -14087,7 +14150,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "2bb8e96fef22471666929034a355e475bf1d1dcb5ec03be4fd38e1e7090bbb12"
   },
   "/products/__seo-contract-probe": {
    "sources": [
@@ -14370,7 +14434,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "6fd25d914a3319c5ac7a5d8c7dafd8b973a99cb9fe3d22fdc24fedfcd5efe161"
   },
   "/products/channel-manager": {
    "sources": [
@@ -14624,7 +14689,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3f570e8c6e5630377989aea72b13833d01196a7f4a148f4bb80104cd8e1e4c89"
   },
   "/products/rental-app": {
    "sources": [
@@ -14894,7 +14960,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "f6958e4782b90483f4adf534026cc710d198153d887e9c0abd4915af0063905e"
   },
   "/products/waiver-app": {
    "sources": [
@@ -15164,7 +15231,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "496b857a02adde8a028e99ad2ec2ba6b841ba1a48e4c1d689878baa18040a6c6"
   },
   "/resources": {
    "sources": [
@@ -15357,7 +15425,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "b0b3f8b6f63b61a525ae6b0134ece8ad9ee1ceaed06c8a5b46ca756be2c23f04"
   },
   "/robots.txt": {
    "sources": [
@@ -15593,7 +15662,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "72e08b0f3c2b1901081ac79f972da3d0b779cefa063c54a3a913b180a9ccd4e9"
   },
   "/sitemap.xml": {
    "sources": [
@@ -15780,7 +15850,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "4f4a827ecf8383605fcfe73078cd3e38dfaf10c86d505f13ce6555e46cdf8abf"
   },
   "/solutions/__seo-contract-probe": {
    "sources": [
@@ -16044,7 +16115,8 @@
     "/tools/revenue-leakage-calculator",
     "/use-cases",
     "/use-cases/equipment-coordination"
-   ]
+   ],
+   "bodyHash": "b30b4315e610a046374e46be44b571fe3b379e54e87113edfd6e442561547636"
   },
   "/solutions/boat-rental-courses": {
    "sources": [
@@ -16297,7 +16369,8 @@
     "/tools/capacity-utilization-calculator",
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "e18eae226b2b285221fa1174ceb5cedcce96b647bd54ea16e4a8c364403066ab"
   },
   "/solutions/dive-centers": {
    "sources": [
@@ -16564,7 +16637,8 @@
     "/tools/revenue-leakage-calculator",
     "/tools/roi-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "7b6021ac10a009d5a5ebcd6cc20bd0e2684fd2a43886658e205472dde39a7b12"
   },
   "/solutions/dive-resorts": {
    "sources": [
@@ -16818,7 +16892,8 @@
     "/tools/revenue-leakage-calculator",
     "/tools/roi-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "8b8a3c3fb856571e89112dbe91c7498ceb57e15e99583ca5023bebca3a86d344"
   },
   "/solutions/kayak-rental-tours": {
    "sources": [
@@ -17073,7 +17148,8 @@
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases",
     "/use-cases/equipment-coordination"
-   ]
+   ],
+   "bodyHash": "5cc09326c5c783c2833dcaada475e2a8b931540d053a39491057082e7135e0a1"
   },
   "/solutions/kitesurf-schools": {
    "sources": [
@@ -17333,7 +17409,8 @@
     "/tools/no-show-cost-calculator",
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "72df7fff0989684388e85f3a78e882ff2e7e3f27f3e0cab6ee735be39e0a5ef6"
   },
   "/solutions/outdoor-whitewater": {
    "sources": [
@@ -17586,7 +17663,8 @@
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "dba4ad7a57544281879822b02b989400506ee0439bb6c9dbf993a981d6278cb5"
   },
   "/solutions/sailing-schools": {
    "sources": [
@@ -17848,7 +17926,8 @@
     "/tools/cac-ltv-calculator",
     "/tools/instructor-utilization-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "99821d31b86ef40dd88d98e0c922c434efa2826a7dafb18cca06b1b7712b400d"
   },
   "/solutions/ski-schools": {
    "sources": [
@@ -18109,7 +18188,8 @@
     "/tools/roi-calculator",
     "/use-cases",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "f9b708e8f31eb6e4f3e7e82a60cba1104a5119b6944e3ba047dd2d63e42db31a"
   },
   "/solutions/surf-camps": {
    "sources": [
@@ -18362,7 +18442,8 @@
     "/tools/revenue-leakage-calculator",
     "/tools/roi-calculator",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "63b458fac5381836763e34b6263ca5ebbb6c6a7fe9cd6f9fd33a69e81009d400"
   },
   "/solutions/surf-schools": {
    "sources": [
@@ -18625,7 +18706,8 @@
     "/tools/no-show-cost-calculator",
     "/use-cases",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "7bda9513e61f459b4d0227f0f0e4cf091cfc3149f6c11fa8b2ddad117f70d2c3"
   },
   "/solutions/windsurf-schools": {
    "sources": [
@@ -18880,7 +18962,8 @@
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases",
     "/use-cases/equipment-coordination"
-   ]
+   ],
+   "bodyHash": "14dc3823c8b1092c1d284e0c71d251649894bc1c091cb00e88bd4fcf5654f3e5"
   },
   "/terms": {
    "sources": [
@@ -19044,7 +19127,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3dfc1da0da17dd8c8f0caf15e3dbbe5697cba29e4ca8d37a69614908b7a9dc6a"
   },
   "/thank-you": {
    "sources": [
@@ -19186,7 +19270,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "95fcd7b725965cdb1e61efb26ed1e01858c1cc6aa42c69144dd00d70bb8980d0"
   },
   "/tools": {
    "sources": [
@@ -19360,7 +19445,8 @@
     "/tools/roi-calculator",
     "/tools/spreadsheet-readiness-assessment",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "39e091837025f03550a4ebc461235760e14b7abadc7b6f5c890102ce1e20cb81"
   },
   "/tools/admin-time-cost-calculator": {
    "sources": [
@@ -19533,7 +19619,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "9e22028aa402634c8105fe25c2bc8621bd44188311b4cc0cb6585329f4c42c89"
   },
   "/tools/break-even-calculator": {
    "sources": [
@@ -19706,7 +19793,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "10ac4278abd28f053fb54d96642a83a957051c2e233db448231fd2f95beb61e3"
   },
   "/tools/cac-ltv-calculator": {
    "sources": [
@@ -19878,7 +19966,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "0f94b4f1cf3274765b629c13bdd5a12a2aa8db26d8a1d1162fe55f9252fc0640"
   },
   "/tools/cancellation-cost-calculator": {
    "sources": [
@@ -20053,7 +20142,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cdaf061f4e626a4583a2043d6edb0ce622a1ec14d641d6f5c1bdc87fdef8c569"
   },
   "/tools/capacity-utilization-calculator": {
    "sources": [
@@ -20229,7 +20319,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3da03ff49e9e933bb1c06cb5ce564532ba6fd2ec0c572266e3866cb58ef4e460"
   },
   "/tools/instructor-utilization-calculator": {
    "sources": [
@@ -20404,7 +20495,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "ee3d3efd8ae237309a2f7622606e8119d031d88c2720caf8efefcc5294539b1b"
   },
   "/tools/no-show-cost-calculator": {
    "sources": [
@@ -20576,7 +20668,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "fad65b446d8783381898c1ae7b5317c0f80aeb15fc5751ec73e4c0f973d83afc"
   },
   "/tools/revenue-leakage-calculator": {
    "sources": [
@@ -20750,7 +20843,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "1ef81a82fc08d1e91ff26c77156a23d40c02f275f3ac3145c75b3ca7babd8f53"
   },
   "/tools/roi-calculator": {
    "sources": [
@@ -20922,7 +21016,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "3f72eff61db450996c021d0f7da9c33e6d3632db850d8f32afc4a5d102832c5c"
   },
   "/tools/spreadsheet-readiness-assessment": {
    "sources": [
@@ -21095,7 +21190,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "cc70741dca3a101e036166aeebf7839a5150651fae159d28c196a5c37403cb59"
   },
   "/use-cases": {
    "sources": [
@@ -21294,7 +21390,8 @@
     "/use-cases",
     "/use-cases/equipment-coordination",
     "/use-cases/instructor-scheduling"
-   ]
+   ],
+   "bodyHash": "4998d26feb5ba68fa35ac372c58f1f7f89f3f95f98ef0b09a5ce896629e98d1a"
   },
   "/use-cases/__seo-contract-probe": {
    "sources": [
@@ -21504,7 +21601,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "69979ce2b8a693d928a5ed0979ca95a9be2ea1764388b94c2ab563cfe9c469fb"
   },
   "/use-cases/instructor-scheduling": {
    "sources": [
@@ -21700,7 +21798,8 @@
     "/terms",
     "/tools",
     "/use-cases"
-   ]
+   ],
+   "bodyHash": "d9b88070762660985cefb84b1af5b1a82a10a4d6c1501cadfff0c752308630b3"
   },
   "/vercel.svg": {
    "sources": [
@@ -21737,13 +21836,27 @@
     "status": 308,
     "location": "{origin}/",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/"
    },
    "http": {
     "status": 308,
     "location": "{origin}/",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/"
    }
   },
   "/about": {
@@ -21751,19 +21864,40 @@
     "status": 308,
     "location": "{origin}/about",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/about"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/about"
    },
    "http": {
     "status": 308,
     "location": "{origin}/about",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/about"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/about"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/about",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/about"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/about"
    }
   },
   "/ai": {
@@ -21771,19 +21905,40 @@
     "status": 308,
     "location": "{origin}/ai",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai"
    },
    "http": {
     "status": 308,
     "location": "{origin}/ai",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/ai",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai"
    }
   },
   "/ai-copilot": {
@@ -21791,19 +21946,40 @@
     "status": 308,
     "location": "{origin}/ai-copilot",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai-copilot"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai-copilot"
    },
    "http": {
     "status": 308,
     "location": "{origin}/ai-copilot",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai-copilot"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai-copilot"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/ai-copilot",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/ai-copilot"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/ai-copilot"
    }
   },
   "/blog": {
@@ -21811,19 +21987,40 @@
     "status": 308,
     "location": "{origin}/blog",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog"
    }
   },
   "/blog/ai-copilot-for-boat-rental-operations": {
@@ -21831,19 +22028,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-boat-rental-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-boat-rental-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-boat-rental-operations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-boat-rental-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-boat-rental-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-boat-rental-operations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-boat-rental-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-boat-rental-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-boat-rental-operations"
    }
   },
   "/blog/ai-copilot-for-dive-center-scheduling-operations": {
@@ -21851,19 +22069,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-copilot-for-dive-center-scheduling-operations"
    }
   },
   "/blog/ai-core-intelligence-operational-os": {
@@ -21871,19 +22110,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-core-intelligence-operational-os",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-core-intelligence-operational-os"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-core-intelligence-operational-os"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-core-intelligence-operational-os",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-core-intelligence-operational-os"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-core-intelligence-operational-os"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-core-intelligence-operational-os",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-core-intelligence-operational-os"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-core-intelligence-operational-os"
    }
   },
   "/blog/ai-permission-gating-operations-surf-schools": {
@@ -21891,19 +22151,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-operations-surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-operations-surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-operations-surf-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-operations-surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-operations-surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-operations-surf-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-operations-surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-operations-surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-operations-surf-schools"
    }
   },
   "/blog/ai-permission-gating-safe-operations": {
@@ -21911,19 +22192,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-safe-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-safe-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-safe-operations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-safe-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-safe-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-safe-operations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-permission-gating-safe-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-permission-gating-safe-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-permission-gating-safe-operations"
    }
   },
   "/blog/ai-risk-confirmation-dive-center-operations": {
@@ -21931,19 +22233,40 @@
     "status": 308,
     "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/ai-risk-confirmation-dive-center-operations"
    }
   },
   "/blog/core-scheduling-for-activity-businesses": {
@@ -21951,19 +22274,40 @@
     "status": 308,
     "location": "{origin}/blog/core-scheduling-for-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/core-scheduling-for-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/core-scheduling-for-activity-businesses"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/core-scheduling-for-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/core-scheduling-for-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/core-scheduling-for-activity-businesses"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/core-scheduling-for-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/core-scheduling-for-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/core-scheduling-for-activity-businesses"
    }
   },
   "/blog/database-level-multi-tenancy-for-dive-centers": {
@@ -21971,19 +22315,40 @@
     "status": 308,
     "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/database-level-multi-tenancy-for-dive-centers"
    }
   },
   "/blog/flat-pricing-0-commission-direct-bookings-dive-centers": {
@@ -21991,19 +22356,40 @@
     "status": 308,
     "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
    }
   },
   "/blog/flat-pricing-zero-commission-windsurf-schools": {
@@ -22011,19 +22397,40 @@
     "status": 308,
     "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/flat-pricing-zero-commission-windsurf-schools"
    }
   },
   "/blog/gear-maintenance-hold-dive-resorts": {
@@ -22031,19 +22438,40 @@
     "status": 308,
     "location": "{origin}/blog/gear-maintenance-hold-dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/gear-maintenance-hold-dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/gear-maintenance-hold-dive-resorts"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/gear-maintenance-hold-dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/gear-maintenance-hold-dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/gear-maintenance-hold-dive-resorts"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/gear-maintenance-hold-dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/gear-maintenance-hold-dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/gear-maintenance-hold-dive-resorts"
    }
   },
   "/blog/instructor-and-guide-scheduling-at-scale": {
@@ -22051,19 +22479,40 @@
     "status": 308,
     "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/instructor-and-guide-scheduling-at-scale"
    }
   },
   "/blog/integrated-waiver-systems-for-surf-camps": {
@@ -22071,19 +22520,40 @@
     "status": 308,
     "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/integrated-waiver-systems-for-surf-camps"
    }
   },
   "/blog/kitesurf-school-waivers-gear-check-in": {
@@ -22091,19 +22561,40 @@
     "status": 308,
     "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/kitesurf-school-waivers-gear-check-in"
    }
   },
   "/blog/managing-waivers-in-ski-school-software": {
@@ -22111,19 +22602,40 @@
     "status": 308,
     "location": "{origin}/blog/managing-waivers-in-ski-school-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/managing-waivers-in-ski-school-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/managing-waivers-in-ski-school-software"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/managing-waivers-in-ski-school-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/managing-waivers-in-ski-school-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/managing-waivers-in-ski-school-software"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/managing-waivers-in-ski-school-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/managing-waivers-in-ski-school-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/managing-waivers-in-ski-school-software"
    }
   },
   "/blog/operational-ai-core-kayak-booking-software": {
@@ -22131,19 +22643,40 @@
     "status": 308,
     "location": "{origin}/blog/operational-ai-core-kayak-booking-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-ai-core-kayak-booking-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-ai-core-kayak-booking-software"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/operational-ai-core-kayak-booking-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-ai-core-kayak-booking-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-ai-core-kayak-booking-software"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/operational-ai-core-kayak-booking-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-ai-core-kayak-booking-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-ai-core-kayak-booking-software"
    }
   },
   "/blog/operational-core-dive-center-management": {
@@ -22151,19 +22684,40 @@
     "status": 308,
     "location": "{origin}/blog/operational-core-dive-center-management",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-core-dive-center-management"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-core-dive-center-management"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/operational-core-dive-center-management",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-core-dive-center-management"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-core-dive-center-management"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/operational-core-dive-center-management",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/operational-core-dive-center-management"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/operational-core-dive-center-management"
    }
   },
   "/blog/order-immutability-credit-note-on-change": {
@@ -22171,19 +22725,40 @@
     "status": 308,
     "location": "{origin}/blog/order-immutability-credit-note-on-change",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/order-immutability-credit-note-on-change"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/order-immutability-credit-note-on-change"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/order-immutability-credit-note-on-change",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/order-immutability-credit-note-on-change"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/order-immutability-credit-note-on-change"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/order-immutability-credit-note-on-change",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/order-immutability-credit-note-on-change"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/order-immutability-credit-note-on-change"
    }
   },
   "/blog/rafting-booking-software-waivers": {
@@ -22191,19 +22766,40 @@
     "status": 308,
     "location": "{origin}/blog/rafting-booking-software-waivers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rafting-booking-software-waivers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rafting-booking-software-waivers"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/rafting-booking-software-waivers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rafting-booking-software-waivers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rafting-booking-software-waivers"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/rafting-booking-software-waivers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rafting-booking-software-waivers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rafting-booking-software-waivers"
    }
   },
   "/blog/retaining-financial-visibility-direct-payments": {
@@ -22211,19 +22807,40 @@
     "status": 308,
     "location": "{origin}/blog/retaining-financial-visibility-direct-payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/retaining-financial-visibility-direct-payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/retaining-financial-visibility-direct-payments"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/retaining-financial-visibility-direct-payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/retaining-financial-visibility-direct-payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/retaining-financial-visibility-direct-payments"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/retaining-financial-visibility-direct-payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/retaining-financial-visibility-direct-payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/retaining-financial-visibility-direct-payments"
    }
   },
   "/blog/rls-multi-tenancy-data-security-sailing-schools": {
@@ -22231,19 +22848,40 @@
     "status": 308,
     "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/rls-multi-tenancy-data-security-sailing-schools"
    }
   },
   "/blog/role-based-permissions-dive-center-saas": {
@@ -22251,19 +22889,40 @@
     "status": 308,
     "location": "{origin}/blog/role-based-permissions-dive-center-saas",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-permissions-dive-center-saas"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-permissions-dive-center-saas"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/role-based-permissions-dive-center-saas",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-permissions-dive-center-saas"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-permissions-dive-center-saas"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/role-based-permissions-dive-center-saas",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-permissions-dive-center-saas"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-permissions-dive-center-saas"
    }
   },
   "/blog/role-based-staff-permissions-dive-resort-software": {
@@ -22271,19 +22930,40 @@
     "status": 308,
     "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/role-based-staff-permissions-dive-resort-software"
    }
   },
   "/blog/surf-school-waivers-and-check-in": {
@@ -22291,19 +22971,40 @@
     "status": 308,
     "location": "{origin}/blog/surf-school-waivers-and-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/surf-school-waivers-and-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/surf-school-waivers-and-check-in"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/surf-school-waivers-and-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/surf-school-waivers-and-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/surf-school-waivers-and-check-in"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/surf-school-waivers-and-check-in",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/surf-school-waivers-and-check-in"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/surf-school-waivers-and-check-in"
    }
   },
   "/blog/the-real-cost-of-manual-admin-in-activity-businesses": {
@@ -22311,19 +23012,40 @@
     "status": 308,
     "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/the-real-cost-of-manual-admin-in-activity-businesses"
    }
   },
   "/blog/waiver-system-dive-center-operations": {
@@ -22331,19 +23053,40 @@
     "status": 308,
     "location": "{origin}/blog/waiver-system-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/waiver-system-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/waiver-system-dive-center-operations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/blog/waiver-system-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/waiver-system-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/waiver-system-dive-center-operations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/blog/waiver-system-dive-center-operations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/blog/waiver-system-dive-center-operations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/blog/waiver-system-dive-center-operations"
    }
   },
   "/book-demo": {
@@ -22351,19 +23094,40 @@
     "status": 308,
     "location": "{origin}/book-demo",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/book-demo"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/book-demo"
    },
    "http": {
     "status": 308,
     "location": "{origin}/book-demo",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/book-demo"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/book-demo"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/book-demo",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/book-demo"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/book-demo"
    }
   },
   "/case-studies": {
@@ -22371,19 +23135,40 @@
     "status": 308,
     "location": "{origin}/case-studies",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/case-studies"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/case-studies"
    },
    "http": {
     "status": 308,
     "location": "{origin}/case-studies",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/case-studies"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/case-studies"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/case-studies",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/case-studies"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/case-studies"
    }
   },
   "/compare": {
@@ -22391,19 +23176,40 @@
     "status": 308,
     "location": "{origin}/compare",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare"
    },
    "http": {
     "status": 308,
     "location": "{origin}/compare",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/compare",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare"
    }
   },
   "/compare/commission-based-booking-platforms": {
@@ -22411,19 +23217,40 @@
     "status": 308,
     "location": "{origin}/compare/commission-based-booking-platforms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/commission-based-booking-platforms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/commission-based-booking-platforms"
    },
    "http": {
     "status": 308,
     "location": "{origin}/compare/commission-based-booking-platforms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/commission-based-booking-platforms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/commission-based-booking-platforms"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/compare/commission-based-booking-platforms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/commission-based-booking-platforms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/commission-based-booking-platforms"
    }
   },
   "/compare/spreadsheets-and-manual-tools": {
@@ -22431,19 +23258,40 @@
     "status": 308,
     "location": "{origin}/compare/spreadsheets-and-manual-tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/spreadsheets-and-manual-tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/spreadsheets-and-manual-tools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/compare/spreadsheets-and-manual-tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/spreadsheets-and-manual-tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/spreadsheets-and-manual-tools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/compare/spreadsheets-and-manual-tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/compare/spreadsheets-and-manual-tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/compare/spreadsheets-and-manual-tools"
    }
   },
   "/contact": {
@@ -22451,19 +23299,40 @@
     "status": 308,
     "location": "{origin}/contact",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/contact"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/contact"
    },
    "http": {
     "status": 308,
     "location": "{origin}/contact",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/contact"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/contact"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/contact",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/contact"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/contact"
    }
   },
   "/design-partners": {
@@ -22471,19 +23340,40 @@
     "status": 308,
     "location": "{origin}/design-partners",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/design-partners"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/design-partners"
    },
    "http": {
     "status": 308,
     "location": "{origin}/design-partners",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/design-partners"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/design-partners"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/design-partners",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/design-partners"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/design-partners"
    }
   },
   "/docs": {
@@ -22491,19 +23381,40 @@
     "status": 308,
     "location": "{origin}/docs",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/docs"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/docs"
    },
    "http": {
     "status": 308,
     "location": "{origin}/docs",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/docs"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/docs"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/docs",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/docs"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/docs"
    }
   },
   "/google27cb1a7f4a3d8201.html": {
@@ -22511,19 +23422,40 @@
     "status": 308,
     "location": "{origin}/google27cb1a7f4a3d8201.html",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/google27cb1a7f4a3d8201.html"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/google27cb1a7f4a3d8201.html"
    },
    "http": {
     "status": 308,
     "location": "{origin}/google27cb1a7f4a3d8201.html",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/google27cb1a7f4a3d8201.html"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/google27cb1a7f4a3d8201.html"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/google27cb1a7f4a3d8201.html",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/google27cb1a7f4a3d8201.html"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/google27cb1a7f4a3d8201.html"
    }
   },
   "/integrations": {
@@ -22531,19 +23463,40 @@
     "status": 308,
     "location": "{origin}/integrations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/integrations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/integrations"
    },
    "http": {
     "status": 308,
     "location": "{origin}/integrations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/integrations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/integrations"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/integrations",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/integrations"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/integrations"
    }
   },
   "/platform": {
@@ -22551,19 +23504,40 @@
     "status": 308,
     "location": "{origin}/platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform"
    }
   },
   "/platform/bookings-pos": {
@@ -22571,19 +23545,40 @@
     "status": 308,
     "location": "{origin}/platform/bookings-pos",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/bookings-pos"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/bookings-pos"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/bookings-pos",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/bookings-pos"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/bookings-pos"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/bookings-pos",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/bookings-pos"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/bookings-pos"
    }
   },
   "/platform/customers-participants": {
@@ -22591,19 +23586,40 @@
     "status": 308,
     "location": "{origin}/platform/customers-participants",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/customers-participants"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/customers-participants"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/customers-participants",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/customers-participants"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/customers-participants"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/customers-participants",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/customers-participants"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/customers-participants"
    }
   },
   "/platform/gear-rentals": {
@@ -22611,19 +23627,40 @@
     "status": 308,
     "location": "{origin}/platform/gear-rentals",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/gear-rentals"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/gear-rentals"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/gear-rentals",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/gear-rentals"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/gear-rentals"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/gear-rentals",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/gear-rentals"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/gear-rentals"
    }
   },
   "/platform/payments": {
@@ -22631,19 +23668,40 @@
     "status": 308,
     "location": "{origin}/platform/payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/payments"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/payments"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/payments",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/payments"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/payments"
    }
   },
   "/platform/scheduling": {
@@ -22651,19 +23709,40 @@
     "status": 308,
     "location": "{origin}/platform/scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/scheduling"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/scheduling"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/scheduling"
    }
   },
   "/platform/staff": {
@@ -22671,19 +23750,40 @@
     "status": 308,
     "location": "{origin}/platform/staff",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/staff"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/staff"
    },
    "http": {
     "status": 308,
     "location": "{origin}/platform/staff",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/staff"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/staff"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/platform/staff",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/platform/staff"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/platform/staff"
    }
   },
   "/press": {
@@ -22691,19 +23791,40 @@
     "status": 308,
     "location": "{origin}/press",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/press"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/press"
    },
    "http": {
     "status": 308,
     "location": "{origin}/press",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/press"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/press"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/press",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/press"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/press"
    }
   },
   "/pricing": {
@@ -22711,19 +23832,40 @@
     "status": 308,
     "location": "{origin}/pricing",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/pricing"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/pricing"
    },
    "http": {
     "status": 308,
     "location": "{origin}/pricing",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/pricing"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/pricing"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/pricing",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/pricing"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/pricing"
    }
   },
   "/privacy": {
@@ -22731,19 +23873,40 @@
     "status": 308,
     "location": "{origin}/privacy",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/privacy"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/privacy"
    },
    "http": {
     "status": 308,
     "location": "{origin}/privacy",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/privacy"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/privacy"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/privacy",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/privacy"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/privacy"
    }
   },
   "/products": {
@@ -22751,19 +23914,40 @@
     "status": 308,
     "location": "{origin}/products",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products"
    },
    "http": {
     "status": 308,
     "location": "{origin}/products",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/products",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products"
    }
   },
   "/products/activity-platform": {
@@ -22771,19 +23955,40 @@
     "status": 308,
     "location": "{origin}/products/activity-platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/activity-platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/activity-platform"
    },
    "http": {
     "status": 308,
     "location": "{origin}/products/activity-platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/activity-platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/activity-platform"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/products/activity-platform",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/activity-platform"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/activity-platform"
    }
   },
   "/products/channel-manager": {
@@ -22791,19 +23996,40 @@
     "status": 308,
     "location": "{origin}/products/channel-manager",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/channel-manager"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/channel-manager"
    },
    "http": {
     "status": 308,
     "location": "{origin}/products/channel-manager",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/channel-manager"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/channel-manager"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/products/channel-manager",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/channel-manager"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/channel-manager"
    }
   },
   "/products/rental-app": {
@@ -22811,19 +24037,40 @@
     "status": 308,
     "location": "{origin}/products/rental-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/rental-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/rental-app"
    },
    "http": {
     "status": 308,
     "location": "{origin}/products/rental-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/rental-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/rental-app"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/products/rental-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/rental-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/rental-app"
    }
   },
   "/products/waiver-app": {
@@ -22831,19 +24078,40 @@
     "status": 308,
     "location": "{origin}/products/waiver-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/waiver-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/waiver-app"
    },
    "http": {
     "status": 308,
     "location": "{origin}/products/waiver-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/waiver-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/waiver-app"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/products/waiver-app",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/products/waiver-app"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/products/waiver-app"
    }
   },
   "/security": {
@@ -22851,19 +24119,40 @@
     "status": 308,
     "location": "{origin}/security",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/security"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/security"
    },
    "http": {
     "status": 308,
     "location": "{origin}/security",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/security"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/security"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/security",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/security"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/security"
    }
   },
   "/solutions": {
@@ -22871,19 +24160,40 @@
     "status": 308,
     "location": "{origin}/solutions",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions"
    }
   },
   "/solutions/bike-rental-tours": {
@@ -22891,19 +24201,40 @@
     "status": 308,
     "location": "{origin}/solutions/bike-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/bike-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/bike-rental-tours"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/bike-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/bike-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/bike-rental-tours"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/bike-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/bike-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/bike-rental-tours"
    }
   },
   "/solutions/boat-rental-courses": {
@@ -22911,19 +24242,40 @@
     "status": 308,
     "location": "{origin}/solutions/boat-rental-courses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/boat-rental-courses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/boat-rental-courses"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/boat-rental-courses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/boat-rental-courses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/boat-rental-courses"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/boat-rental-courses",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/boat-rental-courses"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/boat-rental-courses"
    }
   },
   "/solutions/dive-centers": {
@@ -22931,19 +24283,40 @@
     "status": 308,
     "location": "{origin}/solutions/dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-centers"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-centers"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/dive-centers",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-centers"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-centers"
    }
   },
   "/solutions/dive-resorts": {
@@ -22951,19 +24324,40 @@
     "status": 308,
     "location": "{origin}/solutions/dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-resorts"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-resorts"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/dive-resorts",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/dive-resorts"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/dive-resorts"
    }
   },
   "/solutions/kayak-rental-tours": {
@@ -22971,19 +24365,40 @@
     "status": 308,
     "location": "{origin}/solutions/kayak-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kayak-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kayak-rental-tours"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/kayak-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kayak-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kayak-rental-tours"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/kayak-rental-tours",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kayak-rental-tours"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kayak-rental-tours"
    }
   },
   "/solutions/kitesurf-schools": {
@@ -22991,19 +24406,40 @@
     "status": 308,
     "location": "{origin}/solutions/kitesurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kitesurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kitesurf-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/kitesurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kitesurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kitesurf-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/kitesurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/kitesurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/kitesurf-schools"
    }
   },
   "/solutions/outdoor-whitewater": {
@@ -23011,19 +24447,40 @@
     "status": 308,
     "location": "{origin}/solutions/outdoor-whitewater",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/outdoor-whitewater"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/outdoor-whitewater"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/outdoor-whitewater",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/outdoor-whitewater"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/outdoor-whitewater"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/outdoor-whitewater",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/outdoor-whitewater"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/outdoor-whitewater"
    }
   },
   "/solutions/sailing-schools": {
@@ -23031,19 +24488,40 @@
     "status": 308,
     "location": "{origin}/solutions/sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/sailing-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/sailing-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/sailing-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/sailing-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/sailing-schools"
    }
   },
   "/solutions/ski-schools": {
@@ -23051,19 +24529,40 @@
     "status": 308,
     "location": "{origin}/solutions/ski-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/ski-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/ski-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/ski-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/ski-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/ski-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/ski-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/ski-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/ski-schools"
    }
   },
   "/solutions/surf-camps": {
@@ -23071,19 +24570,40 @@
     "status": 308,
     "location": "{origin}/solutions/surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-camps"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-camps"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/surf-camps",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-camps"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-camps"
    }
   },
   "/solutions/surf-schools": {
@@ -23091,19 +24611,40 @@
     "status": 308,
     "location": "{origin}/solutions/surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/surf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/surf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/surf-schools"
    }
   },
   "/solutions/windsurf-schools": {
@@ -23111,19 +24652,40 @@
     "status": 308,
     "location": "{origin}/solutions/windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/windsurf-schools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/solutions/windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/windsurf-schools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/solutions/windsurf-schools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/solutions/windsurf-schools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/solutions/windsurf-schools"
    }
   },
   "/terms": {
@@ -23131,19 +24693,40 @@
     "status": 308,
     "location": "{origin}/terms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/terms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/terms"
    },
    "http": {
     "status": 308,
     "location": "{origin}/terms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/terms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/terms"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/terms",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/terms"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/terms"
    }
   },
   "/thank-you": {
@@ -23151,19 +24734,40 @@
     "status": 308,
     "location": "{origin}/thank-you",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/thank-you"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/thank-you"
    },
    "http": {
     "status": 308,
     "location": "{origin}/thank-you",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/thank-you"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/thank-you"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/thank-you",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/thank-you"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/thank-you"
    }
   },
   "/tools": {
@@ -23171,19 +24775,40 @@
     "status": 308,
     "location": "{origin}/tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools"
    }
   },
   "/tools/admin-time-cost-calculator": {
@@ -23191,19 +24816,40 @@
     "status": 308,
     "location": "{origin}/tools/admin-time-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/admin-time-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/admin-time-cost-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/admin-time-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/admin-time-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/admin-time-cost-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/admin-time-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/admin-time-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/admin-time-cost-calculator"
    }
   },
   "/tools/break-even-calculator": {
@@ -23211,19 +24857,40 @@
     "status": 308,
     "location": "{origin}/tools/break-even-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/break-even-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/break-even-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/break-even-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/break-even-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/break-even-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/break-even-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/break-even-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/break-even-calculator"
    }
   },
   "/tools/cac-ltv-calculator": {
@@ -23231,19 +24898,40 @@
     "status": 308,
     "location": "{origin}/tools/cac-ltv-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cac-ltv-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cac-ltv-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/cac-ltv-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cac-ltv-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cac-ltv-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/cac-ltv-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cac-ltv-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cac-ltv-calculator"
    }
   },
   "/tools/cancellation-cost-calculator": {
@@ -23251,19 +24939,40 @@
     "status": 308,
     "location": "{origin}/tools/cancellation-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cancellation-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cancellation-cost-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/cancellation-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cancellation-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cancellation-cost-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/cancellation-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/cancellation-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/cancellation-cost-calculator"
    }
   },
   "/tools/capacity-utilization-calculator": {
@@ -23271,19 +24980,40 @@
     "status": 308,
     "location": "{origin}/tools/capacity-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/capacity-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/capacity-utilization-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/capacity-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/capacity-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/capacity-utilization-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/capacity-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/capacity-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/capacity-utilization-calculator"
    }
   },
   "/tools/instructor-utilization-calculator": {
@@ -23291,19 +25021,40 @@
     "status": 308,
     "location": "{origin}/tools/instructor-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/instructor-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/instructor-utilization-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/instructor-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/instructor-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/instructor-utilization-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/instructor-utilization-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/instructor-utilization-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/instructor-utilization-calculator"
    }
   },
   "/tools/no-show-cost-calculator": {
@@ -23311,19 +25062,40 @@
     "status": 308,
     "location": "{origin}/tools/no-show-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/no-show-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/no-show-cost-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/no-show-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/no-show-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/no-show-cost-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/no-show-cost-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/no-show-cost-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/no-show-cost-calculator"
    }
   },
   "/tools/revenue-leakage-calculator": {
@@ -23331,19 +25103,40 @@
     "status": 308,
     "location": "{origin}/tools/revenue-leakage-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/revenue-leakage-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/revenue-leakage-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/revenue-leakage-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/revenue-leakage-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/revenue-leakage-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/revenue-leakage-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/revenue-leakage-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/revenue-leakage-calculator"
    }
   },
   "/tools/roi-calculator": {
@@ -23351,19 +25144,40 @@
     "status": 308,
     "location": "{origin}/tools/roi-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/roi-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/roi-calculator"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/roi-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/roi-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/roi-calculator"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/roi-calculator",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/roi-calculator"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/roi-calculator"
    }
   },
   "/tools/spreadsheet-readiness-assessment": {
@@ -23371,19 +25185,40 @@
     "status": 308,
     "location": "{origin}/tools/spreadsheet-readiness-assessment",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/spreadsheet-readiness-assessment"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/spreadsheet-readiness-assessment"
    },
    "http": {
     "status": 308,
     "location": "{origin}/tools/spreadsheet-readiness-assessment",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/spreadsheet-readiness-assessment"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/spreadsheet-readiness-assessment"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/tools/spreadsheet-readiness-assessment",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/tools/spreadsheet-readiness-assessment"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/tools/spreadsheet-readiness-assessment"
    }
   },
   "/use-cases": {
@@ -23391,19 +25226,40 @@
     "status": 308,
     "location": "{origin}/use-cases",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases"
    },
    "http": {
     "status": 308,
     "location": "{origin}/use-cases",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/use-cases",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases"
    }
   },
   "/use-cases/equipment-coordination": {
@@ -23411,19 +25267,40 @@
     "status": 308,
     "location": "{origin}/use-cases/equipment-coordination",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/equipment-coordination"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/equipment-coordination"
    },
    "http": {
     "status": 308,
     "location": "{origin}/use-cases/equipment-coordination",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/equipment-coordination"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/equipment-coordination"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/use-cases/equipment-coordination",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/equipment-coordination"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/equipment-coordination"
    }
   },
   "/use-cases/instructor-scheduling": {
@@ -23431,19 +25308,40 @@
     "status": 308,
     "location": "{origin}/use-cases/instructor-scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/instructor-scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/instructor-scheduling"
    },
    "http": {
     "status": 308,
     "location": "{origin}/use-cases/instructor-scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/instructor-scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/instructor-scheduling"
    },
    "slash": {
     "status": 308,
     "location": "{origin}/use-cases/instructor-scheduling",
     "hops": 1,
-    "finalStatus": 200
+    "chain": [
+     {
+      "status": 308,
+      "location": "{origin}/use-cases/instructor-scheduling"
+     }
+    ],
+    "finalStatus": 200,
+    "finalUrl": "{origin}/use-cases/instructor-scheduling"
    }
   }
  },

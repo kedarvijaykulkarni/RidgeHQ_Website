@@ -83,9 +83,10 @@ for (const p of paths) {
     const la = new Set(a.links), lb = new Set(b.links);
     const plus = [...lb].filter((x) => !la.has(x)), minus = [...la].filter((x) => !lb.has(x));
     if (plus.length || minus.length) report(p, 'links', `+${plus.length} −${minus.length}${minus.length ? ' (removed: ' + minus.slice(0, 5).join(', ') + ')' : ''}`);
-  } else if (!eq(a.bodyHash, b.bodyHash)) {
-    if (p === '/robots.txt') fail(p, 'body', 'unchanged robots.txt', 'changed');
-    else report(p, 'body', 'changed');
+  }
+  if (!eq(a.bodyHash, b.bodyHash)) {
+    if (p === '/robots.txt' || (a.sources || []).includes('verification')) fail(p, 'body', 'unchanged', 'changed');
+    else if (a.contentType !== 'text/html') report(p, 'body', 'changed');
   }
 }
 
@@ -140,9 +141,9 @@ if (env === 'production') {
     const tries = { apex: `https://${apex}${p}`, http: `http://${host}${p}` };
     if (p !== '/') tries.slash = `${base}${p}/`;
     for (const [k, u] of Object.entries(tries)) {
-      const { hops, final } = await trustedChain(u);
+      const { hops, final, finalUrl } = await trustedChain(u);
       await final.body?.cancel();
-      const got = { status: hops[0]?.status ?? final.status, location: hops[0] ? relOrigin(hops[0].location, base) : null, hops: hops.length, finalStatus: final.status };
+      const got = { status: hops[0]?.status ?? final.status, location: hops[0] ? relOrigin(hops[0].location, base) : null, hops: hops.length, chain: hops.map((h) => ({ status: h.status, location: relOrigin(h.location, base) })), finalStatus: final.status, finalUrl: relOrigin(finalUrl, base) };
       if (!eq(M.variants[p][k], got)) fail(`${p} [${k}]`, 'variant', M.variants[p][k], got);
     }
   });
