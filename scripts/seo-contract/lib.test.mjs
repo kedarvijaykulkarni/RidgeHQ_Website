@@ -36,6 +36,23 @@ test('check.mjs refuses a non-base --manifest-ref in CI', () => {
   assert.match(r.stderr, /only from the base branch/);
 });
 
+test('a > inside a quoted attribute does not hide the href', () => {
+  const r = parseHtml('<a aria-label="x > y" href="/missing">m</a><meta content="a > b" name="description">', O);
+  assert.deepEqual(r.links, ['/missing']);
+  assert.equal(r.description, 'a > b');
+});
+
+test('a preview redirect to the production host is a change', async () => {
+  const s1 = await serve({ '/demo': { status: 308, location: '/book-demo' }, '/book-demo': { status: 200, body: '<h1>b</h1>' } });
+  const s2 = await serve({ '/demo': { status: 308, location: 'https://www.ridgehq.app/book-demo' } });
+  const a = await capture('/demo', s1.origin);
+  s1.srv.close();
+  const r2 = await fetch(s2.origin + '/demo', { redirect: 'manual' });
+  s2.srv.close();
+  assert.equal(a.location, '{origin}/book-demo');
+  assert.notEqual(relOrigin(r2.headers.get('location'), s2.origin, { prodToo: false }), a.location);
+});
+
 test('parseHtml does not confuse data-content with content', () => {
   const r = parseHtml('<meta name="description" data-content="wrong" content="right">', O);
   assert.equal(r.description, 'right');

@@ -10,11 +10,16 @@ const MAX_HOPS = 10;
 export const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
 /** Replace the candidate origin with a placeholder so captures from different hosts compare. */
-export function relOrigin(url, origin) {
+export function relOrigin(url, origin, { prodToo = true } = {}) {
   if (!url) return url;
-  for (const o of [origin, PROD_ORIGIN]) if (url.startsWith(o)) return '{origin}' + url.slice(o.length);
+  for (const o of prodToo ? [origin, PROD_ORIGIN] : [origin]) if (url.startsWith(o)) return '{origin}' + url.slice(o.length);
   return url;
 }
+/** Redirects must stay on the candidate host: a preview redirect to www is a change. */
+const relLoc = (url, origin) => relOrigin(url, origin, { prodToo: false });
+
+// One HTML start tag, allowing '>' inside quoted attribute values.
+const TAG = (name) => new RegExp(`<${name}\\b(?:[^>"']|"[^"]*"|'[^']*')*>?`, 'gi');
 
 /**
  * Headers (e.g. the Vercel bypass secret) are sent only to `trusted`, the
@@ -83,8 +88,8 @@ export function ldTypes(v, out = new Set()) {
 }
 
 export function parseHtml(html, origin, pageUrl = origin + '/') {
-  const metas = html.match(/<meta\b[^>]*>/gi) || [];
-  const links = html.match(/<link\b[^>]*>/gi) || [];
+  const metas = html.match(TAG('meta')) || [];
+  const links = html.match(TAG('link')) || [];
   const meta = (key, val) => {
     const t = metas.find((m) => (attr(m, key) || '').toLowerCase() === val);
     return t ? decode(attr(t, 'content')) : null;
@@ -96,7 +101,7 @@ export function parseHtml(html, origin, pageUrl = origin + '/') {
     try { return normalize(JSON.parse(m[1])); } catch { return { __invalid: sha256(m[1]) }; }
   });
   const hrefs = new Set();
-  for (const m of html.matchAll(/<a\b[^>]*/gi)) {
+  for (const m of html.matchAll(TAG('a'))) {
     const h = decode(attr(m[0], 'href'));
     if (!h || h.startsWith('#') || /^(mailto|tel|javascript):/i.test(h)) continue;
     let u;
@@ -124,11 +129,11 @@ export async function capture(path, origin, { headers } = {}) {
   const { hops, final, finalUrl } = await chain(url, headers, origin);
   const rec = {
     status: hops.length ? hops[0].status : final.status,
-    location: hops.length ? relOrigin(hops[0].location, origin) : null,
+    location: hops.length ? relLoc(hops[0].location, origin) : null,
     hops: hops.length,
-    chain: hops.map((h) => ({ status: h.status, location: relOrigin(h.location, origin) })),
+    chain: hops.map((h) => ({ status: h.status, location: relLoc(h.location, origin) })),
     finalStatus: final.status,
-    finalUrl: relOrigin(finalUrl, origin),
+    finalUrl: relLoc(finalUrl, origin),
     xRobotsTag: final.headers.get('x-robots-tag'),
     contentType: (final.headers.get('content-type') || '').split(';')[0],
   };
