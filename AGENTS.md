@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -24,3 +24,11 @@ Generated from `Brain/RidgeHQAPP/wiki/ai-operations/operating-contract.md` §1 b
 9. **Lean context.** Retrieve sections and symbols, not whole large files; keep large tool output in files. Before context or quota runs out, save a compact handoff: issue, branch, revision, files, checks, review state, next action.
 10. **Completion receipt.** End with result, evidence, Brain disposition, issue/PR pointers, remaining limitations and the next eligible action.
 <!-- END RIDGEHQ-SHARED-RULES -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
