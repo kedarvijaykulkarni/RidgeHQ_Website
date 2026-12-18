@@ -48,4 +48,4 @@ jobs:
           } > body.md
           existing=$(gh issue list --state open --search "in:title Dependency audit findings" --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body-file body.md
-          else gh issue create --title "Dependency audit findings" --label bug --body-file body.md; fi
+          else gh issue create --title "Dependency audit findings" --body-file body.md; fi
