@@ -23,9 +23,11 @@ export function DemoFrame({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-app-border bg-white px-4 py-2.5">
         <div className="min-w-0">
-          <h3 id={`${id}-title`} className="truncate text-sm font-semibold">
+          {/* Not a heading: the region is named by aria-labelledby, and the
+              widget can sit before its section's <h2> in DOM order. */}
+          <p id={`${id}-title`} className="truncate text-sm font-semibold">
             {title}
-          </h3>
+          </p>
           {meta && <p className="text-[11px] text-app-muted">{meta}</p>}
         </div>
         <span className="demo-badge">{badge}</span>
