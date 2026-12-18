@@ -13,6 +13,10 @@ import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
 import { pageSeo } from "@/lib/config/seo";
 import { useCases } from "@/lib/config/use-cases";
 import { verticals } from "@/lib/config/verticals";
+import { DemoIsland } from "@/components/demo/DemoIsland";
+import { DailyCloseView } from "@/components/demo/DailyCloseView";
+import { dailyCloseTotals } from "@/components/demo/daily-close-model";
+import { dailyCloseDemo } from "@/lib/config/demos/daily-close";
 
 const DEFAULT_FEATURE_IMAGES = [
   "/images/product/dash-responsive-desktop.webp",
@@ -29,6 +33,26 @@ const FEATURE_IMAGES_BY_SLUG: Record<string, string[]> = {
   "customers-participants": ["/images/product/client-profile.jpg", "/images/product/bookings.webp", "/images/product/dashboard-overview.jpg"],
   "payments": ["/images/product/reports-sales.jpg", "/images/product/reports-financials.jpg", "/images/product/partners.webp"],
 };
+
+// Wave 2 pilot: a live product widget in place of a feature screenshot.
+// Keyed by slug and feature index; every other section keeps its screenshot.
+function featureDemo(slug: string, index: number) {
+  if (slug === "payments" && index === 1) {
+    const idPrefix = "payments-daily-close";
+    return (
+      <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix }}>
+        <DailyCloseView
+          data={dailyCloseDemo}
+          idPrefix={idPrefix}
+          tab="origin"
+          counted={dailyCloseTotals(dailyCloseDemo).expected.toFixed(2)}
+          closed={null}
+        />
+      </DemoIsland>
+    );
+  }
+  return null;
+}
 
 const PROOF_IMAGE_BY_SLUG: Record<string, string> = {
   "bookings-pos": "/images/product/bookings.webp",
@@ -129,10 +153,12 @@ export default async function PlatformCapabilityPage({ params }: { params: Promi
               {capability.featureSections.map((feature, i) => (
                 <div key={i} className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
                   <div className={i % 2 === 1 ? "lg:order-last" : ""}>
-                    <ScreenshotFrame
-                      src={featureImages[i % featureImages.length]}
-                      alt={`${capability.title}: ${feature.heading}`}
-                    />
+                    {featureDemo(capability.slug, i) ?? (
+                      <ScreenshotFrame
+                        src={featureImages[i % featureImages.length]}
+                        alt={`${capability.title}: ${feature.heading}`}
+                      />
+                    )}
                   </div>
                   <div className="space-y-5">
                     <h2 className="text-2xl md:text-3xl font-bold text-ink">{feature.heading}</h2>
