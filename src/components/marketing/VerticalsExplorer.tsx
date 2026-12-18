@@ -16,6 +16,8 @@ type Tab = typeof TABS[number];
 export function VerticalsExplorer() {
   const [activeTab, setActiveTab] = useState<Tab>("Water Sports");
   const idPrefix = useId();
+  // Tab names contain spaces ("Water Sports"); ids and IDREFs must not.
+  const slug = (tab: string) => tab.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
   const filteredVerticals = verticals.filter((v) => {
     if (activeTab === "Water Sports") return ["dive-centers", "surf-schools", "kitesurf-schools", "sailing-schools", "windsurf-schools", "dive-resorts", "surf-camps"].includes(v.id);
@@ -53,8 +55,8 @@ export function VerticalsExplorer() {
                 <TabsTrigger
                   key={tab}
                   value={tab}
-                  id={`${idPrefix}-trigger-${tab}`}
-                  aria-controls={`${idPrefix}-panel-${tab}`}
+                  id={`${idPrefix}-trigger-${slug(tab)}`}
+                  aria-controls={`${idPrefix}-panel-${slug(tab)}`}
                 >
                   {tab}
                 </TabsTrigger>
@@ -66,8 +68,8 @@ export function VerticalsExplorer() {
         <div
           className="min-h-[400px]"
           role="tabpanel"
-          id={`${idPrefix}-panel-${activeTab}`}
-          aria-labelledby={`${idPrefix}-trigger-${activeTab}`}
+          id={`${idPrefix}-panel-${slug(activeTab)}`}
+          aria-labelledby={`${idPrefix}-trigger-${slug(activeTab)}`}
         >
           <AnimatePresence mode="wait">
             <motion.div

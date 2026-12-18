@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/Card";
 import { FeatureCard } from "@/components/marketing/FeatureCard";
 import { IntegrationCard } from "@/components/marketing/IntegrationCard";
-import { ScreenshotFrame } from "@/components/marketing/ScreenshotFrame";
 import { CTASection } from "@/components/marketing/CTASection";
 import { FAQAccordion } from "@/components/marketing/FAQAccordion";
 import { HeroSection } from "@/components/marketing/HeroSection";
@@ -45,17 +44,10 @@ export default function Home() {
       {/* 1. Animated Hero */}
       <HeroSection />
 
-      {/* Hero Visual / Product Proof */}
-      <Section className="pt-0 -mt-16 relative z-20">
-        <Container>
-          <ScreenshotFrame src="/images/product/event-planner.webp" alt="RidgeHQ event planner showing a day's sessions, staff, and resources on one timeline" priority sizes="full" />
-        </Container>
-      </Section>
-
       {/* Pricing Philosophy */}
-      <Section className="bg-[var(--bg-alt)] border-t border-b border-[var(--border)]">
+      <Section className="bg-[var(--bg-alt)] border-t border-b border-[var(--border)] py-14 md:py-20 lg:py-20">
         <Container className="text-center max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[var(--ink)]">Transparent subscription. Zero direct booking fees.</h2>
+          <h2 className="section-title mb-6 text-[var(--ink)]">Transparent subscription. Zero direct booking fees.</h2>
           <p className="text-lg text-[var(--ink-secondary)] mb-8">
             RidgeHQ is available via a predictable subscription. We charge 0% platform commission on your direct bookings, because you shouldn&rsquo;t be penalized for your own marketing success.
           </p>
@@ -69,7 +61,7 @@ export default function Home() {
       <Section>
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-6 mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-[var(--ink)]">Your operation is connected. Your tools aren&apos;t.</h2>
+            <h2 className="section-title text-[var(--ink)]">Your operation is connected. Your tools aren&apos;t.</h2>
             <p className="text-lg text-[var(--ink-secondary)]">
               When online booking, front desk, schedules, staff, inventory, and reporting behave like separate businesses, you spend your day acting as the API between them.
             </p>
@@ -89,39 +81,44 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* AI Copilot */}
-      <Section>
-        <Container>
+      {/* AI Copilot: obsidian band (fixed dark in both themes) */}
+      <Section className="relative overflow-hidden bg-obsidian text-white">
+        <div
+          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[var(--accent-2)]/20 blur-[120px]"
+          aria-hidden="true"
+        />
+        <Container className="relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl font-bold text-[var(--ink)]">AI that works inside the operation.</h2>
-              <p className="text-lg text-[var(--ink-secondary)]">
+              <h2 className="section-title text-white">AI that works inside the operation.</h2>
+              <p className="text-lg text-white/70">
                 The Copilot is not a decorative chat bubble. It understands current operational context, inspects bookings and staff schedules, and can safely use product tools to help you manage the day.
               </p>
-              <ul className="space-y-4 text-[var(--ink-tertiary)]">
+              <ul className="space-y-4 text-white/70">
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></div>
+                  <div className="w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--cta)]"></div>
                   Medium/high-risk actions require your confirmation.
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></div>
+                  <div className="w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--cta)]"></div>
                   Fully auditable AI actions with explicit undo support for selected operations.
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></div>
+                  <div className="w-1.5 h-1.5 shrink-0 rounded-full bg-[var(--cta)]"></div>
                   Powered by Anthropic, OpenAI, or Ollama depending on configuration.
                 </li>
               </ul>
               <div className="flex flex-wrap items-center gap-4 pt-4">
-                <Button variant="outline" asChild>
-                  <Link href="/ai-copilot">Learn about the Copilot</Link>
-                </Button>
-                <Link href="/docs" className="text-sm link-inline">
+                <Link href="/ai-copilot" className="btn-ghost-dark">Learn about the Copilot</Link>
+                <Link href="/docs" className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
                   Prefer Claude or ChatGPT directly? Connect an AI assistant over MCP &rarr;
                 </Link>
               </div>
             </div>
-            <CopilotTranscript />
+            {/* Light token scope: the transcript reads as an app screen on the dark band. */}
+            <div data-theme="light" className="rounded-2xl bg-[var(--bg)] text-[var(--ink)]">
+              <CopilotTranscript />
+            </div>
           </div>
         </Container>
       </Section>
@@ -130,7 +127,7 @@ export default function Home() {
       <Section className="bg-[var(--bg-alt)]">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-[var(--ink)]">See the Copilot run a dive center&apos;s schedule.</h2>
+            <h2 className="section-title text-[var(--ink)]">See the Copilot run a dive center&apos;s schedule.</h2>
             <p className="text-lg text-[var(--ink-secondary)]">
               A one-minute look at moving off spreadsheets: the Copilot reads the day&apos;s bookings and handles scheduling inside RidgeHQ.
             </p>
@@ -147,7 +144,7 @@ export default function Home() {
       {/* Integrations */}
       <Section>
         <Container>
-          <h2 className="text-3xl font-bold mb-12 text-center text-[var(--ink)]">Integrations: Connected to the RidgeHQ Software Ecosystem</h2>
+          <h2 className="section-title mb-12 text-center text-[var(--ink)]">Integrations: Connected to the RidgeHQ Software Ecosystem</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
             {integrations.filter(int => int.state === 'implemented').slice(0, 8).map(int => (
               <IntegrationCard key={int.id} integration={int} />
@@ -157,9 +154,9 @@ export default function Home() {
       </Section>
 
       {/* Pricing Philosophy */}
-      <Section className="bg-[var(--bg-alt)] border-t border-b border-[var(--border)]">
+      <Section className="bg-[var(--bg-alt)] border-t border-b border-[var(--border)] py-14 md:py-20 lg:py-20">
         <Container className="text-center max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-[var(--ink)]">Transparent subscription. Zero direct booking fees.</h2>
+          <h2 className="section-title mb-6 text-[var(--ink)]">Transparent subscription. Zero direct booking fees.</h2>
           <p className="text-lg text-[var(--ink-secondary)] mb-8">
             RidgeHQ is available via a predictable subscription. We charge 0% platform commission on your direct bookings, because you shouldn&rsquo;t be penalized for your own marketing success.
           </p>
@@ -173,7 +170,7 @@ export default function Home() {
       <Section>
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-[var(--ink)]">Built in the open, with real operators.</h2>
+            <h2 className="section-title text-[var(--ink)]">Built in the open, with real operators.</h2>
             <p className="text-lg text-[var(--ink-secondary)]">
               RidgeHQ is in its Design Partner pilot. Here&rsquo;s how we handle your data and your onboarding while we build.
             </p>
@@ -234,7 +231,7 @@ export default function Home() {
       {/* FAQ */}
       <Section className="bg-[var(--bg-alt)]">
         <Container>
-          <h2 className="text-3xl font-bold mb-12 text-center text-[var(--ink)]">RidgeHQ App Frequently Asked Questions</h2>
+          <h2 className="section-title mb-12 text-center text-[var(--ink)]">RidgeHQ App Frequently Asked Questions</h2>
           <FAQAccordion items={generalFaqs} />
         </Container>
       </Section>

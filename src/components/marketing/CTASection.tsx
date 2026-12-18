@@ -21,31 +21,32 @@ export function CTASection({
   secondaryCtaText = "Explore the Platform",
   secondaryCtaHref = "/platform"
 }: CTASectionProps) {
+  // Prototype closing panel: an obsidian card, dark in both themes.
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-[var(--accent-soft)]"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--accent)]/20 blur-[120px] rounded-full pointer-events-none"></div>
-      
-      <Container className="relative text-center">
-        <div className="max-w-2xl mx-auto space-y-8">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">{headline}</h2>
-          <p className="text-lg md:text-xl text-ink-secondary">{description}</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href={primaryCtaHref} data-ga-event="cta_primary_click">
-                {primaryCtaText}
-                <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-            {secondaryCtaText && secondaryCtaHref && (
-              <Button size="lg" variant="outline" asChild>
-                <Link href={secondaryCtaHref} data-ga-event="cta_secondary_click">
-                  {secondaryCtaText}
+    <section className="py-16 md:py-24">
+      <Container>
+        <div className="relative overflow-hidden rounded-2xl bg-obsidian px-6 py-12 text-center text-white md:px-12 md:py-16">
+          <div
+            className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[var(--accent)]/30 blur-[100px]"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-2xl space-y-6">
+            <h2 className="section-title tracking-tight">{headline}</h2>
+            <p className="text-lg text-white/70">{description}</p>
+            <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+              <Button size="lg" className="h-12 rounded-lg px-6" asChild>
+                <Link href={primaryCtaHref} data-ga-event="cta_primary_click">
+                  {primaryCtaText}
                   <ChevronRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
-            )}
+              {secondaryCtaText && secondaryCtaHref && (
+                <Link href={secondaryCtaHref} data-ga-event="cta_secondary_click" className="btn-ghost-dark group h-12 px-6 text-base">
+                  {secondaryCtaText}
+                  <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </Container>

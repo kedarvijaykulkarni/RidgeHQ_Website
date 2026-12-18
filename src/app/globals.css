@@ -294,6 +294,29 @@
   @apply bg-app-teal-700 text-white shadow-sm hover:bg-app-teal-800;
 }
 
+/* Section rhythm (prototype): one size for every section title. */
+@utility section-title {
+  @apply text-[32px] leading-tight font-bold md:text-[40px];
+}
+@utility section-lead {
+  @apply mt-4 text-[17px] leading-7 text-[var(--ink-secondary)];
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-alt)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)];
+}
+/* Ghost button on obsidian panels (fixed colours: the panels are dark in both themes). */
+@utility btn-ghost-dark {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10;
+}
+/* Faint grid behind heroes, fading out downwards. */
+@utility grid-texture {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
 /* 44px minimum touch target. */
 @utility tap {
   @apply min-h-11 min-w-11;
