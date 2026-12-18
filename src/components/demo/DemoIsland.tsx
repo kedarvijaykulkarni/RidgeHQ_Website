@@ -13,6 +13,8 @@ import type { DailyCloseFixture } from "@/lib/config/demos/daily-close";
 
 export type Restore = Record<string, string>;
 
+const REPLAY_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"]);
+
 type Widgets = {
   dailyClose: { data: DailyCloseFixture; idPrefix: string; restore?: Restore };
 };
@@ -35,6 +37,9 @@ export function DemoIsland<K extends keyof Widgets>({
   const started = React.useRef(false);
   const pendingFocus = React.useRef<string | null>(null);
   const pendingClick = React.useRef<string | null>(null);
+  // Keyboard commands pressed on the static markup, replayed in order on the
+  // interactive twin (e.g. arrow keys on a tab before the code arrived).
+  const pendingKeys = React.useRef<{ id: string; key: string }[]>([]);
 
   // A pointer press in progress holds the swap until the press ends, so the
   // click lands on the static button (and is recorded) instead of on an
@@ -92,6 +97,13 @@ export function DemoIsland<K extends keyof Widgets>({
     load();
   };
 
+  const onKeyDownCapture = (e: React.KeyboardEvent) => {
+    if (loaded || !REPLAY_KEYS.has(e.key)) return;
+    const target = e.target as HTMLElement;
+    if (target.id) pendingKeys.current.push({ id: target.id, key: e.key });
+    load();
+  };
+
   React.useEffect(() => {
     const el = ref.current;
     // Without IntersectionObserver, wait for intent (pointer, focus, click).
@@ -113,8 +125,19 @@ export function DemoIsland<K extends keyof Widgets>({
     if (!loaded) return;
     if (pendingFocus.current) document.getElementById(pendingFocus.current)?.focus();
     if (pendingClick.current) document.getElementById(pendingClick.current)?.click();
+    // Before the upgrade focus can't move inside the static markup, so every
+    // queued key was pressed on one element. Focus has just been handed to its
+    // twin; each key goes to whatever holds focus when it is replayed, as if
+    // pressed now (a key may move focus, e.g. roving tabs).
+    for (const { id, key } of pendingKeys.current) {
+      const target = ref.current?.contains(document.activeElement)
+        ? document.activeElement
+        : document.getElementById(id);
+      target?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+    }
     pendingFocus.current = null;
     pendingClick.current = null;
+    pendingKeys.current = [];
   }, [loaded]);
 
   return (
@@ -124,6 +147,7 @@ export function DemoIsland<K extends keyof Widgets>({
       onPointerDownCapture={onPointerDownCapture}
       onFocusCapture={load}
       onClickCapture={onClickCapture}
+      onKeyDownCapture={onKeyDownCapture}
     >
       {loaded ? <loaded.Comp {...props} restore={loaded.restore} /> : children}
     </div>

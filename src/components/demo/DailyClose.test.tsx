@@ -133,6 +133,22 @@ describe("DemoIsland", () => {
     await waitFor(() => expect(screen.getByText(/Day closed by Marta/)).toBeTruthy());
   });
 
+  it("replays arrow keys pressed on a static tab before the code loaded", async () => {
+    render(
+      <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix: id }}>
+        <DailyCloseView data={dailyCloseDemo} idPrefix={id} tab="origin" counted="157.00" closed={null} />
+      </DemoIsland>,
+    );
+    const staticTab = screen.getByRole("tab", { name: "By origin" });
+    await act(async () => {
+      staticTab.focus(); // starts the load
+      fireEvent.keyDown(staticTab, { key: "End" }); // pressed before the chunk arrives
+    });
+    await waitFor(() => expect(screen.getByRole("tab", { selected: true }).textContent).toBe("By method"));
+    expect(document.activeElement).toBe(screen.getByRole("tab", { name: "By method" }));
+    expect(screen.getByRole("tabpanel").id).toBe(`${id}-panel-method`);
+  });
+
   it("keeps a value typed and replays a click made before the code loaded", async () => {
     render(
       <DemoIsland widget="dailyClose" props={{ data: dailyCloseDemo, idPrefix: id }}>
