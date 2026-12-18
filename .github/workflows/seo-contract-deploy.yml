@@ -1,0 +1,69 @@
+name: SEO contract (develop deployment)
+
+# Post-merge check: when Vercel finishes deploying develop, compare that
+# deployment with the production SEO/URL contract on develop.
+#
+# The develop deployment is behind Vercel Deployment Protection. Add the
+# repository secret VERCEL_AUTOMATION_BYPASS_SECRET (Vercel project settings,
+# Deployment Protection, Protection Bypass for Automation) to enable this
+# check; without it the job skips with a notice. The checker sends the secret
+# only to the deployment's own origin and fetches no other host.
+
+on: deployment_status
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-contract-deploy
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: SEO contract vs develop deployment
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Preview' &&
+      github.event.deployment.creator.login == 'vercel[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: develop
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      # No install step: scripts/seo-contract uses only Node built-ins (node:fs,
+      # node:crypto, node:child_process, global fetch).
+      - name: Check the develop deployment
+        env:
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          DEPLOY_URL: ${{ github.event.deployment_status.environment_url }}
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
+            echo "::notice::VERCEL_AUTOMATION_BYPASS_SECRET is not set; develop deployment check skipped."
+            exit 0
+          fi
+          # Only a Vercel URL, and only a deployment of develop's history.
+          if ! printf '%s' "$DEPLOY_URL" | grep -Eq '^https://[a-z0-9-]+\.vercel\.app$'; then
+            echo "::error::Unexpected deployment URL: $DEPLOY_URL"; exit 1
+          fi
+          # Vercel sets deployment.ref to the commit SHA, not the branch, so
+          # the deployment counts as develop's only when it is develop's
+          # current head. Anything else (an older or non-develop deployment)
+          # is skipped; the deployment of the newer head is checked instead.
+          # Scripts and manifest then come from that same commit.
+          head_sha=$(git rev-parse HEAD)
+          if [ "$DEPLOY_SHA" != "$head_sha" ]; then
+            echo "::notice::Deployment $DEPLOY_SHA is not develop's head ($head_sha); skipped."; exit 0
+          fi
+          rc=0
+          node scripts/seo-contract/check.mjs --base "$DEPLOY_URL" --env preview --manifest-ref origin/develop --report seo-report.md > /dev/null || rc=$?
+          if [ -f seo-report.md ]; then cat seo-report.md >> "$GITHUB_STEP_SUMMARY"; cat seo-report.md; fi
+          exit $rc

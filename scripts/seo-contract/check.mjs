@@ -13,11 +13,13 @@
 //       changed or not 200, sitemap membership, robots.txt, host/slash variants
 //       (production), internal links that don't resolve or end in a slash,
 //       new sitemap URLs that aren't 200 + self-canonical + indexable.
+//       Only the candidate origin is fetched (production: plus apex/http
+//       variants); an off-site redirect or image is a FAIL, never a request.
 // REPORT (approved copy changes, never fail): title, description, h1 text,
 //       JSON-LD values, internal links, llms.txt/openapi/API/sitemap bodies, lastmod.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { capture, chain, headStatus, parseSitemap, pool, relOrigin } from './lib.mjs';
+import { allowOrigins, capture, chain, headStatus, parseSitemap, pool, relOrigin, SITE_ORIGINS } from './lib.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
 const base = (args.base || '').replace(/\/$/, '');
@@ -26,6 +28,14 @@ if (!base || !['production', 'preview', 'local'].includes(env)) {
   console.error('usage: check.mjs --base <url> [--env production|preview|local] [--manifest-ref <ref> | --manifest <file>] [--report <file>]');
   process.exit(2);
 }
+let baseUrl;
+try { baseUrl = new URL(base); } catch { baseUrl = null; }
+if (!baseUrl || !/^https?:$/.test(baseUrl.protocol) || baseUrl.pathname !== '/' || baseUrl.search || baseUrl.hash || baseUrl.username || baseUrl.password) {
+  console.error(`✗ --base must be a bare http(s) origin, got ${base}`);
+  process.exit(2);
+}
+// Only the candidate is fetched; production also needs its apex/http variants.
+allowOrigins([baseUrl.origin, ...(env === 'production' ? SITE_ORIGINS : [])]);
 // Vercel deployment protection: the bypass secret is read from the environment by name only.
 const headers = process.env.VERCEL_AUTOMATION_BYPASS_SECRET ? { 'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET } : {};
 

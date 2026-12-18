@@ -6,7 +6,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { capture, headersFor, ldTypes, normalize, parseHtml, relOrigin } from './lib.mjs';
+import { allowOrigins, capture, headersFor, isAllowed, ldTypes, normalize, parseHtml, relOrigin } from './lib.mjs';
 
 const O = 'http://127.0.0.1:1';
 
@@ -152,6 +152,40 @@ test('check.mjs fails a changed intermediate hop and never leaks the bypass head
   assert.equal(r.status, 1);
   assert.match(r.out, /\| \/r \| chain \|/);
   assert.ok(site.seen.some((s) => s.bypass === 'sekret'), 'own origin gets the header');
-  assert.ok(attacker.seen.length > 0, 'off-origin image was checked');
-  assert.ok(attacker.seen.every((s) => s.bypass === null), 'off-origin never gets the header');
+  assert.equal(attacker.seen.length, 0, 'off-origin image is never requested');
+  assert.match(r.out, /og\.png \| image status \| `200` \| `0` \|/);
+});
+
+test('allowOrigins: off-site and non-http URLs are refused', () => {
+  allowOrigins(['http://127.0.0.1:3100']);
+  try {
+    assert.equal(isAllowed('http://127.0.0.1:3100/a?b'), true);
+    assert.equal(isAllowed('http://127.0.0.1:3101/a'), false);
+    assert.equal(isAllowed('http://169.254.169.254/latest/meta-data'), false);
+    assert.equal(isAllowed('file:///etc/passwd'), false);
+    assert.equal(isAllowed('not a url'), false);
+  } finally { allowOrigins(null); }
+  assert.equal(isAllowed('https://anything.example/'), true, 'no allowlist set: unrestricted');
+  assert.equal(isAllowed('file:///etc/passwd'), false, 'non-http is refused even without an allowlist');
+});
+
+test('an off-site redirect is recorded as a hop but never followed', async () => {
+  const other = await serve({ '/x': { status: 200, body: 'x' } });
+  const site = await serve({ '/go': { status: 302, location: `${other.origin}/x` } });
+  allowOrigins([site.origin]);
+  let c;
+  try { c = await capture('/go', site.origin); } finally { allowOrigins(null); }
+  site.srv.close(); other.srv.close();
+  assert.equal(other.seen.length, 0);
+  assert.equal(c.hops, 1);
+  assert.equal(c.finalStatus, 0);
+  assert.equal(c.finalUrl, `${other.origin}/x`);
+});
+
+test('check.mjs refuses a --base that is not a bare http(s) origin', () => {
+  for (const b of ['file:///etc', 'http://127.0.0.1:1/sub', 'http://u:p@127.0.0.1:1', 'http://:p@127.0.0.1:1', 'http://127.0.0.1:1/#f', 'http://127.0.0.1:1/?q', 'nope']) {
+    const r = spawnSync(process.execPath, ['scripts/seo-contract/check.mjs', '--base', b, '--env', 'local'], { encoding: 'utf8' });
+    assert.equal(r.status, 2, b);
+    assert.match(r.stderr, /bare http\(s\) origin/, b);
+  }
 });
