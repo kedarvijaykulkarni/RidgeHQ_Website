@@ -38,6 +38,8 @@ jobs:
         with:
           node-version: 24
 
+      # No install step: scripts/seo-contract uses only Node built-ins (node:fs,
+      # node:crypto, node:child_process, global fetch).
       - name: Check the develop deployment
         env:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
