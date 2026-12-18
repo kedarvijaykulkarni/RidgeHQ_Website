@@ -16,16 +16,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      # Zero known vulnerabilities (prod + dev). Fails on any advisory, on a
+      # non-zero pnpm audit exit (registry/audit error) and on a report
+      # without numeric vulnerability counts.
+      - name: Dependency audit
+        run: |
+          rc=0
+          pnpm audit --json > audit.json || rc=$?
+          node -e "let a; try { a=JSON.parse(require('fs').readFileSync('audit.json','utf8')) } catch {} const S=['info','low','moderate','high','critical']; const okCount=(v)=>v&&S.every(k=>Number.isInteger(v[k])&&v[k]>=0); const v=a && a.metadata && a.metadata.vulnerabilities; const n=okCount(v) ? S.reduce((x,k)=>x+v[k],0) : NaN; console.log('vulnerabilities', JSON.stringify(v)); for (const x of Object.values((a && a.advisories)||{})) console.error(x.github_advisory_id, x.severity, x.module_name, x.vulnerable_versions); process.exit(Number.isFinite(n) && n===0 ? 0 : 1)"
+          if [ "$rc" -ne 0 ]; then echo "pnpm audit exited $rc"; exit 1; fi
 
       - name: Typecheck
         run: pnpm exec tsc --noEmit

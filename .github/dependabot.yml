@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # Version updates go to develop. Dependabot *security* updates always target
+  # the default branch (main), by GitHub's design; the owner merges those.
+  # next and react are pinned exactly and updated together (next-react group).
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      next-react:
+        patterns: ["next", "eslint-config-next", "@next/*", "react", "react-dom", "@types/react", "@types/react-dom"]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly

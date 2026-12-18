@@ -1,0 +1,51 @@
+name: Weekly dependency audit
+
+# Runs on the default branch every Monday and opens (or updates) an issue
+# when pnpm audit finds any advisory, so new CVEs don't wait for a PR.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Audit
+        id: audit
+        run: |
+          rc=0
+          pnpm audit --json > audit.json || rc=$?
+          # Never fails: an empty or malformed report becomes error=1 so the issue step still runs.
+          node -e "const S=['info','low','moderate','high','critical']; const okCount=(v)=>v&&S.every(k=>Number.isInteger(v[k])&&v[k]>=0); let n; try { const a=JSON.parse(require('fs').readFileSync('audit.json','utf8')); const v=a.metadata.vulnerabilities; if(!okCount(v)) throw 0; n=S.reduce((x,k)=>x+v[k],0) } catch { console.log('error=1'); n='error' } if(n===0 && process.argv[1]!=='0') { console.log('error=1'); n='error' } console.log('count='+n)" "$rc" >> "$GITHUB_OUTPUT"
+      - name: Open or update the tracking issue
+        if: steps.audit.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Weekly \`pnpm audit\` on \`${GITHUB_REF_NAME}\` (${GITHUB_SHA::7})."
+            echo
+            if [ "${{ steps.audit.outputs.error }}" = "1" ]; then
+              echo "The audit did not return a report (registry or audit error). Re-run the workflow."
+            else
+              node -e "const a=JSON.parse(require('fs').readFileSync('audit.json','utf8')); for (const x of Object.values(a.advisories||{})) console.log('- '+x.github_advisory_id+' · '+x.severity+' · '+x.module_name+' '+x.vulnerable_versions+' → '+x.patched_versions)"
+            fi
+          } > body.md
+          existing=$(gh issue list --state open --search "in:title Dependency audit findings" --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body-file body.md
+          else gh issue create --title "Dependency audit findings" --body-file body.md; fi
