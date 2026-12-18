@@ -1,12 +1,12 @@
 {
- "capturedAt": "2026-12-18T11:42:34.637Z",
+ "capturedAt": "2026-12-18T12:04:37.359Z",
  "origin": "https://www.ridgehq.app",
  "baseline": {
   "commit": "08d5d3f3c10a0cb5e93b3e8c050e18838f95b4a6",
   "deployment": "github-deployment 8573602723 (ridge-hq-website-6kyxj0bab)"
  },
  "counts": {
-  "paths": 117,
+  "paths": 148,
   "sitemap": 83,
   "pages": 86,
   "images": 54
@@ -10735,6 +10735,34 @@
     "/use-cases"
    ]
   },
+  "/file.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/file.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": "391"
+  },
+  "/globe.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/globe.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": null
+  },
   "/google27cb1a7f4a3d8201.html": {
    "sources": [
     "verification"
@@ -10758,6 +10786,370 @@
    "jsonldTypes": [],
    "jsonld": [],
    "links": []
+  },
+  "/images/footer.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/footer.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": null
+  },
+  "/images/kailash-night.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/kailash-night.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "141204"
+  },
+  "/images/logo/RidgeHQ-logo-responsive.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/RidgeHQ-logo-responsive.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": null
+  },
+  "/images/logo/ridgehq-logo-128x128.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-128x128.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "18393"
+  },
+  "/images/logo/ridgehq-logo-16x16.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-16x16.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "720"
+  },
+  "/images/logo/ridgehq-logo-256x256.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-256x256.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "53991"
+  },
+  "/images/logo/ridgehq-logo-32x32.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-32x32.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "2192"
+  },
+  "/images/logo/ridgehq-logo-512x512.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-512x512.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "169350"
+  },
+  "/images/logo/ridgehq-logo-67x64.png": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/logo/ridgehq-logo-67x64.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "6744"
+  },
+  "/images/product/accommodation-calendar.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/accommodation-calendar.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "127684"
+  },
+  "/images/product/ai-copilot-create-and-verify-poster.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/ai-copilot-create-and-verify-poster.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "39722"
+  },
+  "/images/product/ai-copilot-create-and-verify.mp4": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/ai-copilot-create-and-verify.mp4",
+   "xRobotsTag": null,
+   "contentType": "video/mp4",
+   "contentLength": "173489"
+  },
+  "/images/product/ai-copilot-create-and-verify.webm": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/ai-copilot-create-and-verify.webm",
+   "xRobotsTag": null,
+   "contentType": "video/webm",
+   "contentLength": "122571"
+  },
+  "/images/product/ai-what-needs-attention-today.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/ai-what-needs-attention-today.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "125452"
+  },
+  "/images/product/booking-wizard.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/booking-wizard.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "75686"
+  },
+  "/images/product/bookings.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/bookings.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "87302"
+  },
+  "/images/product/client-profile.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/client-profile.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "66649"
+  },
+  "/images/product/dash-responsive-desktop.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/dash-responsive-desktop.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "82118"
+  },
+  "/images/product/dashboard-overview.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/dashboard-overview.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "81842"
+  },
+  "/images/product/event-planner.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/event-planner.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "47316"
+  },
+  "/images/product/fleet.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/fleet.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "91850"
+  },
+  "/images/product/gear.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/gear.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "68898"
+  },
+  "/images/product/partners.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/partners.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "77542"
+  },
+  "/images/product/reports-financials.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/reports-financials.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "59681"
+  },
+  "/images/product/reports-sales.jpg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/reports-sales.jpg",
+   "xRobotsTag": null,
+   "contentType": "image/jpeg",
+   "contentLength": "55643"
+  },
+  "/images/product/staff.webp": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/images/product/staff.webp",
+   "xRobotsTag": null,
+   "contentType": "image/webp",
+   "contentLength": "80082"
   },
   "/integrations": {
    "sources": [
@@ -10994,7 +11386,8 @@
   "/llms.txt": {
    "sources": [
     "endpoint",
-    "gsc"
+    "gsc",
+    "public"
    ],
    "status": 200,
    "location": null,
@@ -11230,9 +11623,24 @@
     "/use-cases"
    ]
   },
+  "/next.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/next.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": null
+  },
   "/openapi.json": {
    "sources": [
-    "endpoint"
+    "endpoint",
+    "public"
    ],
    "status": 200,
    "location": null,
@@ -21293,6 +21701,34 @@
     "/tools",
     "/use-cases"
    ]
+  },
+  "/vercel.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/vercel.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": "128"
+  },
+  "/window.svg": {
+   "sources": [
+    "public"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/window.svg",
+   "xRobotsTag": null,
+   "contentType": "image/svg+xml",
+   "contentLength": "385"
   }
  },
  "variants": {

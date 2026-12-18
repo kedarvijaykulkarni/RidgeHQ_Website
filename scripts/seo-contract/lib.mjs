@@ -137,6 +137,12 @@ export async function capture(path, origin, { headers } = {}) {
     xRobotsTag: final.headers.get('x-robots-tag'),
     contentType: (final.headers.get('content-type') || '').split(';')[0],
   };
+  if (final.status === 200 && !/^(text\/|application\/(json|xml|javascript|manifest\+json))/.test(rec.contentType)) {
+    // Binary (image, video): identity is status, type and size, not a full download.
+    rec.contentLength = final.headers.get('content-length');
+    await final.body?.cancel();
+    return rec;
+  }
   const body = await final.text();
   if (final.status === 200 && rec.contentType === 'text/html') {
     Object.assign(rec, parseHtml(body, origin, finalUrl));

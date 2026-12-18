@@ -52,7 +52,8 @@ const isAsset = (r) => /^\/_|\.(png|jpg|ico|svg|webmanifest)$|opengraph-image|tw
 const patterned = [];
 for (const r of routesManifest.redirects) {
   if (r.internal) continue;
-  if (/[:(*]/.test(r.source)) patterned.push(r);
+  // Patterned or conditional (has/missing) rules need explicit sample requests.
+  if (/[:(*]/.test(r.source) || r.has || r.missing) patterned.push(r);
   else add(r.source, 'redirect');
 }
 // A patterned source (/old/:slug, /x/*) has no single URL to freeze: add a
@@ -71,8 +72,11 @@ patterned.forEach((r) => SAMPLE_REDIRECT_PATHS[r.source].forEach((p) => add(p, '
 
 // 4. Static endpoints and verification files
 ['/robots.txt', '/sitemap.xml', '/llms.txt', '/openapi.json'].forEach((p) => add(p, 'endpoint'));
-for (const f of fs.readdirSync(path.join(root, 'public'))) {
-  if (/^(google[0-9a-f]+\.html|BingSiteAuth\.xml|[0-9a-f]{32}\.txt|yandex_.*\.html)$/i.test(f)) add('/' + f, 'verification');
+// Every file in public/ (nested and .well-known included) is a production URL.
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+for (const f of walk(path.join(root, 'public'))) {
+  const url = '/' + path.relative(path.join(root, 'public'), f).split(path.sep).join('/');
+  add(url, /^\/(google[0-9a-f]+\.html|BingSiteAuth\.xml|[0-9a-f]{32}\.txt|yandex_.*\.html)$/i.test(url) ? 'verification' : 'public');
 }
 
 // 5. Every route the built source can serve: all static app routes (pages,

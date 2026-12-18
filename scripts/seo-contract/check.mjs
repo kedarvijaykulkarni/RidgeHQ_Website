@@ -63,11 +63,15 @@ for (const p of paths) {
   const b = cand[p];
   for (const f of ['status', 'location', 'hops', 'chain', 'finalStatus', 'finalUrl']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
   if (a.finalStatus !== 200 || b.finalStatus !== 200) continue;
-  if (env === 'production' && !eq(a.xRobotsTag, b.xRobotsTag)) fail(p, 'xRobotsTag', a.xRobotsTag, b.xRobotsTag);
+  // X-Robots-Tag is frozen exactly; a preview may only add Vercel's own 'noindex'.
+  if (env === 'preview') {
+    const want = a.xRobotsTag ? [...new Set(['noindex', ...a.xRobotsTag.split(/\s*,\s*/)])].sort().join(', ') : 'noindex';
+    const got = (b.xRobotsTag || '').split(/\s*,\s*/).filter(Boolean).sort().join(', ');
+    if (got !== want) fail(p, 'xRobotsTag', want, b.xRobotsTag);
+  } else if (!eq(a.xRobotsTag, b.xRobotsTag)) fail(p, 'xRobotsTag', a.xRobotsTag, b.xRobotsTag);
 
   if (a.contentType === 'text/html') {
     for (const f of ['canonical', 'robots', 'h1Count', 'ogImage', 'twitterImage']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
-    if (env === 'preview' && !/noindex/i.test(b.xRobotsTag || '')) fail(p, 'xRobotsTag', 'noindex on preview hosts', b.xRobotsTag);
     const lost = (a.jsonldTypes || []).filter((t) => !(b.jsonldTypes || []).includes(t));
     if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
     if ((b.jsonld || []).some((j) => j.__invalid)) fail(p, 'jsonld', 'valid JSON', 'unparseable block');
