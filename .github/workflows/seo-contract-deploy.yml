@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: develop
-          fetch-depth: 50
+          fetch-depth: 1
           persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -52,8 +52,14 @@ jobs:
           if ! printf '%s' "$DEPLOY_URL" | grep -Eq '^https://[a-z0-9-]+\.vercel\.app$'; then
             echo "::error::Unexpected deployment URL: $DEPLOY_URL"; exit 1
           fi
-          if ! git merge-base --is-ancestor "$DEPLOY_SHA" HEAD 2>/dev/null; then
-            echo "::notice::Deployment $DEPLOY_SHA is not on develop; skipped."; exit 0
+          # Vercel sets deployment.ref to the commit SHA, not the branch, so
+          # the deployment counts as develop's only when it is develop's
+          # current head. Anything else (an older or non-develop deployment)
+          # is skipped; the deployment of the newer head is checked instead.
+          # Scripts and manifest then come from that same commit.
+          head_sha=$(git rev-parse HEAD)
+          if [ "$DEPLOY_SHA" != "$head_sha" ]; then
+            echo "::notice::Deployment $DEPLOY_SHA is not develop's head ($head_sha); skipped."; exit 0
           fi
           rc=0
           node scripts/seo-contract/check.mjs --base "$DEPLOY_URL" --env preview --manifest-ref origin/develop --report seo-report.md > /dev/null || rc=$?
