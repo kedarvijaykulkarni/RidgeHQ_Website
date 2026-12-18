@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 
 export const PROD_ORIGIN = 'https://www.ridgehq.app';
 // Hosts whose links count as internal (apex and http variants redirect to www).
-const SITE_ORIGINS = [PROD_ORIGIN, 'https://ridgehq.app', 'http://www.ridgehq.app', 'http://ridgehq.app'];
+export const SITE_ORIGINS = [PROD_ORIGIN, 'https://ridgehq.app', 'http://www.ridgehq.app', 'http://ridgehq.app'];
 const UA = 'RidgeHQ-SEO-Contract/1.0';
 const MAX_HOPS = 10;
 
@@ -31,7 +31,23 @@ export function headersFor(url, headers = {}, trusted) {
   return trusted && new URL(url).origin === new URL(trusted).origin ? headers : {};
 }
 
+// Fetch allowlist (SSRF guard). When set, a URL on any other origin, or any
+// non-http(s) URL, is never requested: get() answers with a status-0 stub, so a
+// redirect or image pointing off-site shows up as a FAIL instead of a fetch.
+let ALLOWED = null;
+export function allowOrigins(origins) {
+  ALLOWED = origins ? new Set(origins.map((o) => new URL(o).origin)) : null;
+}
+export function isAllowed(url) {
+  let u;
+  try { u = new URL(url); } catch { return false; }
+  if (!/^https?:$/.test(u.protocol)) return false;
+  return !ALLOWED || ALLOWED.has(u.origin);
+}
+const OFFSITE = () => ({ status: 0, offsite: true, headers: new Headers(), body: null, text: async () => '' });
+
 async function get(url, { method = 'GET', headers = {}, trusted } = {}) {
+  if (!isAllowed(url)) return OFFSITE();
   for (let attempt = 1; ; attempt++) {
     try {
       return await fetch(url, { method, redirect: 'manual', headers: { 'user-agent': UA, ...headersFor(url, headers, trusted) } });

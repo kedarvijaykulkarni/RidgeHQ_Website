@@ -10,10 +10,12 @@
 // redirects disabled. Re-run only from production, after a release (owner step).
 import fs from 'node:fs';
 import path from 'node:path';
-import { capture, chain, headStatus, parseSitemap, pool, PROD_ORIGIN, relOrigin } from './lib.mjs';
+import { allowOrigins, capture, chain, headStatus, parseSitemap, pool, PROD_ORIGIN, relOrigin, SITE_ORIGINS } from './lib.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
 const origin = (args.origin || PROD_ORIGIN).replace(/\/$/, '');
+// Fetch only the origin under capture and the production host variants.
+allowOrigins([origin, ...SITE_ORIGINS]);
 const root = process.cwd();
 const buildDir = path.join(root, args['build-dir'] || '.next');
 const out = path.join(root, 'seo-contract', 'production-manifest.json');
