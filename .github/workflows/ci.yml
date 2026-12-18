@@ -36,5 +36,8 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: SEO contract tests
+        run: pnpm seo:test
+
       - name: Build
         run: pnpm run build
