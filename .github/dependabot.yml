@@ -1,7 +1,8 @@
 version: 2
 updates:
-  # Security and patch updates for the website. next/react are pinned exactly
-  # in package.json; Dependabot proposes each bump as its own PR into develop.
+  # Security and patch updates for the website, as PRs into develop. next and
+  # react are pinned exactly in package.json and updated together in one
+  # grouped PR (next-react); other packages get one PR each.
   - package-ecosystem: npm
     directory: /
     target-branch: develop
