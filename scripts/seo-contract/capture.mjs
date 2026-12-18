@@ -55,7 +55,15 @@ for (const r of routesManifest.redirects) {
   if (/[:(*]/.test(r.source)) patterned.push(r.source);
   else add(r.source, 'redirect');
 }
-if (patterned.length) console.warn(`! Patterned redirect sources need sample paths in the inventory: ${patterned.join(', ')}`);
+// A patterned source (/old/:slug, /x/*) has no single URL to freeze: add a
+// representative path to SAMPLE_REDIRECT_PATHS before capturing.
+const SAMPLE_REDIRECT_PATHS = {};
+const unsampled = patterned.filter((src) => !SAMPLE_REDIRECT_PATHS[src]);
+if (unsampled.length) {
+  console.error(`✗ Patterned redirect sources without a sample path in SAMPLE_REDIRECT_PATHS: ${unsampled.join(', ')}`);
+  process.exit(2);
+}
+Object.values(SAMPLE_REDIRECT_PATHS).flat().forEach((p) => add(p, 'redirect'));
 
 // 4. Static endpoints and verification files
 ['/robots.txt', '/sitemap.xml', '/llms.txt', '/openapi.json'].forEach((p) => add(p, 'endpoint'));
@@ -70,7 +78,8 @@ const dynamicRoutes = {};
 for (const r of Object.values(appRoutes)) {
   if (isAsset(r)) continue;
   if (!r.includes('[')) { add(r, r.startsWith('/api/') ? 'api' : 'build'); continue; }
-  const re = new RegExp('^' + r.replace(/\[\[?\.{0,3}[^\]]+\]\]?/g, '[^/]+') + '$');
+  // [x] = one segment, [...x] = one or more, [[...x]] = zero or more.
+  const re = new RegExp('^' + r.replace(/\/\[\[\.\.\.[^\]]+\]\]/g, '(?:/.*)?').replace(/\[\.\.\.[^\]]+\]/g, '.+').replace(/\[[^\]]+\]/g, '[^/]+') + '$');
   const served = Object.keys(prerender.routes).filter((x) => re.test(x));
   served.forEach((x) => add(x, 'build'));
   const probe = r.replace(/\[\[?\.{0,3}[^\]]+\]\]?/g, '__seo-contract-probe');

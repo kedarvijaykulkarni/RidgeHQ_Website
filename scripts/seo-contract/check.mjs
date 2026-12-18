@@ -32,7 +32,8 @@ const headers = process.env.VERCEL_AUTOMATION_BYPASS_SECRET ? { 'x-vercel-protec
 let manifestText;
 if (args.manifest) {
   // A local file is for experiments only: in CI the contract always comes from the base branch.
-  if (process.env.CI) { console.error('✗ --manifest is not allowed in CI; the contract is read from the base branch.'); process.exit(2); }
+  if (process.env.CI || process.env.GITHUB_ACTIONS || process.env.VERCEL) { console.error('✗ --manifest is not allowed in CI; the contract is read from the base branch.'); process.exit(2); }
+  console.warn(`! Local manifest file: an experiment, NOT a gate result. Gate runs read the contract from a git ref.`);
   manifestText = fs.readFileSync(args.manifest, 'utf8');
 }
 else {
@@ -138,7 +139,7 @@ if (env === 'production') {
 }
 
 const fmt = (v) => '`' + JSON.stringify(v) + '`';
-let md = `## SEO/URL contract check\n\nCandidate: ${base} (${env}) · manifest captured ${M.capturedAt} from ${M.origin}\n\n`;
+let md = `## SEO/URL contract check\n\nCandidate: ${base} (${env}) · manifest captured ${M.capturedAt} from ${M.origin}${args.manifest ? ' · **local manifest file: not a gate result**' : ''}\n\n`;
 md += `**${fails.length ? '❌ ' + fails.length + ' FAIL' : '✅ 0 FAIL'}** · ${reports.length} reported change(s) · ${paths.length} contract paths\n\n`;
 if (fails.length) md += '### Failures (URL freeze)\n\n| Path | Field | Production | Candidate |\n|---|---|---|---|\n' + fails.map((f) => `| ${f.p} | ${f.field} | ${fmt(f.was)} | ${fmt(f.now)} |`).join('\n') + '\n\n';
 if (reports.length) md += '<details><summary>Reported changes (not failures)</summary>\n\n| Path | Field | Detail |\n|---|---|---|\n' + reports.map((r) => `| ${r.p} | ${r.field} | ${String(r.detail).replace(/\|/g, '\\|').slice(0, 300)} |`).join('\n') + '\n\n</details>\n';
