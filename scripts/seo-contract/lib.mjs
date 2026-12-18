@@ -83,7 +83,8 @@ export function ldTypes(v, out = new Set()) {
   if (Array.isArray(v)) v.forEach((x) => ldTypes(x, out));
   else if (v && typeof v === 'object') {
     const t = v['@type'];
-    if (t) [].concat(t).forEach((x) => out.add(x));
+    // @type must be a string or an array of strings; anything else is invalid markup.
+    if (t !== undefined) [].concat(t).forEach((x) => out.add(typeof x === 'string' ? x : '__invalid-type'));
     Object.values(v).forEach((x) => ldTypes(x, out));
   }
   return out;

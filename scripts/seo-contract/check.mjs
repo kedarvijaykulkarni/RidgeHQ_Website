@@ -75,6 +75,7 @@ for (const p of paths) {
     const lost = (a.jsonldTypes || []).filter((t) => !(b.jsonldTypes || []).includes(t));
     if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
     if ((b.jsonld || []).some((j) => j.__invalid)) fail(p, 'jsonld', 'valid JSON', 'unparseable block');
+    if ((b.jsonldTypes || []).includes('__invalid-type')) fail(p, 'jsonld @type', 'string types', 'non-string @type');
     const added = (b.jsonldTypes || []).filter((t) => !(a.jsonldTypes || []).includes(t));
     if (added.length) report(p, 'jsonldTypes added', added.join(', '));
     for (const f of ['title', 'description']) if (!eq(a[f], b[f])) report(p, f, `${JSON.stringify(a[f])} → ${JSON.stringify(b[f])}`);

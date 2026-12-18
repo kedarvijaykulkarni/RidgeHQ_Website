@@ -1,12 +1,12 @@
 {
- "capturedAt": "2026-12-18T12:07:57.622Z",
+ "capturedAt": "2026-12-18T12:11:48.775Z",
  "origin": "https://www.ridgehq.app",
  "baseline": {
   "commit": "08d5d3f3c10a0cb5e93b3e8c050e18838f95b4a6",
   "deployment": "github-deployment 8573602723 (ridge-hq-website-6kyxj0bab)"
  },
  "counts": {
-  "paths": 148,
+  "paths": 151,
   "sitemap": 83,
   "pages": 86,
   "images": 54
@@ -1447,6 +1447,20 @@
    "xRobotsTag": null,
    "contentType": "application/json",
    "bodyHash": "b6f45de0c3130e22fa3e194e2a7d8102781d2169d3c680dadefb81a5701db412"
+  },
+  "/apple-icon.png": {
+   "sources": [
+    "build"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/apple-icon.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "72516"
   },
   "/blog": {
    "sources": [
@@ -10785,6 +10799,20 @@
    ],
    "bodyHash": "69f0f149b9b09b1458045c78675cdd663433614ad62fc4c85934165e5cfb9366"
   },
+  "/favicon.ico": {
+   "sources": [
+    "build"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/favicon.ico",
+   "xRobotsTag": null,
+   "contentType": "image/vnd.microsoft.icon",
+   "contentLength": null
+  },
   "/file.svg": {
    "sources": [
     "public"
@@ -10837,6 +10865,20 @@
    "jsonld": [],
    "links": [],
    "bodyHash": "46b571d731bbb19c4a27887be40e77b0f5980f857e9e9839b415fb7ceda3eb69"
+  },
+  "/icon.png": {
+   "sources": [
+    "build"
+   ],
+   "status": 200,
+   "location": null,
+   "hops": 0,
+   "chain": [],
+   "finalStatus": 200,
+   "finalUrl": "{origin}/icon.png",
+   "xRobotsTag": null,
+   "contentType": "image/png",
+   "contentLength": "72516"
   },
   "/images/footer.svg": {
    "sources": [

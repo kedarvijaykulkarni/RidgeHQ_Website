@@ -59,6 +59,10 @@ test('JSON-LD with spaced type attribute and apex links are seen', () => {
   assert.deepEqual(r.links, ['/deleted']);
 });
 
+test('a non-string @type is flagged', () => {
+  assert.deepEqual([...ldTypes({ '@type': { value: 'Article' } })], ['__invalid-type']);
+});
+
 test('parseHtml does not confuse data-content with content', () => {
   const r = parseHtml('<meta name="description" data-content="wrong" content="right">', O);
   assert.equal(r.description, 'right');

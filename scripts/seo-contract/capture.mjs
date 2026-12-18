@@ -44,7 +44,16 @@ if (!routesManifest || !appRoutes || !prerender) {
   console.error(`✗ ${buildDir} has no route manifests. Run "pnpm build" on the baseline commit first.`);
   process.exit(2);
 }
-const isAsset = (r) => /^\/_|\.(png|jpg|ico|svg|webmanifest)$|opengraph-image|twitter-image|(^|\/)(icon|apple-icon)$/.test(r);
+// OG/Twitter image routes are covered through each page's image URL; every
+// other route (icons, favicon, manifest) is captured directly.
+const isAsset = (r) => /^\/_|opengraph-image|twitter-image/.test(r);
+// Pages Router routes would be missed by the App Router manifests: stop if any appear.
+const pagesManifest = readJson(path.join(buildDir, 'server', 'pages-manifest.json')) || {};
+const pagesRoutes = Object.keys(pagesManifest).filter((r) => !/^\/(_app|_document|_error|404|500)$/.test(r));
+if (pagesRoutes.length) {
+  console.error(`✗ Pages Router routes found (${pagesRoutes.join(', ')}): extend the inventory before capturing.`);
+  process.exit(2);
+}
 
 // 3. Redirect sources, from the built routes manifest (authoritative: covers
 //    every redirects() entry however it is written). Next's own trailing-slash
