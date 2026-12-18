@@ -30,7 +30,7 @@ jobs:
         run: |
           pnpm audit --json > audit.json || true
           # Never fails: an empty or malformed report becomes error=1 so the issue step still runs.
-          node -e "let a; try { a=JSON.parse(require('fs').readFileSync('audit.json','utf8')) } catch { a=null } if(!a||!a.metadata){console.log('error=1');console.log('count=error');process.exit(0)} const n=Object.values(a.metadata.vulnerabilities).reduce((x,y)=>x+y,0); console.log('count='+n)" >> "$GITHUB_OUTPUT"
+          node -e "let n; try { const a=JSON.parse(require('fs').readFileSync('audit.json','utf8')); n=Object.values(a.metadata.vulnerabilities).reduce((x,y)=>x+y,0); if(!Number.isFinite(n)) throw 0 } catch { console.log('error=1'); n='error' } console.log('count='+n)" >> "$GITHUB_OUTPUT"
       - name: Open or update the tracking issue
         if: steps.audit.outputs.count != '0'
         env:
