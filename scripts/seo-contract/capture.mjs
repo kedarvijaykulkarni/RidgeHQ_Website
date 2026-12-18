@@ -52,18 +52,22 @@ const isAsset = (r) => /^\/_|\.(png|jpg|ico|svg|webmanifest)$|opengraph-image|tw
 const patterned = [];
 for (const r of routesManifest.redirects) {
   if (r.internal) continue;
-  if (/[:(*]/.test(r.source)) patterned.push(r.source);
+  if (/[:(*]/.test(r.source)) patterned.push(r);
   else add(r.source, 'redirect');
 }
 // A patterned source (/old/:slug, /x/*) has no single URL to freeze: add a
 // representative path to SAMPLE_REDIRECT_PATHS before capturing.
 const SAMPLE_REDIRECT_PATHS = {};
-const unsampled = patterned.filter((src) => !SAMPLE_REDIRECT_PATHS[src]);
-if (unsampled.length) {
-  console.error(`✗ Patterned redirect sources without a sample path in SAMPLE_REDIRECT_PATHS: ${unsampled.join(', ')}`);
+// Each needs a non-empty list, and every sample must match Next's own regex for that rule.
+const badSamples = patterned.filter((r) => {
+  const samples = SAMPLE_REDIRECT_PATHS[r.source];
+  return !Array.isArray(samples) || !samples.length || !samples.every((p) => new RegExp(r.regex).test(p));
+});
+if (badSamples.length) {
+  console.error(`✗ Patterned redirect sources need a non-empty, matching sample list in SAMPLE_REDIRECT_PATHS: ${badSamples.map((r) => r.source).join(', ')}`);
   process.exit(2);
 }
-Object.values(SAMPLE_REDIRECT_PATHS).flat().forEach((p) => add(p, 'redirect'));
+patterned.forEach((r) => SAMPLE_REDIRECT_PATHS[r.source].forEach((p) => add(p, 'redirect')));
 
 // 4. Static endpoints and verification files
 ['/robots.txt', '/sitemap.xml', '/llms.txt', '/openapi.json'].forEach((p) => add(p, 'endpoint'));
@@ -129,9 +133,10 @@ const manifest = {
   counts: { paths: paths.length, sitemap: sitemap.length, pages: pages.length, images: imgUrls.length },
   dynamicRoutes,
   sitemap,
-  urls,
-  variants,
-  images,
+  // Keys sorted so a re-capture diffs only where production changed.
+  urls: Object.fromEntries(Object.keys(urls).sort().map((k) => [k, urls[k]])),
+  variants: Object.fromEntries(Object.keys(variants).sort().map((k) => [k, variants[k]])),
+  images: Object.fromEntries(Object.keys(images).sort().map((k) => [k, images[k]])),
   notInSitemap,
 };
 fs.mkdirSync(path.dirname(out), { recursive: true });
