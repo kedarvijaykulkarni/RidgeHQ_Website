@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start -p 3010",
     "lint": "eslint",
-    "test": "jest"
+    "test": "jest",
+    "seo:capture": "node scripts/seo-contract/capture.mjs",
+    "seo:check": "node scripts/seo-contract/check.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.0",
