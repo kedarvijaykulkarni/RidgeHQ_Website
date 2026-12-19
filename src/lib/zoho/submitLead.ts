@@ -94,7 +94,7 @@ function sameTarget(url: string | null, returnUrl: string, base: string): boolea
   try {
     const a = new URL(url, base);
     const b = new URL(returnUrl);
-    return a.origin === b.origin && a.pathname.replace(/\/$/, "") === b.pathname.replace(/\/$/, "");
+    return a.origin === b.origin && a.pathname === b.pathname;
   } catch {
     return false;
   }

@@ -66,6 +66,7 @@ describe("zohoAccepted", () => {
   });
   it("rejects look-alike targets that only share a prefix or host", () => {
     expect(zohoAccepted({ status: 302, location: `${RETURN}-unrelated`, body: "" }, RETURN)).toBe(false);
+    expect(zohoAccepted({ status: 302, location: `${RETURN}/`, body: "" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 302, location: "https://www.ridgehq.app.evil.example/thank-you", body: "" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 200, location: null, body: `<a href="${RETURN}-x">` }, RETURN)).toBe(false);
   });
