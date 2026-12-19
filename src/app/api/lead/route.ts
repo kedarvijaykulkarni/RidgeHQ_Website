@@ -15,6 +15,9 @@ const MAX_BODY_BYTES = 32 * 1024;
  */
 export async function POST(request: NextRequest) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
+  // Only our own pages may submit: browsers send Origin on every POST.
+  if (!fromOurSite(request)) return reply(request, wantsJson, 403, { ok: false, error: "forbidden" });
+
   const mediaType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   if (mediaType !== "application/x-www-form-urlencoded") {
     return reply(request, wantsJson, 415, { ok: false, error: "invalid" });
@@ -62,6 +65,19 @@ function siteOrigin(request: NextRequest): string {
     .trim();
   const candidate = `${proto}://${host}`;
   return allowedOrigins().has(candidate) || isLoopback(candidate) ? candidate : siteUrl;
+}
+
+/** The post came from a page on an allowed origin (Origin, else Referer). */
+function fromOurSite(request: NextRequest): boolean {
+  let source = request.headers.get("origin");
+  if (!source || source === "null") {
+    try {
+      source = new URL(request.headers.get("referer") ?? "").origin;
+    } catch {
+      return false;
+    }
+  }
+  return source === siteOrigin(request) || allowedOrigins().has(source) || isLoopback(source);
 }
 
 function allowedOrigins(): Set<string> {

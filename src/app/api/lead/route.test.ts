@@ -12,7 +12,7 @@ const valid = {
 };
 
 function post(fields: Record<string, string>, json = true, referer?: string) {
-  const headers: Record<string, string> = { "content-type": "application/x-www-form-urlencoded" };
+  const headers: Record<string, string> = { "content-type": "application/x-www-form-urlencoded", origin: ORIGIN };
   if (json) headers.accept = "application/json";
   if (referer) headers.referer = referer;
   return POST(new NextRequest(`${ORIGIN}/api/lead`, { method: "POST", headers, body: new URLSearchParams(fields).toString() }));
@@ -69,16 +69,33 @@ describe("POST /api/lead", () => {
     POST(
       new NextRequest(`${ORIGIN}/api/lead`, {
         method: "POST",
-        headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded", ...headers },
+        headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded", origin: ORIGIN, ...headers },
         body,
       }),
     );
   const sentReturnUrl = () => new URLSearchParams(zoho.mock.calls[0][1].body).get("returnURL");
 
+  it("refuses posts from other sites, or with no origin at all, without calling Zoho", async () => {
+    expect((await withHeaders({ origin: "https://evil.example" })).status).toBe(403);
+    const bare = await POST(
+      new NextRequest(`${ORIGIN}/api/lead`, {
+        method: "POST",
+        headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(valid).toString(),
+      }),
+    );
+    expect(bare.status).toBe(403);
+    expect(zoho).not.toHaveBeenCalled();
+  });
+
   it("uses a forwarded host only when it is one of our deployments", async () => {
     process.env.VERCEL_URL = "preview.example.app";
     zohoAnswers(302, "https://preview.example.app/thank-you");
-    const res = await withHeaders({ "x-forwarded-host": "preview.example.app", "x-forwarded-proto": "https" });
+    const res = await withHeaders({
+      "x-forwarded-host": "preview.example.app",
+      "x-forwarded-proto": "https",
+      origin: "https://preview.example.app",
+    });
     delete process.env.VERCEL_URL;
     expect(await res.json()).toEqual({ ok: true });
     expect(sentReturnUrl()).toBe("https://preview.example.app/thank-you");
