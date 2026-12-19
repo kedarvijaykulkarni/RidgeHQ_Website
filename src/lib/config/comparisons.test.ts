@@ -18,9 +18,18 @@ describe("named vendor comparisons", () => {
     for (const v of relevantVerticalSlugs) expect(known).toContain(v);
   });
 
-  it("links a vendor only from the verticals it serves", () => {
-    expect(comparisonsForVertical("ski-schools").some((c) => c.vendor)).toBe(false);
-    expect(comparisonsForVertical("surf-schools").map((c) => c.slug)).not.toContain("sailia");
-    expect(comparisonsForVertical("dive-centers").map((c) => c.slug)).toContain("dive-shop-360");
+  it("links each vendor from exactly the verticals it serves", () => {
+    const linked = Object.fromEntries(
+      verticals
+        .map((v) => [v.slug, comparisonsForVertical(v.slug).filter((c) => c.vendor).map((c) => c.slug)] as const)
+        .filter(([, slugs]) => slugs.length > 0),
+    );
+    expect(linked).toEqual({
+      "dive-centers": ["dive-shop-360"],
+      "surf-schools": ["viking-bookings"],
+      "kitesurf-schools": ["viking-bookings"],
+      "sailing-schools": ["sailia"],
+      "windsurf-schools": ["viking-bookings"],
+    });
   });
 });
