@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { pageSeo } from "@/lib/config/seo";
 import { caseStudies } from "@/lib/config/case-studies";
@@ -18,47 +18,43 @@ export const metadata = {
 
 export default function CaseStudiesIndexPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Case Studies", href: "/case-studies" }]} />
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-ink">Case Studies</h1>
-            <p className="text-xl text-ink-secondary">
-              Real operational results from RidgeHQ design partners — published only once they exist,
-              with the partner&rsquo;s consent, never hypothetical.
-            </p>
-          </div>
-        </Container>
-      </Section>
+    <div className="flex w-full flex-col">
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Case Studies", href: "/case-studies" }]} />}
+        title="Case Studies"
+        lead={
+          <p>
+            Real operational results from RidgeHQ design partners — published only once they exist,
+            with the partner&rsquo;s consent, never hypothetical.
+          </p>
+        }
+      />
 
-      <Section className="pt-0">
-        <Container>
+      <section className="pb-16 md:pb-24">
+        <div className="container-rh">
           {caseStudies.length === 0 ? (
-            <div className="max-w-2xl mx-auto text-center glass-card p-12 rounded-2xl border border-[var(--border)]">
-              <h3 className="text-2xl font-bold mb-4 text-ink">In progress</h3>
-              <p className="text-ink-secondary">
+            <div className="card max-w-2xl p-8 md:p-12">
+              <h2 className="text-2xl font-bold text-ink">In progress</h2>
+              <p className="mt-4 text-ink-2">
                 We&rsquo;re currently onboarding our Founding Operator Pilot partners. Real case studies
                 will be published here as design partners have results worth sharing — we don&rsquo;t
                 publish placeholder or illustrative stories in their place.
               </p>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 gap-6">
+            <ul className="grid gap-4 md:grid-cols-2">
               {caseStudies.map((cs) => (
-                <Link
-                  key={cs.slug}
-                  href={`/case-studies/${cs.slug}`}
-                  className="glass-card glass-card-hover group rounded-2xl border border-[var(--border)] p-8"
-                >
-                  <h2 className="text-xl font-bold text-ink mb-2 transition-colors group-hover:text-accent">{cs.businessType}</h2>
-                  <p className="text-ink-secondary text-sm leading-relaxed">{cs.problem}</p>
-                </Link>
+                <li key={cs.slug}>
+                  <Link href={`/case-studies/${cs.slug}`} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lg md:p-8">
+                    <h2 className="text-xl font-bold text-ink transition-colors group-hover:text-accent">{cs.businessType}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-2">{cs.problem}</p>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       <CTASection
         headline="Become a design partner"

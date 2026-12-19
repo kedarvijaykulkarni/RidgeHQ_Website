@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CTASection } from "@/components/marketing/CTASection";
 import { pageSeo } from "@/lib/config/seo";
@@ -33,68 +33,53 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
   }
 
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Compare", href: "/compare" }, { label: comparison.title, href: `/compare/${comparison.slug}` }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              {comparison.heroHeadline}
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">{comparison.heroTagline}</p>
-            <p className="text-xs text-ink-tertiary">Last updated {comparison.lastUpdated}.</p>
-          </div>
-        </Container>
-      </Section>
+    <div className="flex w-full flex-col">
+      <PageHero
+        size="md"
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Compare", href: "/compare" }, { label: comparison.title, href: `/compare/${comparison.slug}` }]} />}
+        title={comparison.heroHeadline}
+        lead={<p>{comparison.heroTagline}</p>}
+      >
+        <p className="mt-4 text-xs text-ink-3">Last updated {comparison.lastUpdated}.</p>
+      </PageHero>
 
-      <Section className="pt-0">
-        <Container>
+      <section className="pb-16 md:pb-24">
+        <div className="container-rh">
           <ComparisonTable rows={comparison.rows} categoryLabel={comparison.categoryLabel} />
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-10">
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                What this category does well
-              </h2>
-              <p className="text-ink-secondary leading-relaxed">{comparison.categoryStrengths}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-warning shrink-0" />
-                Where RidgeHQ currently falls short
-              </h2>
-              <p className="text-ink-secondary leading-relaxed">{comparison.ridgehqLimitations}</p>
-              {comparison.relatedToolSlug && (
-                <Link
-                  href={`/tools/${comparison.relatedToolSlug}`}
-                  className="link-inline text-sm inline-block"
-                >
-                  Check your own numbers: {comparison.relatedToolTitle} &rarr;
-                </Link>
-              )}
-            </div>
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div className="glass-card glass-card-hover p-6">
-                <h3 className="text-lg font-bold text-ink mb-2">Who should choose this category</h3>
-                <p className="text-sm text-ink-secondary leading-relaxed">
-                  {comparison.whoShouldChooseCategory}
-                </p>
-              </div>
-              <div className="glass-card glass-card-hover p-6 bg-accent/5 border-accent/20">
-                <h3 className="text-lg font-bold text-ink mb-2">Who should choose RidgeHQ</h3>
-                <p className="text-sm text-ink-secondary leading-relaxed">
-                  {comparison.whoShouldChooseRidgeHq}
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh grid gap-4 lg:grid-cols-2">
+          <article className="card p-6 md:p-8">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-ink">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-ok" aria-hidden />
+              What this category does well
+            </h2>
+            <p className="mt-3 leading-relaxed text-ink-2">{comparison.categoryStrengths}</p>
+          </article>
+          <article className="card p-6 md:p-8">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-ink">
+              <AlertTriangle className="h-5 w-5 shrink-0 text-warning" aria-hidden />
+              Where RidgeHQ currently falls short
+            </h2>
+            <p className="mt-3 leading-relaxed text-ink-2">{comparison.ridgehqLimitations}</p>
+            {comparison.relatedToolSlug && (
+              <Link href={`/tools/${comparison.relatedToolSlug}`} className="link-inline mt-4 inline-block text-sm">
+                Check your own numbers: {comparison.relatedToolTitle} &rarr;
+              </Link>
+            )}
+          </article>
+          <article className="card p-6">
+            <h3 className="text-lg font-bold text-ink">Who should choose this category</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">{comparison.whoShouldChooseCategory}</p>
+          </article>
+          <article className="card p-6 ring-2 ring-accent">
+            <h3 className="text-lg font-bold text-ink">Who should choose RidgeHQ</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-2">{comparison.whoShouldChooseRidgeHq}</p>
+          </article>
+        </div>
+      </section>
 
       <CTASection
         headline="See the difference on your own numbers"

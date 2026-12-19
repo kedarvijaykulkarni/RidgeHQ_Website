@@ -7,10 +7,10 @@ interface ComparisonTableProps {
 
 export function ComparisonTable({ rows, categoryLabel }: ComparisonTableProps) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border">
+    <div className="relative overflow-x-auto rounded-xl border border-line bg-bg" role="region" aria-label={`RidgeHQ compared with ${categoryLabel}`} tabIndex={0}>
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-border bg-bg-elevated">
+          <tr className="border-b border-line bg-soft">
             <th scope="col" className="px-5 py-4 font-semibold text-ink">
               Dimension
             </th>
