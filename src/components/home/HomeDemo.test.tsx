@@ -77,3 +77,23 @@ it("works out the yearly commission", () => {
   fireEvent.change(screen.getByLabelText(/Fee charged/), { target: { value: "10" } });
   expect(screen.getByText("฿921,600")).toBeTruthy();
 });
+
+it("moves between gear tabs with the arrow keys", () => {
+  setup();
+  const inventory = widget("gear-board").getByRole("tab", { name: "Inventory" });
+  inventory.focus();
+  fireEvent.keyDown(inventory, { key: "ArrowRight" });
+  const maintenance = widget("gear-board").getByRole("tab", { name: "Maintenance" });
+  expect(maintenance.getAttribute("aria-selected")).toBe("true");
+  expect(document.activeElement).toBe(maintenance);
+});
+
+it("confirms at once when the visitor prefers reduced motion", () => {
+  const original = window.matchMedia;
+  window.matchMedia = ((query: string) => ({ matches: query.includes("reduce") })) as unknown as typeof window.matchMedia;
+  setup();
+  fireEvent.click(widget("confirm-move").getByRole("button", { name: "Confirm" }));
+  act(() => void jest.advanceTimersByTime(0));
+  expect(widget("conditions-demo").getByText("Resolved")).toBeTruthy();
+  window.matchMedia = original;
+});

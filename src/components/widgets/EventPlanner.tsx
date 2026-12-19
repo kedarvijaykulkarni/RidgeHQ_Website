@@ -243,7 +243,7 @@ export function EventPlanner({
               {day === today ? (
                 <div className="pointer-events-none absolute inset-y-0 right-0 left-[108px]" aria-hidden="true">
                   <div
-                    className="absolute inset-y-0 z-20 w-0.5 bg-st-danger transition-[left] duration-1000 ease-out"
+                    className="absolute inset-y-0 z-20 w-0.5 bg-st-danger transition-[left] duration-1000 ease-out motion-reduce:transition-none"
                     style={{ left: pct(playhead) }}
                   />
                 </div>
