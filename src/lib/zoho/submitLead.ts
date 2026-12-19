@@ -63,6 +63,8 @@ export function checkLead(input: Iterable<[string, unknown]>): LeadCheck {
     else if (value.length > rule.max) invalid.push(name);
     else if (rule.email && !missing && !EMAIL.test(value)) invalid.push(name);
     else if (!missing) fields[name] = value;
+    // Like the old browser post, a blank optional field is still sent, empty.
+    else if (raw.has(name)) fields[name] = "";
   }
   return invalid.length ? { ok: false, invalid } : { ok: true, fields };
 }

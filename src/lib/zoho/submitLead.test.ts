@@ -96,6 +96,24 @@ describe("field parity with the old form", () => {
   });
 });
 
+describe("blank optional fields", () => {
+  it("are still sent, empty, like the old browser post", async () => {
+    const r = checkLead([
+      ...valid,
+      ["First Name", ""],
+      ["Phone", " "],
+      ["Website", ""],
+      ["Description", ""],
+      ["zc_gad", ""],
+    ]);
+    expect(r.ok).toBe(true);
+    const f = fakeFetch({ status: 302, location: RETURN });
+    await submitLeadToZoho(r.ok ? r.fields : {}, RETURN, f);
+    const sent = new URLSearchParams(String(f.mock.calls[0][1]?.body));
+    for (const k of ["First Name", "Phone", "Website", "Description", "zc_gad"]) expect(sent.get(k)).toBe("");
+  });
+});
+
 describe("submitLeadToZoho", () => {
   const fields = { "Last Name": "Test", Email: "test@example.com" };
 
