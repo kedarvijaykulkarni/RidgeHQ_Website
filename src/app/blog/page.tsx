@@ -28,10 +28,12 @@ export default function BlogIndexPage() {
       />
 
       <div className="flex min-h-[50vh] flex-col">
-        {PILLARS.map((pillar, idx) => {
-          const posts = visibleBlogPosts.filter((post) => post.pillar === pillar);
-          if (posts.length === 0) return null;
-
+        {PILLARS.map((pillar) => ({
+          pillar,
+          posts: visibleBlogPosts.filter((post) => post.pillar === pillar),
+        }))
+          .filter(({ posts }) => posts.length > 0)
+          .map(({ pillar, posts }, idx) => {
           return (
             <section key={pillar} className={idx % 2 === 1 ? "bg-soft py-14 md:py-20" : "py-14 md:py-20"}>
               <div className="container-rh">
