@@ -156,7 +156,7 @@ export const comparisons: Comparison[] = [
     vendor: {
       name: "Dive Shop 360",
       checkedOn: "2026-12-19",
-      relevantVerticalSlugs: ["dive-centers", "dive-resorts"],
+      relevantVerticalSlugs: ["dive-centers"],
       sources: [
         { title: "Plans & Pricing for Dive Shops", url: "https://diveshop360.com/pricing" },
         { title: "Dive Shop Point of Sale Software", url: "https://diveshop360.com/features" },
@@ -244,7 +244,7 @@ export const comparisons: Comparison[] = [
       ],
     },
     categoryStrengths:
-      "There is no subscription, setup fee or minimum on its published plans, so a quiet month costs little. It lists memberships and subscriptions, staff qualifications and timesheets, marketplace connections such as GetYourGuide and TripAdvisor, and accounting links to Xero, QuickBooks and FreeAgent.",
+      "Starter and Growth have no monthly fee, setup fee or minimum, so a quiet month costs little. It lists memberships and subscriptions, staff qualifications and timesheets, marketplace connections such as GetYourGuide and TripAdvisor, and accounting links to Xero, QuickBooks and FreeAgent.",
     ridgehqLimitations:
       "RidgeHQ has fewer marketplace connections (a channel manager is in development), no accounting export yet, and no staff availability or time-off calendar. We don't list club memberships as a feature. If memberships or marketplace sales lead your business, weigh that first.",
     rows: [
