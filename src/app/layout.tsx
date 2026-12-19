@@ -8,6 +8,7 @@ import { StructuredData } from "@/components/seo/StructuredData";
 import { defaultSeo } from "@/lib/config/seo";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { GoogleAnalyticsPageView } from "@/components/analytics/GoogleAnalyticsPageView";
+import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
 import { CTAEventTracker } from "@/components/analytics/CTAEventTracker";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { AIReferralTracker } from "@/components/analytics/AIReferralTracker";
@@ -115,6 +116,7 @@ export default function RootLayout({
         <CTAEventTracker />
         <ClickTracker />
         <AIReferralTracker />
+        <WebVitalsReporter />
         <GoogleAnalytics />
       </body>
     </html>
