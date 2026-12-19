@@ -1,6 +1,7 @@
 /** @jest-environment jsdom */
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { axe, toHaveNoViolations } from "jest-axe";
+import { renderToStaticMarkup } from "react-dom/server";
 import { CustomLeadForm } from "./CustomLeadForm";
 
 expect.extend(toHaveNoViolations);
@@ -74,10 +75,10 @@ describe("CustomLeadForm", () => {
     expect(screen.getByRole("alert").textContent).toBe("Please check: Work Email, City.");
   });
 
-  it("shows the failure when a no-JavaScript post came back with ?lead=failed", () => {
-    window.history.pushState({}, "", "/contact?lead=failed");
-    render(<CustomLeadForm />);
-    expect(screen.getByRole("alert").textContent).toContain("couldn't send your details");
-    window.history.pushState({}, "", "/");
+  it("server-renders a no-JavaScript failure notice that only :target reveals", () => {
+    const html = renderToStaticMarkup(<CustomLeadForm />);
+    expect(html).toContain('id="lead-failed"');
+    expect(html).toMatch(/id="lead-failed" class="hidden target:block/);
+    expect(html).toContain("couldn&#x27;t send your details");
   });
 });

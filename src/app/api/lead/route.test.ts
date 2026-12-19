@@ -125,12 +125,12 @@ describe("POST /api/lead", () => {
 
     zohoAnswers(200);
     res = await post(valid, false, `${ORIGIN}/book-demo?utm=x`);
-    expect(res.headers.get("location")).toBe("/book-demo?lead=failed#lead-form");
+    expect(res.headers.get("location")).toBe("/book-demo?lead=failed#lead-failed");
 
     res = await post(valid, false, `${ORIGIN}//evil.example/page`);
-    expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-form");
+    expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-failed");
 
     res = await post(valid, false, "https://evil.example/page");
-    expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-form");
+    expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-failed");
   });
 });

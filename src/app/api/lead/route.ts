@@ -10,8 +10,8 @@ const MAX_BODY_BYTES = 32 * 1024;
  * visitor instead of sending them to /thank-you.
  *
  * fetch() callers (Accept: application/json) get JSON. A plain form post
- * (no JavaScript) gets a 303 to /thank-you, or back to the form page with
- * `?lead=failed`.
+ * (no JavaScript) gets a 303 to /thank-you, or back to the form page at
+ * `?lead=failed#lead-failed`, where CSS :target shows the failure notice.
  */
 export async function POST(request: NextRequest) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
@@ -120,5 +120,5 @@ function backToForm(referer: string | null, origin: string): string {
       // keep /contact
     }
   }
-  return `${path}?lead=failed#lead-form`;
+  return `${path}?lead=failed#lead-failed`;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -37,15 +37,6 @@ export function CustomLeadForm({
   const [errorText, setErrorText] = useState("");
   // Synchronous latch: state updates are async, so two fast submits could both pass a state check.
   const sending = useRef(false);
-
-  useEffect(() => {
-    // A plain (no-JavaScript) post that failed comes back here with ?lead=failed.
-    if (new URLSearchParams(window.location.search).get("lead") === "failed") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setStatus("error");
-      setErrorText(SEND_FAILED);
-    }
-  }, []);
 
   // The form posts to our own /api/lead, which forwards the lead to Zoho and
   // reports whether Zoho accepted it. Only an accepted lead goes to /thank-you;
@@ -225,6 +216,15 @@ export function CustomLeadForm({
             ></textarea>
           </div>
         </div>
+
+        {/* A plain (no-JavaScript) post that failed comes back to #lead-failed;
+            :target shows this notice without any script. */}
+        <p
+          id="lead-failed"
+          className="hidden target:block rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]"
+        >
+          {SEND_FAILED}
+        </p>
 
         {status === "error" && errorText && (
           <p id="lead-error" role="alert" className="rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]">
