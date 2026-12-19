@@ -16,17 +16,22 @@ export const metadata = {
 export default function PlatformPage() {
   return (
     <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
+      <section className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-16">
+        <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[var(--accent)]/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <Container className="relative">
           <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Platform", href: "/platform" }]} />
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">One system for the entire operational day.</h1>
-            <p className="text-xl text-ink-secondary">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-[38px] leading-[1.05] font-extrabold tracking-tight text-ink md:text-[52px] md:leading-[1.04]">One system for the entire operational day.</h1>
+            <p className="mt-5 text-[17px] leading-7 text-ink-secondary md:text-lg">
               The booking is the starting point. RidgeHQ connects it to sessions, participants, staff, resources, payments, changes, and reporting.
             </p>
           </div>
         </Container>
-      </Section>
+      </section>
       
       <Section className="pt-0">
         <Container>
@@ -34,6 +39,7 @@ export default function PlatformPage() {
             {platformCapabilities.map(cap => (
               <FeatureCard
                 key={cap.id}
+                headingLevel="h2"
                 title={cap.title}
                 description={cap.description}
                 href={cap.href}
@@ -45,8 +51,8 @@ export default function PlatformPage() {
             {/* Detailed section 1 */}
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
-                <h2 className="text-3xl font-bold">Activity-aware resource coordination</h2>
-                <p className="text-lg text-ink-secondary">
+                <h2 className="text-[28px] leading-tight font-bold md:text-[36px]">Activity-aware resource coordination</h2>
+                <p className="text-[17px] leading-7 text-ink-secondary">
                   The operational day combines time, capacity, staff, locations, equipment, fleet, accommodation, and changing conditions. RidgeHQ checks the things that most often go wrong: an instructor assigned to two overlapping sessions is refused, a pilot can&rsquo;t be put on two overlapping trips, gear availability is matched by unit and size, and equipment out for service drops out of availability the moment it&rsquo;s logged.
                 </p>
               </div>
@@ -59,16 +65,16 @@ export default function PlatformPage() {
                 <ScreenshotFrame src="/images/product/staff.webp" alt="Staff list showing each instructor's role, planner visibility, and upcoming sessions" />
               </div>
               <div className="space-y-6 order-1 lg:order-2">
-                <h2 className="text-3xl font-bold">Move when the day changes</h2>
-                <p className="text-lg text-ink-secondary">
+                <h2 className="text-[28px] leading-tight font-bold md:text-[36px]">Move when the day changes</h2>
+                <p className="text-[17px] leading-7 text-ink-secondary">
                   Reschedule a session and its participants and instructors move with it; cancel one and the people booked on it are notified. Weather and tide for the session&rsquo;s spot sit beside the plan, against thresholds you set per activity, so the decision to move a group is made with the conditions in view rather than rebuilt from scratch.
                 </p>
               </div>
             </div>
 
             <div className="max-w-4xl mx-auto space-y-6">
-              <h2 className="text-3xl font-bold text-center">How the pieces connect</h2>
-              <p className="text-lg text-ink-secondary">
+              <h2 className="section-title text-center">How the pieces connect</h2>
+              <p className="text-[17px] leading-7 text-ink-secondary">
                 Most activity businesses run on a booking widget, a spreadsheet, a whiteboard, a payment
                 terminal, and a group chat &mdash; and the owner becomes the integration layer between them.
                 In RidgeHQ a booking is one record that every other part of the day reads from:
@@ -85,7 +91,7 @@ export default function PlatformPage() {
         </Container>
       </Section>
       
-      <PageFaq faqs={platformFaqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={platformFaqs} className="bg-bg-alt border-t border-border" />
 
       <CTASection />
     </div>

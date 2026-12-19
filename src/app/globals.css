@@ -347,13 +347,17 @@
   /* Links. `link-inline`: accent text links in body copy ("Learn more",
      cross-references). `link-muted`: secondary links in footers, breadcrumbs
      and lists (keeps the surrounding text colour, accent on hover). `chip-link`: pill-shaped related-page links. */
+  /* Underlined at rest (WCAG 1.4.1: links in text must not rely on colour). */
   .link-inline {
     color: var(--accent);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
     text-underline-offset: 4px;
-    transition: color 150ms;
+    transition: color 150ms, text-decoration-color 150ms;
     &:hover {
       color: var(--accent-2);
-      text-decoration-line: underline;
+      text-decoration-color: currentColor;
     }
   }
 

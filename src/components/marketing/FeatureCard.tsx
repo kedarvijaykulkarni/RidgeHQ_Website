@@ -8,9 +8,12 @@ interface FeatureCardProps extends React.HTMLAttributes<HTMLDivElement> {
   description: string
   icon?: React.ReactNode
   href?: string
+  /** Heading level for the title: h2 when the card list sits directly under the page h1. */
+  headingLevel?: "h2" | "h3"
 }
 
-export function FeatureCard({ title, description, icon, href, className, ...props }: FeatureCardProps) {
+export function FeatureCard({ title, description, icon, href, headingLevel = "h3", className, ...props }: FeatureCardProps) {
+  const Heading = headingLevel
   const content = (
     <div className={cn("glass-card p-6 flex flex-col gap-4 group h-full", href && "glass-card-hover", className)} {...props}>
       {icon && (
@@ -19,7 +22,7 @@ export function FeatureCard({ title, description, icon, href, className, ...prop
         </div>
       )}
       <div className="space-y-2 flex-1">
-        <h3 className={cn("text-xl font-semibold tracking-tight text-[var(--ink)] transition-colors", href && "group-hover:text-[var(--accent)]")}>{title}</h3>
+        <Heading className={cn("text-xl font-semibold tracking-tight text-[var(--ink)] transition-colors", href && "group-hover:text-[var(--accent)]")}>{title}</Heading>
         <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">{description}</p>
       </div>
       {href && (
