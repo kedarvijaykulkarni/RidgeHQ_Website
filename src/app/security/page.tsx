@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { PageFaq } from "@/components/marketing/PageFaq";
 import { pageSeo } from "@/lib/config/seo";
@@ -116,47 +116,46 @@ const faqs = [
 export default function SecurityPage() {
   return (
     <div className="flex flex-col w-full">
-      <Section className="pt-24 pb-12">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-6">
-            <PageBreadcrumbs trail={[{ label: "Security", href: "/security" }]} />
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink">Security</h1>
-            <p className="text-xl text-ink-secondary leading-relaxed">
-              An activity business trusts its software with customer details, waivers, staff pay, and
-              revenue. This page explains, in plain terms, how RidgeHQ controls who can see and change
-              that data &mdash; and is honest about what isn&rsquo;t in place yet.
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Security", href: "/security" }]} />}
+        title="Security"
+        lead={
+          <p>
+            An activity business trusts its software with customer details, waivers, staff pay, and
+            revenue. This page explains, in plain terms, how RidgeHQ controls who can see and change
+            that data &mdash; and is honest about what isn&rsquo;t in place yet.
+          </p>
+        }
+      />
+
+      <section className="pb-16 md:pb-24">
+        <div className="container-rh grid gap-4 md:grid-cols-2">
+          {sections.map((s) => (
+            <article key={s.heading} className="card p-6 md:p-8">
+              <h2 className="text-xl font-bold text-ink">{s.heading}</h2>
+              <p className="mt-3 leading-relaxed text-ink-2">{s.body}</p>
+              <ul className="mt-4 list-disc space-y-2 pl-6 text-ink-2">
+                {s.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-soft py-16 md:py-20">
+        <div className="container-rh">
+          <div className="max-w-3xl">
+            <h2 className="section-title">What isn&rsquo;t in place yet</h2>
+            <p className="mt-4 leading-relaxed text-ink-2">
+              RidgeHQ is an early-stage product, and we would rather tell you what&rsquo;s missing than
+              let you assume it. RidgeHQ doesn&rsquo;t hold third-party security certifications such as
+              SOC 2 or ISO 27001. If your
+              business needs a specific control before you can adopt a new system, ask us &mdash; we&rsquo;ll
+              tell you plainly whether it exists.
             </p>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="pt-0">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-14">
-            {sections.map((s) => (
-              <div key={s.heading} className="space-y-4">
-                <h2 className="text-2xl font-bold text-ink">{s.heading}</h2>
-                <p className="text-ink-secondary leading-relaxed">{s.body}</p>
-                <ul className="list-disc pl-6 space-y-2 text-ink-secondary">
-                  {s.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="space-y-4">
-              <h2 className="text-2xl font-bold text-ink">What isn&rsquo;t in place yet</h2>
-              <p className="text-ink-secondary leading-relaxed">
-                RidgeHQ is an early-stage product, and we would rather tell you what&rsquo;s missing than
-                let you assume it. RidgeHQ doesn&rsquo;t hold third-party security certifications such as
-                SOC 2 or ISO 27001. If your
-                business needs a specific control before you can adopt a new system, ask us &mdash; we&rsquo;ll
-                tell you plainly whether it exists.
-              </p>
-            </div>
-
-            <p className="text-ink-secondary">
+            <p className="mt-6 text-ink-2">
               For how outside AI assistants are scoped, confirmed, and logged, see{" "}
               <Link href="/docs" className="link-inline">
                 Connect an AI assistant
@@ -168,10 +167,10 @@ export default function SecurityPage() {
               .
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <PageFaq faqs={faqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={faqs} className="border-t border-border" />
     </div>
   );
 }
