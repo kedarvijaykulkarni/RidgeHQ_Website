@@ -84,7 +84,7 @@ export function CommissionCalc() {
         </div>
       </div>
       <div className="mt-6 rounded-lg bg-ok/10 p-4">
-        <p className="text-[13px] text-ink-2">Kept per year with RidgeHQ</p>
+        <p className="text-[13px] text-ink-2">Commission kept per year with RidgeHQ</p>
         <p id="c-out" className="num mt-1 text-3xl font-bold text-ok-text" aria-live="polite">
           {`CHF ${fmt(bookings * value * (fee / 100) * 12)}`}
         </p>
@@ -93,7 +93,7 @@ export function CommissionCalc() {
         </p>
       </div>
       <p className="mt-3 text-[12px] text-ink-3">
-        Payment processor fees apply on any platform and are not included.{" "}
+        Payment processor fees apply on any platform and are not included, nor is the RidgeHQ subscription.{" "}
         <Link href="/tools/revenue-leakage-calculator" className="underline underline-offset-2">
           Revenue leakage calculator
         </Link>

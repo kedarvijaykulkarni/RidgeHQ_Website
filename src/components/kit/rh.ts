@@ -16,6 +16,8 @@ export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
 }
 
+let pending: number | undefined;
+
 /** Announce one outcome per user action into a page-level polite live region. */
 export function announce(message: string): void {
   if (typeof document === "undefined") return;
@@ -28,8 +30,13 @@ export function announce(message: string): void {
     document.body.append(el);
   }
   const region = el;
+  const path = window.location.pathname;
   region.textContent = "";
-  window.setTimeout(() => {
-    region.textContent = message;
+  // One pending message at a time: a newer action replaces an older one, and
+  // a message is dropped if the page changed before it was spoken.
+  if (pending !== undefined) window.clearTimeout(pending);
+  pending = window.setTimeout(() => {
+    pending = undefined;
+    if (window.location.pathname === path) region.textContent = message;
   }, 30);
 }
