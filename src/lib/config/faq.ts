@@ -12,7 +12,7 @@ export const generalFaqs: FAQ[] = [
   },
   {
     question: 'Do you charge a commission on bookings?',
-    answer: 'No. We charge 0% platform commission on your direct website bookings. You only pay your standard payment gateway fees (like Stripe) and our predictable monthly subscription.',
+    answer: 'No. We charge 0% platform commission on your direct website bookings. You only pay your payment provider’s fees and our predictable monthly subscription.',
   },
   {
     question: 'How much does RidgeHQ cost?',

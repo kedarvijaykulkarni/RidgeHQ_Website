@@ -142,10 +142,10 @@ describe("published blog post SEO", () => {
   const { blogPosts } = require("./blog") as typeof import("./blog");
   const published = blogPosts.filter((post) => !post.draft);
 
-  // The root title template appends " | RidgeHQ App"; Google truncates near 60.
+  // The root title template appends " | RidgeHQ"; Google truncates near 60.
   it("have a search title of at most 60 characters including the suffix", () => {
     for (const post of published) {
-      const title = `${post.seoTitle ?? post.title} | RidgeHQ App`;
+      const title = `${post.seoTitle ?? post.title} | RidgeHQ`;
       expect({ slug: post.slug, length: title.length }).toEqual({
         slug: post.slug,
         length: Math.min(title.length, 60),

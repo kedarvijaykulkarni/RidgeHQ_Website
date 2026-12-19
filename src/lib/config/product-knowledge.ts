@@ -23,7 +23,7 @@ export const productKnowledge = {
   lastUpdated: "2026-12-19",
 
   product: {
-    name: "RidgeHQ App",
+    name: "RidgeHQ",
     category: "Activity Business Operating System (booking, scheduling, staff, resource, and payments software app)",
     positioning:
       "One connected operational system for activity businesses, replacing the spreadsheet/whiteboard/booking-widget stack most operators run today.",

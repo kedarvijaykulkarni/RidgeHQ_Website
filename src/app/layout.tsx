@@ -46,8 +46,8 @@ export default function RootLayout({
               {
                 "@type": "Organization",
                 "@id": `${siteUrl}/#organization`,
-                "name": "RidgeHQ App",
-                "alternateName": ["RidgeHQ", "RidgeHQ Software"],
+                "name": "RidgeHQ",
+                "alternateName": ["RidgeHQ App", "RidgeHQ Software"],
                 "url": siteUrl,
                 "description": defaultSeo.description,
                 "logo": {
@@ -101,8 +101,8 @@ export default function RootLayout({
                 "@type": "WebSite",
                 "@id": `${siteUrl}/#website`,
                 "url": siteUrl,
-                "name": "RidgeHQ App",
-                "alternateName": ["RidgeHQ", "RidgeHQ Software Platform"],
+                "name": "RidgeHQ",
+                "alternateName": ["RidgeHQ App"],
                 "publisher": {
                   "@id": `${siteUrl}/#organization`
                 }

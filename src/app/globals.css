@@ -463,3 +463,7 @@
 @utility app-risk {
   @apply ml-1 inline-block rounded px-1 py-0.5 font-sans text-[10px] font-semibold uppercase;
 }
+/* Modal product previews (components/widgets/Dialog). */
+dialog.rh-dialog::backdrop {
+  background: rgb(11 13 18 / 0.45);
+}

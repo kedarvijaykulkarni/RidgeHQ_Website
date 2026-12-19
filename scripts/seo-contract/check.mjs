@@ -9,7 +9,8 @@
 //
 // FAIL  (URL freeze): status, first-hop Location, hop count, final status/URL,
 //       canonical, meta robots, X-Robots-Tag (production), h1 count, a JSON-LD
-//       @type removed or a block that no longer parses, OG/Twitter image URL
+//       block that no longer parses, a type required for that kind of page
+//       (schema.mjs) missing, a type removed from a page not yet rebuilt, OG/Twitter image URL
 //       changed or not 200, sitemap membership, robots.txt, host/slash variants
 //       (production), internal links that don't resolve or end in a slash,
 //       new sitemap URLs that aren't 200 + self-canonical + indexable.
@@ -20,6 +21,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { allowOrigins, capture, chain, headStatus, parseSitemap, pool, relOrigin, SITE_ORIGINS } from './lib.mjs';
+import { isRebuilt, missingTypes } from './schema.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
 const base = (args.base || '').replace(/\/$/, '');
@@ -82,8 +84,13 @@ for (const p of paths) {
 
   if (a.contentType === 'text/html') {
     for (const f of ['canonical', 'robots', 'h1Count', 'ogImage', 'twitterImage']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
-    const lost = (a.jsonldTypes || []).filter((t) => !(b.jsonldTypes || []).includes(t));
-    if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
+    const types = b.jsonldTypes || [];
+    const lost = (a.jsonldTypes || []).filter((t) => !types.includes(t));
+    if (isRebuilt(types)) {
+      const missing = missingTypes(p, types);
+      if (missing.length) fail(p, 'jsonldTypes required', missing, types);
+      if (lost.length) report(p, 'jsonldTypes removed', lost.join(', '));
+    } else if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
     if ((b.jsonld || []).some((j) => j.__invalid)) fail(p, 'jsonld', 'valid JSON', 'unparseable block');
     if ((b.jsonldTypes || []).includes('__invalid-type')) fail(p, 'jsonld @type', 'string types', 'non-string @type');
     const added = (b.jsonldTypes || []).filter((t) => !(a.jsonldTypes || []).includes(t));
@@ -126,6 +133,7 @@ for (const [loc, u] of now) {
   else if (c.canonical !== loc) fail(p, 'new URL canonical', loc, c.canonical);
   else if (/noindex/i.test(c.robots || '')) fail(p, 'new URL robots', 'indexable', c.robots);
   else if (env !== 'preview' && /noindex/i.test(c.xRobotsTag || '')) fail(p, 'new URL X-Robots-Tag', 'indexable', c.xRobotsTag);
+  else if (isRebuilt(c.jsonldTypes || []) && missingTypes(p, c.jsonldTypes || []).length) fail(p, 'new URL jsonldTypes', missingTypes(p, c.jsonldTypes || []), c.jsonldTypes);
   else report(p, 'new URL', 'in sitemap, 200, self-canonical');
   cand[p] = c;
 }

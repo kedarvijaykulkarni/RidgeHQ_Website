@@ -18,7 +18,7 @@ export interface Capability {
   id: string;
   title: string;
   slug: string;
-  /** Optional search-result title; falls back to `title`. Keep it under 46 characters (the template adds " | RidgeHQ App"). */
+  /** Optional search-result title; falls back to `title`. Keep it under 46 characters (the template adds " | RidgeHQ"). */
   metaTitle?: string;
   /** Optional meta description (at most 160 characters) so the on-page hero tagline can stay longer. */
   metaDescription?: string;

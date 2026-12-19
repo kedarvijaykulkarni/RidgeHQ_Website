@@ -1,8 +1,6 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "@/components/ui/Button"
-import { Container } from "@/components/ui/Layout"
 import { footerNav } from "@/lib/config/navigation"
 
 const socialLinks: { label: string; href: string; path: string }[] = [
@@ -38,95 +36,54 @@ const socialLinks: { label: string; href: string; path: string }[] = [
   },
 ]
 
-const linkColumns: { heading: string; links: { title: string; href: string }[] }[] = [
-  { heading: "Products", links: footerNav.products },
-  { heading: "Built For", links: footerNav.builtFor },
-  { heading: "Platform", links: footerNav.platform },
-  { heading: "Company", links: footerNav.company },
-  { heading: "Legal", links: footerNav.legal },
-]
-
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg-alt)] pt-16 pb-10">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-3">
-            <Link
-              href="/"
-              aria-label="RidgeHQ Home"
-              className="flex w-fit items-center gap-2.5 rounded-md font-bold tracking-tight text-[var(--ink)]"
-            >
-              <Image
-                src="/images/logo/ridgehq-logo-128x128.png"
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-lg"
-              />
-              <span>
-                Ridge<span className="text-gradient-accent">HQ</span>
-              </span>
+    <footer className="border-t border-line bg-soft pt-14 pb-10">
+      <div className="container-rh">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 text-sm md:grid-cols-3 lg:grid-cols-6">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <Link href="/" aria-label="RidgeHQ home" className="tap flex w-fit items-center gap-2.5 font-bold tracking-tight">
+              <Image src="/images/logo/ridgehq-logo-128x128.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
+              RidgeHQ
             </Link>
-            <p className="max-w-xs text-sm text-[var(--ink-tertiary)]">
-              Run your entire activity business from one HQ.
-            </p>
-            <Button className="mt-2 h-11 w-fit rounded-lg px-5" asChild>
-              <Link href="/book-demo">Book a Demo</Link>
-            </Button>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
+            <p className="mt-2 max-w-xs text-ink-3">The operating system for activity businesses.</p>
+            <ul className="mt-4 flex flex-wrap gap-1">
               {socialLinks.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-tertiary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4 w-4"
-                    fill="currentColor"
-                    aria-hidden="true"
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="tap inline-flex items-center justify-center rounded-lg text-ink-3 hover:bg-bg hover:text-ink"
                   >
-                    <path d={s.path} />
-                  </svg>
-                </a>
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
-            {linkColumns.map((col) => (
-              <nav key={col.heading} aria-label={col.heading}>
-                <h2 className="text-sm font-semibold text-[var(--ink)]">{col.heading}</h2>
-                <ul className="mt-3 flex flex-col gap-2">
-                  {col.links.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        className="text-sm text-[var(--ink-tertiary)] transition-colors hover:text-[var(--ink)]"
-                      >
-                        {l.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
-          </div>
+          {footerNav.map((col) => (
+            <nav key={col.title} aria-label={`${col.title} links`}>
+              <h2 className="font-semibold">{col.title}</h2>
+              <ul className="mt-2 text-ink-3">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="flex min-h-11 items-center hover:text-ink lg:min-h-8">
+                      {l.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-
-        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-tertiary)] sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} RidgeHQ. All rights reserved.</p>
-          <div className="flex items-center gap-x-5 gap-y-2">
-            <Link href="/privacy" className="hover:text-[var(--ink)]">Privacy</Link>
-            <Link href="/terms" className="hover:text-[var(--ink)]">Terms</Link>
-            <Link href="/security" className="hover:text-[var(--ink)]">Security</Link>
-          </div>
-        </div>
-      </Container>
+        <p className="mt-12 border-t border-line pt-6 text-xs text-ink-3">
+          &copy; {new Date().getFullYear()} RidgeHQ. Product screens on this site use fictional demo data.
+        </p>
+      </div>
     </footer>
   )
 }

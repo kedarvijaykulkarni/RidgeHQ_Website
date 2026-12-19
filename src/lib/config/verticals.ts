@@ -22,7 +22,7 @@ export interface Vertical {
   lastUpdated: string;
   /** The buyer search phrase this page targets (from Search Console queries). Shown as the hero eyebrow. */
   searchKeyword: string;
-  /** Page <title>, leading with searchKeyword. The site template appends " | RidgeHQ App". */
+  /** Page <title>, leading with searchKeyword. The site template appends " | RidgeHQ". */
   seoTitle: string;
   /** Meta description. Must contain searchKeyword and stay within 160 characters. */
   metaDescription: string;
