@@ -1,19 +1,19 @@
 import type { ReactNode } from "react";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 
 /**
  * The prototype's conversion hero (book-demo / design-partners): promise on
  * the left (sticky on desktop), the lead form card on the right.
  */
 export function LeadPageHero({
-  crumb,
+  breadcrumbs,
   eyebrow,
   title,
   lead,
   children,
   form,
 }: {
-  crumb: { label: string; href: string };
+  /** The page's own <PageBreadcrumbs> (visual trail + JSON-LD). */
+  breadcrumbs: ReactNode;
   eyebrow: string;
   title: ReactNode;
   lead: ReactNode;
@@ -21,12 +21,16 @@ export function LeadPageHero({
   form: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden pb-14 pt-10 md:pb-20 md:pt-16" aria-labelledby="lead-h1">
-      <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+    // No overflow clipping on the section itself: it would become the sticky
+    // column's scroll container. The decoration is clipped in its own layer.
+    <section className="relative pb-14 pt-10 md:pb-20 md:pt-16" aria-labelledby="lead-h1">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="grid-texture absolute inset-0" />
+        <div className="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/10 blur-3xl" />
+      </div>
       <div className="container-rh relative grid items-start gap-10 lg:grid-cols-12 lg:gap-12 [&>*]:min-w-0">
         <div className="lg:sticky lg:top-24 lg:col-span-5">
-          <PageBreadcrumbs className="mb-6" trail={[crumb]} />
+          {breadcrumbs}
           <span className="eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-cta" aria-hidden="true" />
             {eyebrow}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LeadPageHero } from "@/components/marketing/LeadPageHero";
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { pageSeo } from "@/lib/config/seo";
 
@@ -22,7 +23,7 @@ export default function ContactPage() {
   return (
     <div className="flex w-full flex-col">
       <LeadPageHero
-        crumb={{ label: "Contact", href: "/contact" }}
+        breadcrumbs={<PageBreadcrumbs className="mb-6" trail={[{ label: "Contact", href: "/contact" }]} />}
         eyebrow="Founder-led"
         title="Contact Us"
         lead={

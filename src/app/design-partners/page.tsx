@@ -1,4 +1,5 @@
 import { LeadPageHero } from "@/components/marketing/LeadPageHero";
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { PageFaq } from "@/components/marketing/PageFaq";
 import { pageSeo } from "@/lib/config/seo";
@@ -53,7 +54,7 @@ export default function DesignPartnersPage() {
   return (
     <div className="flex w-full flex-col">
       <LeadPageHero
-        crumb={{ label: "Design Partners", href: "/design-partners" }}
+        breadcrumbs={<PageBreadcrumbs className="mb-6" trail={[{ label: "Design Partners", href: "/design-partners" }]} />}
         eyebrow="Founding Operator Pilot"
         title="Design Partner Program"
         lead={

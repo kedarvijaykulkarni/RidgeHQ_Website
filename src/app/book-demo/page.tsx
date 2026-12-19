@@ -1,4 +1,5 @@
 import { LeadPageHero } from "@/components/marketing/LeadPageHero";
+import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { PageFaq } from "@/components/marketing/PageFaq";
 import { pageSeo } from "@/lib/config/seo";
@@ -45,7 +46,7 @@ export default function BookDemoPage() {
   return (
     <div className="flex w-full flex-col">
       <LeadPageHero
-        crumb={{ label: "Book a Demo", href: "/book-demo" }}
+        breadcrumbs={<PageBreadcrumbs className="mb-6" trail={[{ label: "Book a Demo", href: "/book-demo" }]} />}
         eyebrow="Founder-led"
         title="Book a Demo"
         lead={
