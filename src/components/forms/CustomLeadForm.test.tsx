@@ -32,6 +32,14 @@ function answer(status: number, body: object) {
 beforeEach(() => push.mockReset());
 
 describe("CustomLeadForm", () => {
+  it("starts the message box with the page's own text, or empty", () => {
+    const { unmount } = render(<CustomLeadForm defaultMessage="Please tell me when the referral program opens." />);
+    expect((screen.getByLabelText(/Tell us about your operation/) as HTMLTextAreaElement).value).toMatch(/referral program/);
+    unmount();
+    render(<CustomLeadForm />);
+    expect((screen.getByLabelText(/Tell us about your operation/) as HTMLTextAreaElement).value).toBe("");
+  });
+
   it("keeps every field's id, Zoho name, label, required flag and limit", () => {
     render(<CustomLeadForm />);
     const expected: [string, string, string, boolean, number | null][] = [

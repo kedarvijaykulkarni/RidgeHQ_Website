@@ -41,6 +41,7 @@ describe("sitemap", () => {
     "/contact",
     "/book-demo",
     "/design-partners",
+    "/referral",
     "/about",
     "/security",
     "/privacy",

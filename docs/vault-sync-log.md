@@ -371,3 +371,9 @@ QR-linked signing gets one roadmap section per post, linking to the canonical wa
 **Vault notes found out of date (`competitors.md`):** Sailia is listed there "from £250/month"; its pricing page now says 5% of bookings under £100k a year and 3.5% to £300k, with no monthly fee or minimum. Dive Shop 360 shows Startup at $149 a month (its homepage shows $199 beside it) and advertises AI-powered replies to customers. Viking Bookings charges 3% of recorded revenue, 2.25% of estimated annual revenue paid upfront, or €4,900 per location a year, plus a €380 setup fee.
 
 **Re-check:** the vendor pages change. Re-read the sources and move `checkedOn` at least every three months (next: 2027-03-19).
+
+## 2026-12-19 — Referral page (redesign Wave 6c, owner decision D5)
+
+**Owner approval (2026-12-19):** publish `/referral`. No terms were supplied and the vault has none (`goals.md` plans a referral engine after pilot proof), so the page says the program isn't open, promises no reward and collects interest through the existing lead form. Leads arrive with a prefilled message that mentions the referral program.
+
+**Open for the owner:** reward type and amount, who is eligible, when it pays, and a launch date.
