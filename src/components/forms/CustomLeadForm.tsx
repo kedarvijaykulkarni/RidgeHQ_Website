@@ -218,9 +218,12 @@ export function CustomLeadForm({
         </div>
 
         {/* A plain (no-JavaScript) post that failed comes back to #lead-failed;
-            :target shows this notice without any script. */}
+            :target shows this notice without any script. Hidden, it is not exposed. */}
         <p
           id="lead-failed"
+          role="alert"
+          // Focusable, so the #lead-failed fragment moves focus here and screen readers read it.
+          tabIndex={-1}
           className="hidden target:block rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]"
         >
           {SEND_FAILED}

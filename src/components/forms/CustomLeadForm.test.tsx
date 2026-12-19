@@ -78,7 +78,7 @@ describe("CustomLeadForm", () => {
   it("server-renders a no-JavaScript failure notice that only :target reveals", () => {
     const html = renderToStaticMarkup(<CustomLeadForm />);
     expect(html).toContain('id="lead-failed"');
-    expect(html).toMatch(/id="lead-failed" class="hidden target:block/);
+    expect(html).toMatch(/<p id="lead-failed" role="alert" tabindex="-1" class="hidden target:block/);
     expect(html).toContain("couldn&#x27;t send your details");
   });
 });
