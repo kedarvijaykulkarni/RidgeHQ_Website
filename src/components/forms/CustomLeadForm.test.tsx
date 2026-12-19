@@ -7,6 +7,8 @@ import { CustomLeadForm } from "./CustomLeadForm";
 expect.extend(toHaveNoViolations);
 
 const push = jest.fn();
+// The live error (not the no-JS #lead-failed notice, which jsdom cannot hide: no CSS).
+const liveError = () => document.getElementById("lead-error");
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 jest.mock("next/script", () => ({ __esModule: true, default: () => null }));
 
@@ -39,7 +41,7 @@ describe("CustomLeadForm", () => {
     expect(url).toBe("/api/lead");
     expect(String(init.body)).toContain("Company=Example+Ski+School");
     expect(push).toHaveBeenCalledWith("/thank-you");
-    expect(screen.queryByRole("alert")).toBeNull();
+    expect(liveError()).toBeNull();
   });
 
   it("shows the rejection, keeps the answers and lets the visitor retry", async () => {
@@ -48,7 +50,7 @@ describe("CustomLeadForm", () => {
     fill();
     await submit();
     expect(push).not.toHaveBeenCalled();
-    expect(screen.getByRole("alert").textContent).toContain("couldn't send your details");
+    expect(liveError()?.textContent).toContain("couldn't send your details");
     expect((screen.getByLabelText(/Company Name/) as HTMLInputElement).value).toBe("Example Ski School");
     expect((screen.getByRole("button", { name: /Apply/ }) as HTMLButtonElement).disabled).toBe(false);
     expect(await axe(container)).toHaveNoViolations();
@@ -72,7 +74,7 @@ describe("CustomLeadForm", () => {
     render(<CustomLeadForm />);
     fill();
     await submit();
-    expect(screen.getByRole("alert").textContent).toBe("Please check: Work Email, City.");
+    expect(liveError()?.textContent).toBe("Please check: Work Email, City.");
   });
 
   it("server-renders a no-JavaScript failure notice that only :target reveals", () => {
