@@ -75,6 +75,7 @@ export function pageMeta({ path, title, description }: { path: string; title: st
     title: { absolute: full },
     description,
     openGraph: { ...base.openGraph, title: full, description },
-    twitter: { ...defaultSeo.twitter, title: full, description },
+    // A page-level twitter object drops the inherited card image, so name it again.
+    twitter: { ...defaultSeo.twitter, title: full, description, images: ['/twitter-image'] },
   };
 }

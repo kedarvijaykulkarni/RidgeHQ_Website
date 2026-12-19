@@ -51,7 +51,7 @@ describe("product demos", () => {
         id="t"
         title="Rooms"
         nights={["Fri", "Sat", "Sun"]}
-        rooms={["Room 1", "Room 2"]}
+        rooms={["Room 1", "Room 2", "Room 3"]}
         stays={[{ room: "Room 1", from: 0, nights: 2, label: "Fischer", kind: "booked" }]}
         request={{ label: "Moreau", from: 1, nights: 2 }}
       />,
@@ -60,6 +60,9 @@ describe("product demos", () => {
     expect(screen.getByText("Room 1 isn't free: Fischer.")).toBeTruthy();
     click("Room 2");
     expect(screen.getByText(/Moreau placed in Room 2/)).toBeTruthy();
+    // Picking another free room moves the booking; it never sits in two rooms.
+    click("Room 3");
+    expect(screen.getAllByText("Moreau", { exact: false, selector: "li span" }).length).toBe(1);
   });
 
   it("SeatSync lowers one count for every channel and stops at zero", () => {

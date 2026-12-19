@@ -12,7 +12,7 @@ export interface StoryAction extends CopilotAction {
   log: string;
 }
 
-/** Copilot panel with its log. Low and medium actions can be undone; high-risk ones can't. */
+/** Copilot panel with its log. Medium-risk actions can be undone; high-risk ones can't. */
 export function CopilotStory({
   id,
   question,
@@ -61,7 +61,7 @@ export function CopilotStory({
         actions={actions}
         onConfirm={(actionId) => {
           const a = actions.find((x) => x.id === actionId)!;
-          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: a.risk === "high" ? undefined : a.tool }, ...l]);
+          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: a.risk === "medium" ? a.tool : undefined }, ...l]);
         }}
       />
       <div className={`flex flex-col gap-6 ${stacked ? "" : "lg:col-span-5"}`}>

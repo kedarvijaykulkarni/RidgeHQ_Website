@@ -405,6 +405,7 @@ export function NightsBoard({
 }) {
   const [placed, setPlaced] = useState<Stay | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  // The request is one booking: choosing another free room moves it.
   const all = placed ? [...stays, placed] : stays;
   const span = `${nights[request.from]}, ${request.nights} night${request.nights === 1 ? "" : "s"}`;
 

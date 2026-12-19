@@ -194,6 +194,35 @@
  * follows the active theme without `prose-invert` (which is dark-only).
  * Unlayered so it beats the plugin's layered `.prose` defaults.
  */
+/* Theme colours are resolved where they are declared (:root). Declare them
+   again on nested themes, so a dark hero on a light page gets dark colours. */
+@layer base {
+  body [data-theme] {
+    --color-bg: var(--bg);
+    --color-bg-alt: var(--bg-alt);
+    --color-bg-elevated: var(--bg-elevated);
+    --color-border: var(--border);
+    --color-border-strong: var(--border-strong);
+    --color-ink: var(--ink);
+    --color-ink-secondary: var(--ink-secondary);
+    --color-ink-tertiary: var(--ink-tertiary);
+    --color-accent: var(--accent);
+    --color-accent-2: var(--accent-2);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-border: var(--accent-border);
+    --color-cta: var(--cta);
+    --color-cta-hover: var(--cta-hover);
+    --color-cta-text: var(--cta-text);
+    --color-warning: var(--warning);
+    --color-ok-text: var(--ok-text);
+    --color-ink-2: var(--ink-secondary);
+    --color-ink-3: var(--ink-tertiary);
+    --color-line: var(--border);
+    --color-line-strong: var(--border-strong);
+    --color-soft: var(--bg-alt);
+  }
+}
+
 [data-theme] .prose {
   --tw-prose-body: var(--ink-secondary);
   --tw-prose-headings: var(--ink);
