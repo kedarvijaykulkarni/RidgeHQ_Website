@@ -118,6 +118,23 @@ describe("submitLeadToZoho", () => {
     await expect(submitLeadToZoho(fields, RETURN, fakeFetch(new Error("offline")))).resolves.toBe("unreachable");
   });
 
+  it("gives Zoho 10 seconds, then reports it unreachable", async () => {
+    const controller = new AbortController();
+    const timeout = jest.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+    const f = jest.fn<Promise<Response>, Parameters<typeof fetch>>(
+      (_url, init) =>
+        new Promise((_resolve, reject) =>
+          init?.signal?.addEventListener("abort", () => reject(new DOMException("timed out", "TimeoutError"))),
+        ),
+    );
+    const pending = submitLeadToZoho(fields, RETURN, f);
+    expect(timeout).toHaveBeenCalledWith(10_000);
+    expect(f.mock.calls[0][1]?.signal).toBe(controller.signal);
+    controller.abort();
+    await expect(pending).resolves.toBe("unreachable");
+    timeout.mockRestore();
+  });
+
   it("reports unreachable when a 2xx answer is cut off", async () => {
     const broken = { status: 200, headers: new Headers(), text: () => Promise.reject(new Error("timeout")) } as unknown as Response;
     const f = jest.fn<Promise<Response>, Parameters<typeof fetch>>(async () => broken);

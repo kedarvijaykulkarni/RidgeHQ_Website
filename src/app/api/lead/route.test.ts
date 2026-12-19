@@ -88,6 +88,26 @@ describe("POST /api/lead", () => {
     expect(zoho).not.toHaveBeenCalled();
   });
 
+  it("accepts a same-origin Referer when Origin is absent or null", async () => {
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    const viaReferer = (origin?: string) =>
+      POST(
+        new NextRequest(`${ORIGIN}/api/lead`, {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "content-type": "application/x-www-form-urlencoded",
+            referer: `${ORIGIN}/book-demo`,
+            ...(origin ? { origin } : {}),
+          },
+          body: new URLSearchParams(valid).toString(),
+        }),
+      );
+    expect((await viaReferer()).status).toBe(200);
+    expect((await viaReferer("null")).status).toBe(200);
+    expect(zoho).toHaveBeenCalledTimes(2);
+  });
+
   it("uses a forwarded host only when it is one of our deployments", async () => {
     process.env.VERCEL_URL = "preview.example.app";
     zohoAnswers(302, "https://preview.example.app/thank-you");
