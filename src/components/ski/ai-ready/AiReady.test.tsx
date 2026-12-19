@@ -129,6 +129,9 @@ describe("CopilotAndLogs", () => {
     const undo = screen.getByRole("button", { name: "Undo" });
     fireEvent.click(undo);
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    const card = document.getElementById("confirm-move")!;
+    expect(card.textContent).toContain("Undone reschedule_session. The private is back at 09:30.");
+    expect(document.activeElement).toBe(card);
     expect(logItems()).toHaveLength(5);
     expect(logItems()[0].textContent).toBe("08:21StaffUndo · reschedule_session reversed · Private back at 09:30");
     expect(logItems()[1].textContent).toContain("reschedule_session · Private · 3 h → 12:30–15:30");

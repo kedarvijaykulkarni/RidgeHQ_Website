@@ -56,7 +56,8 @@ const faqs = [
 ];
 
 /* After-hours chart: static demo counts per hour, 00–23. */
-const HOURS = [3, 1, 0, 0, 0, 1, 2, 5, 9, 11, 10, 8, 9, 7, 6, 7, 8, 10, 12, 15, 19, 22, 18, 9];
+// Demo data, sized so the caption holds: hours 18:00–08:00 are 107 of 261 orders (41%), peak 20:00–23:00.
+const HOURS = [3, 1, 0, 0, 0, 1, 2, 5, 12, 15, 17, 16, 15, 14, 14, 16, 18, 17, 12, 15, 19, 22, 18, 9];
 const MAX_H = Math.max(...HOURS);
 
 const APP_SHADOW = "shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)]";

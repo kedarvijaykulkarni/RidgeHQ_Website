@@ -121,6 +121,24 @@ describe("morning assignment widgets", () => {
     expect(panel930().textContent).toContain("No instructor");
   });
 
+  it("restores the earlier instructor when the reschedule is undone", () => {
+    render(<Demo />);
+    fireEvent.click(pickButton(/Tom R\. for Private 3 h: Free/));
+    fireEvent.click(document.getElementById("assign-btn")!);
+    flush();
+    expect(within(panel930()).getByText("Tom R.")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    flush(600);
+    // Tom is busy at 12:30, so the reschedule leaves the private unassigned.
+    expect(panel930().textContent).toContain("Planned, unassigned");
+
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    flush();
+    expect(panel930().textContent).toContain("09:30");
+    expect(within(panel930()).getByText("Tom R.")).toBeTruthy();
+  });
+
   it("cancels the Copilot action and moves focus to the result", () => {
     render(<Demo />);
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));

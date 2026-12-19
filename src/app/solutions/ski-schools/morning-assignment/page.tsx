@@ -298,7 +298,7 @@ export default function Page() {
               </div>
 
               <div className="lg:order-1 lg:col-span-7">
-                <div className={APP_CARD} aria-labelledby="roster-title">
+                <div data-theme="light" className={APP_CARD} aria-labelledby="roster-title">
                   <div className="flex items-center justify-between gap-3 border-b border-app-border bg-white px-4 py-2.5">
                     <div>
                       <h4 id="roster-title" className="text-sm font-semibold">

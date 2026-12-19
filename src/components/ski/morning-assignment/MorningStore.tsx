@@ -87,6 +87,8 @@ export function MorningStoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<MorningState>(INITIAL);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const nextKey = useRef(1);
+  // Assignment held before the reschedule, so Undo can restore it.
+  const staffBefore = useRef<StaffId | null>(null);
 
   const clash = useCallback((id: StaffId) => clashFor(id, state.privFrom, state.privTo), [state.privFrom, state.privTo]);
 
@@ -110,6 +112,7 @@ export function MorningStoreProvider({ children }: { children: ReactNode }) {
         announce(`${STAFF[id].name} assigned to the private at ${hhmm(state.privFrom)}.`);
       },
       reschedule: () => {
+        staffBefore.current = state.privStaff;
         setState((s) => ({
           privFrom: 12.5,
           privTo: 15.5,
@@ -120,7 +123,13 @@ export function MorningStoreProvider({ children }: { children: ReactNode }) {
       },
       undoReschedule: (k) => {
         setLogs((l) => l.map((e) => (e.key === k ? { ...e, undo: false } : e)));
-        setState((s) => ({ ...s, privFrom: 9.5, privTo: 12.5, privStaff: s.privStaff === "lea" ? null : s.privStaff }));
+        setState((s) => ({
+          ...s,
+          privFrom: 9.5,
+          privTo: 12.5,
+          // Keep a later pick if it still fits 09:30; otherwise restore the earlier one.
+          privStaff: s.privStaff && !clashFor(s.privStaff, 9.5, 12.5) ? s.privStaff : staffBefore.current,
+        }));
         logRow("Undo · reschedule_session reversed · Private back at 09:30", "staff");
         announce("Undone. The private is back at 09:30.");
       },

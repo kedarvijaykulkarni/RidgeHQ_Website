@@ -158,7 +158,7 @@ export function TimelineTabs() {
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-12 [&>*]:min-w-0">
         <div className="lg:col-span-7">
           {IDS.map((id) => (
-            <div key={id} {...t.panelProps(id)} className={PANEL}>
+            <div key={id} {...t.panelProps(id)} data-theme="light" className={PANEL}>
               {PANELS[id]}
             </div>
           ))}

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BADGE, announce, prefersReducedMotion } from "@/components/kit/rh";
 
 type ActionId = "gear" | "move";
-type CardState = "pending" | "confirming" | "cancelled" | "done";
+type CardState = "pending" | "confirming" | "cancelled" | "done" | "undone";
 type Kind = "ai" | "mcp" | "staff";
 interface LogRow {
   id: number;
@@ -52,16 +52,25 @@ function ConfirmCard({
 }) {
   const a = ACTIONS[action];
   const ref = useRef<HTMLDivElement>(null);
-  const resolved = state === "cancelled" || state === "done";
+  const resolved = state === "cancelled" || state === "done" || state === "undone";
 
+  // Move focus to the result each time it changes (done, cancelled, undone):
+  // the log's Undo button disappears once used.
   useEffect(() => {
     if (resolved) ref.current?.focus();
-  }, [resolved]);
+  }, [resolved, state]);
 
   if (state === "cancelled") {
     return (
       <div ref={ref} id={`confirm-${action}`} data-action={action} tabIndex={-1} className="rounded-md border border-app-border bg-app-bg px-3 py-2 text-xs text-app-muted">
         Cancelled <code>{a.tool}</code>. Nothing changed.
+      </div>
+    );
+  }
+  if (state === "undone") {
+    return (
+      <div ref={ref} id={`confirm-${action}`} data-action={action} tabIndex={-1} className="rounded-md border border-app-border bg-app-bg px-3 py-2 text-xs text-app-muted">
+        Undone <code>{a.tool}</code>. The private is back at 09:30. See the log below.
       </div>
     );
   }
@@ -150,6 +159,7 @@ export function CopilotAndLogs({ copilotIntro, logsIntro }: { copilotIntro: Reac
 
   function undo(rowId: number) {
     setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, undoable: false } : r)));
+    setCards((c) => ({ ...c, move: "undone" }));
     logRow(`Undo · ${ACTIONS.move.tool} reversed · Private back at 09:30`, "staff");
     announce("Undone. The private is back at 09:30, and the undo is logged.");
   }
