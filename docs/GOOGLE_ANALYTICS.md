@@ -90,7 +90,7 @@ To report on the click params, register under **Admin → Custom definitions →
 
 `page_template` is the template of the page the document **landed on**: Web Vitals are measured per document load and often report only when the tab is hidden, after client-side navigations, so the reporter records the landing path at mount.
 
-Register `metric_rating` and `page_template` as event-scoped custom dimensions to segment the events in GA4 reports. **Percentiles are not available in GA4 itself** (custom metrics give sums and averages only), so the plan's p75 baseline and INP rule (p75 > 200 ms, or > 50 ms worse than baseline) are read from the **GA4 → BigQuery export**: take the latest report per `metric_id` (max `metric_value`) for each event name, group by `page_template`, and compute `APPROX_QUANTILES(metric_value, 100)[OFFSET(75)]`.
+In **Admin → Custom definitions**, register `metric_rating` and `page_template` as event-scoped **custom dimensions**, and `metric_value` and `metric_delta` as event-scoped **custom metrics** (standard unit), so they can be segmented and averaged in GA4 reports and Explorations. **Percentiles are not available in GA4 itself** (custom metrics give sums and averages only), so the plan's p75 baseline and INP rule (p75 > 200 ms, or > 50 ms worse than baseline) are read from the **GA4 → BigQuery export**: take the latest report per `metric_id` (max `metric_value`) for each event name, group by `page_template`, and compute `APPROX_QUANTILES(metric_value, 100)[OFFSET(75)]`.
 
 ## Video tracking (YouTube embeds)
 
