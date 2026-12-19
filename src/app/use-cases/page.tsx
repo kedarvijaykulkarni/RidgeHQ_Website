@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { pageSeo } from "@/lib/config/seo";
 import { useCases } from "@/lib/config/use-cases";
@@ -16,46 +16,42 @@ export const metadata = {
 export default function UseCasesIndexPage() {
   return (
     <div className="flex flex-col w-full">
-      <Section className="pt-24 pb-16">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Use Cases", href: "/use-cases" }]} />
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink">
-              Solve the specific problem, not just the industry
-            </h1>
-            <p className="text-xl text-ink-secondary">
-              These pages start from an operational headache — not a business type — and walk
-              through why it happens, what it costs to leave unmanaged, and how RidgeHQ addresses
-              it (including when it may not be the right fit).
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Use Cases", href: "/use-cases" }]} />}
+        title="Solve the specific problem, not just the industry"
+        lead={
+          <p>
+            These pages start from an operational headache — not a business type — and walk
+            through why it happens, what it costs to leave unmanaged, and how RidgeHQ addresses
+            it (including when it may not be the right fit).
+          </p>
+        }
+      />
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <div className="grid md:grid-cols-2 gap-6">
             {useCases.map((useCase) => (
               <Link
                 key={useCase.slug}
                 href={`/use-cases/${useCase.slug}`}
-                className="glass-card glass-card-hover group rounded-2xl border border-[var(--border)] p-8"
+                className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lg md:p-8"
               >
                 <h2 className="text-2xl font-bold text-ink mb-3 transition-colors group-hover:text-accent">{useCase.title}</h2>
                 <p className="text-ink-secondary leading-relaxed mb-4">{useCase.heroTagline}</p>
-                <span className="inline-flex items-center gap-1 text-accent text-sm font-medium">
+                <span className="mt-auto inline-flex items-center gap-1 text-accent text-sm font-medium">
                   Read more
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
             ))}
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-6">
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
+          <div className="max-w-3xl space-y-6">
             <h2 className="text-3xl font-bold text-ink">How these guides are written</h2>
             <p className="text-lg text-ink-secondary leading-relaxed">
               Each guide follows the same structure, so you can judge quickly whether the problem is
@@ -70,10 +66,10 @@ export default function UseCasesIndexPage() {
               instructor, a missing wetsuit size, or a payment that never matches its booking.
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <PageFaq faqs={useCaseIndexFaqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={useCaseIndexFaqs} className="border-t border-border bg-soft" />
     </div>
   );
 }

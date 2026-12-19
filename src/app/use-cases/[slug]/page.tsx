@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { FAQAccordion } from "@/components/marketing/FAQAccordion";
 import { CTASection } from "@/components/marketing/CTASection";
@@ -43,21 +43,16 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
     <div className="flex flex-col w-full">
       {useCase.faqs.length > 0 && <StructuredData data={faqPageJsonLd(useCase.faqs)} />}
 
-      <Section className="pt-24 pb-16">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Use Cases", href: "/use-cases" }, { label: useCase.title, href: `/use-cases/${useCase.slug}` }]} />
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink">
-              {useCase.heroHeadline}
-            </h1>
-            <p className="text-xl text-ink-secondary">{useCase.heroTagline}</p>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        size="md"
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Use Cases", href: "/use-cases" }, { label: useCase.title, href: `/use-cases/${useCase.slug}` }]} />}
+        title={useCase.heroHeadline}
+        lead={<p>{useCase.heroTagline}</p>}
+      />
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-16">
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
+          <div className="max-w-3xl space-y-16">
             <div className="space-y-4">
               <h2 className="text-2xl font-bold text-ink">The problem</h2>
               <p className="text-lg text-ink-secondary leading-relaxed">{useCase.problem}</p>
@@ -70,9 +65,9 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
               <h2 className="text-2xl font-bold text-ink">The cost of leaving it unmanaged</h2>
               <p className="text-lg text-ink-secondary leading-relaxed">{useCase.costOfInaction}</p>
             </div>
-            <div className="space-y-4 glass-card glass-card-hover p-8">
+            <div className="space-y-4 card p-8">
               <h2 className="text-2xl font-bold text-ink flex items-center gap-2">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-6 h-6 text-ok shrink-0" aria-hidden />
                 How RidgeHQ helps
               </h2>
               <p className="text-lg text-ink-secondary leading-relaxed">{useCase.howRidgeHqHelps}</p>
@@ -85,9 +80,9 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
                 </Link>
               )}
             </div>
-            <div className="space-y-4 glass-card glass-card-hover p-8 bg-amber-500/5 border-amber-500/20">
+            <div className="space-y-4 card p-8 bg-amber-500/5 border-amber-500/20">
               <h2 className="text-2xl font-bold text-ink flex items-center gap-2">
-                <AlertTriangle className="w-6 h-6 text-warning shrink-0" />
+                <AlertTriangle className="w-6 h-6 text-warning shrink-0" aria-hidden />
                 When RidgeHQ may not be the right fit
               </h2>
               <p className="text-lg text-ink-secondary leading-relaxed">{useCase.whenNotSuitable}</p>
@@ -116,18 +111,18 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
               </div>
             )}
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {useCase.faqs.length > 0 && (
-        <Section className="border-t border-border">
-          <Container>
-            <div className="max-w-3xl mx-auto">
+        <section className="border-t border-line py-16 md:py-20">
+          <div className="container-rh">
+            <div className="max-w-3xl">
               <h2 className="text-3xl font-bold mb-8 text-ink text-center">Common Questions</h2>
               <FAQAccordion items={useCase.faqs} />
             </div>
-          </Container>
-        </Section>
+          </div>
+        </section>
       )}
 
       <CTASection
