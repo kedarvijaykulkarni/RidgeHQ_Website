@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CTASection } from "@/components/marketing/CTASection";
 import { StructuredData } from "@/components/seo/StructuredData";
@@ -47,65 +47,51 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           datePublished: caseStudy.publishedAt,
         }}
       />
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Case Studies", href: "/case-studies" }, { label: caseStudy.businessType, href: `/case-studies/${caseStudy.slug}` }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              {caseStudy.businessType}
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">{caseStudy.problem}</p>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        size="md"
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Case Studies", href: "/case-studies" }, { label: caseStudy.businessType, href: `/case-studies/${caseStudy.slug}` }]} />}
+        title={caseStudy.businessType}
+        lead={<p>{caseStudy.problem}</p>}
+      />
 
-      <Section className="pt-0">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-12 text-ink-secondary">
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Previous workflow</h2>
-              <p>{caseStudy.previousWorkflow}</p>
+      <section className="pb-16 md:pb-24">
+        <div className="container-rh">
+          <div className="max-w-3xl space-y-10 text-ink-2">
+          {[
+            ["Previous workflow", caseStudy.previousWorkflow],
+            ["The operational challenge", caseStudy.operationalChallenge],
+            ["Why RidgeHQ was evaluated", caseStudy.whyEvaluated],
+            ["Implementation", caseStudy.implementation],
+          ].map(([h, body]) => (
+            <div key={h}>
+              <h2 className="text-xl font-bold text-ink">{h}</h2>
+              <p className="mt-3 leading-relaxed">{body}</p>
             </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">The operational challenge</h2>
-              <p>{caseStudy.operationalChallenge}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Why RidgeHQ was evaluated</h2>
-              <p>{caseStudy.whyEvaluated}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Implementation</h2>
-              <p>{caseStudy.implementation}</p>
-            </div>
-            <div className="space-y-3 glass-card glass-card-hover p-8">
-              <h2 className="text-xl font-bold text-ink">Observed result</h2>
-              <p>{caseStudy.observedResult}</p>
-              {caseStudy.customerQuote && (
-                <blockquote className="border-l-2 border-accent pl-4 italic text-ink-secondary">
-                  &ldquo;{caseStudy.customerQuote}&rdquo;
-                </blockquote>
-              )}
-            </div>
-            {capabilities.length > 0 && (
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold text-ink">Relevant capabilities</h2>
-                <div className="flex flex-wrap gap-3">
-                  {capabilities.map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/platform/${c.slug}`}
-                      className="chip-link"
-                    >
-                      {c.title}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+          ))}
+          <div className="card p-6 md:p-8">
+            <h2 className="text-xl font-bold text-ink">Observed result</h2>
+            <p className="mt-3 leading-relaxed">{caseStudy.observedResult}</p>
+            {caseStudy.customerQuote && (
+              <blockquote className="mt-4 border-l-2 border-accent pl-4 italic text-ink-2">
+                &ldquo;{caseStudy.customerQuote}&rdquo;
+              </blockquote>
             )}
           </div>
-        </Container>
-      </Section>
+          {capabilities.length > 0 && (
+            <div>
+              <h2 className="text-xl font-bold text-ink">Relevant capabilities</h2>
+              <div className="mt-3 flex flex-wrap gap-3">
+                {capabilities.map((c) => (
+                  <Link key={c.slug} href={`/platform/${c.slug}`} className="chip-link">
+                    {c.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+          </div>
+        </div>
+      </section>
 
       <CTASection
         headline="See if RidgeHQ fits your operation the same way"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { pageSeo } from "@/lib/config/seo";
 import { comparisons } from "@/lib/config/comparisons";
@@ -15,56 +15,51 @@ export const metadata = {
 
 export default function ComparePage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Compare", href: "/compare" }]} />
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-ink">
-              How RidgeHQ compares
-            </h1>
-            <p className="text-xl text-ink-secondary">
-              Comparisons by category — how a typical commission-based booking platform or a
-              spreadsheet-and-chat setup works, versus RidgeHQ — with honest strengths and limitations
-              on both sides, not a one-sided pitch.
-            </p>
-          </div>
-        </Container>
-      </Section>
+    <div className="flex w-full flex-col">
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Compare", href: "/compare" }]} />}
+        title="How RidgeHQ compares"
+        lead={
+          <p>
+            Comparisons by category — how a typical commission-based booking platform or a
+            spreadsheet-and-chat setup works, versus RidgeHQ — with honest strengths and limitations
+            on both sides, not a one-sided pitch.
+          </p>
+        }
+      />
 
-      <Section className="pt-0 border-t border-border">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-6">
-            {comparisons.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/compare/${c.slug}`}
-                className="glass-card glass-card-hover group rounded-2xl border border-[var(--border)] p-8"
-              >
-                <h2 className="text-xl font-bold text-ink mb-2 transition-colors group-hover:text-accent">{c.title}</h2>
-                <p className="text-ink-secondary text-sm leading-relaxed mb-4">{c.heroTagline}</p>
-                <span className="inline-flex items-center gap-1 text-sm text-accent">
-                  Read comparison <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      <section className="pb-16 md:pb-24">
+        <ul className="container-rh grid gap-4 md:grid-cols-2">
+          {comparisons.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/compare/${c.slug}`} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lg md:p-8">
+                <h2 className="text-xl font-bold text-ink transition-colors group-hover:text-accent">{c.title}</h2>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{c.heroTagline}</p>
+                <span className="link mt-4 inline-flex items-center gap-1 text-sm">
+                  Read comparison <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl font-bold text-ink">How to use these comparisons</h2>
-            <p className="text-lg text-ink-secondary leading-relaxed">
-              Most activity businesses are choosing between three ways of working: a booking platform
-              that takes a commission on each sale, a set of general tools held together by spreadsheets
-              and chat, or one operational system. Each has real strengths. These pages compare by
-              category rather than by naming vendors, and they list where the alternative is genuinely
-              the better choice.
-            </p>
-            <h3 className="text-2xl font-bold text-ink">Questions worth answering before you switch</h3>
-            <ul className="space-y-3 text-ink-secondary list-disc pl-6">
+      <section className="bg-soft py-16 md:py-24" aria-labelledby="howto-title">
+        <div className="container-rh">
+          <div className="max-w-3xl">
+          <h2 id="howto-title" className="section-title">
+            How to use these comparisons
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink-2">
+            Most activity businesses are choosing between three ways of working: a booking platform
+            that takes a commission on each sale, a set of general tools held together by spreadsheets
+            and chat, or one operational system. Each has real strengths. These pages compare by
+            category rather than by naming vendors, and they list where the alternative is genuinely
+            the better choice.
+          </p>
+          <div className="card mt-8 p-6 md:p-8">
+            <h3 className="text-xl font-bold text-ink">Questions worth answering before you switch</h3>
+            <ul className="mt-4 list-disc space-y-3 pl-6 text-ink-2">
               <li>What share of your revenue goes to booking commission today, and on which bookings?</li>
               <li>How many times is a single booking re-typed &mdash; into the schedule, the rota, the gear list, the till?</li>
               <li>Where do you find out about a double-booked instructor or missing gear: at booking time, or at check-in?</li>
@@ -72,10 +67,11 @@ export default function ComparePage() {
               <li>If you rely on a marketplace for discovery, would you lose bookings by moving direct sales elsewhere?</li>
             </ul>
           </div>
-        </Container>
-      </Section>
+          </div>
+        </div>
+      </section>
 
-      <PageFaq faqs={compareFaqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={compareFaqs} className="border-t border-border" />
     </div>
   );
 }
