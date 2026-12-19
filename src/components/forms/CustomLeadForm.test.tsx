@@ -32,6 +32,32 @@ function answer(status: number, body: object) {
 beforeEach(() => push.mockReset());
 
 describe("CustomLeadForm", () => {
+  it("keeps every field's id, Zoho name, label, required flag and limit", () => {
+    render(<CustomLeadForm />);
+    const expected: [string, string, string, boolean, number | null][] = [
+      ["First_Name", "First Name", "First Name", false, 40],
+      ["Last_Name", "Last Name", "Last Name", true, 80],
+      ["Email", "Email", "Work Email", true, 100],
+      ["Phone", "Phone", "Phone Number", false, 30],
+      ["Company", "Company", "Company Name", true, 200],
+      ["Website", "Website", "Website", false, 255],
+      ["Address_-_City", "Address - City", "City", true, 255],
+      ["Address_-_Country_/_Region", "Address - Country / Region", "Country / Region", true, null],
+      ["Description", "Description", "Tell us about your operation and challenges", false, null],
+    ];
+    for (const [id, name, label, required, max] of expected) {
+      const el = document.getElementById(id) as HTMLInputElement;
+      expect(el.getAttribute("name")).toBe(name);
+      expect(document.querySelector(`label[for="${id}"]`)?.textContent?.replace("*(required)", "").trim()).toBe(label);
+      expect(el.required).toBe(required);
+      expect(el.getAttribute("maxlength")).toBe(max === null ? null : String(max));
+    }
+    const form = document.querySelector("form")!;
+    expect(form.getAttribute("action")).toBe("/api/lead");
+    expect(form.querySelector('input[type="hidden"][name="zc_gad"]')).not.toBeNull();
+    expect(form.querySelector('input[type="hidden"][name="aG9uZXlwb3Q"]')).not.toBeNull();
+  });
+
   it("goes to /thank-you only after the server confirms the lead", async () => {
     answer(200, { ok: true });
     render(<CustomLeadForm />);

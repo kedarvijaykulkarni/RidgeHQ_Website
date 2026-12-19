@@ -1,4 +1,4 @@
-import { Container, Section } from "@/components/ui/Layout";
+import { LeadPageHero } from "@/components/marketing/LeadPageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { PageFaq } from "@/components/marketing/PageFaq";
@@ -44,48 +44,48 @@ const faqs = [
 
 export default function BookDemoPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="min-h-[80vh] flex items-center">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Book a Demo", href: "/book-demo" }]} />
-          <div className="max-w-2xl mx-auto text-center mb-12 space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Book a Demo</h1>
-            <p className="text-lg text-ink-secondary">
-              See how RidgeHQ can connect your bookings, schedule, gear, and team. Let us know a bit about your operation so we can tailor the conversation.
-            </p>
-          </div>
-
+    <div className="flex w-full flex-col">
+      <LeadPageHero
+        breadcrumbs={<PageBreadcrumbs className="mb-6" trail={[{ label: "Book a Demo", href: "/book-demo" }]} />}
+        eyebrow="Founder-led"
+        title="Book a Demo"
+        lead={
+          <p>
+            See how RidgeHQ can connect your bookings, schedule, gear, and team. Let us know a bit about your operation so we can tailor the conversation.
+          </p>
+        }
+        form={
           <CustomLeadForm
             title="Book a Demo"
             description="See RidgeHQ in action and discover how it fits your operation."
             buttonText="Request Demo"
           />
-        </Container>
-      </Section>
+        }
+      />
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-5xl mx-auto space-y-10">
-            <div className="max-w-3xl mx-auto text-center space-y-4">
-              <h2 className="text-3xl font-bold">What the demo covers</h2>
-              <p className="text-lg text-ink-secondary leading-relaxed">
-                A demo is a working session, not a slide deck. We walk through RidgeHQ against the way your
-                business actually runs a day, and focus on the parts where you lose the most time today.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {covers.map((c) => (
-                <div key={c.title} className="glass-card glass-card-hover p-6 space-y-2">
-                  <h3 className="text-lg font-bold">{c.title}</h3>
-                  <p className="text-sm text-ink-secondary leading-relaxed">{c.detail}</p>
-                </div>
-              ))}
-            </div>
+      <section className="bg-soft py-16 md:py-24" aria-labelledby="covers-title">
+        <div className="container-rh">
+          <div className="max-w-[680px]">
+            <h2 id="covers-title" className="section-title">
+              What the demo covers
+            </h2>
+            <p className="section-lead mt-4">
+              A demo is a working session, not a slide deck. We walk through RidgeHQ against the way your
+              business actually runs a day, and focus on the parts where you lose the most time today.
+            </p>
           </div>
-        </Container>
-      </Section>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {covers.map((c) => (
+              <li key={c.title} className="card p-6">
+                <h3 className="font-semibold">{c.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">{c.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <PageFaq faqs={faqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={faqs} className="border-t border-border" />
     </div>
   );
 }
