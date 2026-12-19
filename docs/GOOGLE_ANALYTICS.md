@@ -88,7 +88,9 @@ To report on the click params, register under **Admin → Custom definitions →
 | `metric_rating` | `good` / `needs-improvement` / `poor` |
 | `page_template` | `home`, `solution`, `platform`, `product`, `blog`, their `-index` pages, or `other` |
 
-Register `metric_value`, `metric_rating` and `page_template` as event-scoped custom dimensions (and `metric_value` as a custom metric if you want p75 in Explorations) to read per-template p75 values. The migration plan uses these for a pre-release baseline and its INP regression rule (p75 > 200 ms, or > 50 ms worse than baseline).
+`page_template` is the template of the page the document **landed on**: Web Vitals are measured per document load and often report only when the tab is hidden, after client-side navigations, so the reporter records the landing path at mount.
+
+Register `metric_rating` and `page_template` as event-scoped custom dimensions to segment the events in GA4 reports. **Percentiles are not available in GA4 itself** (custom metrics give sums and averages only), so the plan's p75 baseline and INP rule (p75 > 200 ms, or > 50 ms worse than baseline) are read from the **GA4 → BigQuery export**: take the latest report per `metric_id` (max `metric_value`) for each event name, group by `page_template`, and compute `APPROX_QUANTILES(metric_value, 100)[OFFSET(75)]`.
 
 ## Video tracking (YouTube embeds)
 
