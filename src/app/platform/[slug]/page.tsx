@@ -24,14 +24,21 @@ const DEFAULT_FEATURE_IMAGES = [
   "/images/product/gear.webp",
 ];
 
-// Per-capability screenshot sets for the three feature sections.
-const FEATURE_IMAGES_BY_SLUG: Record<string, string[]> = {
+// Per-capability screenshot sets for the three feature sections. `null` means
+// no app screenshot shows that row: the row renders as full-width text rather
+// than borrowing an unrelated image.
+const FEATURE_IMAGES_BY_SLUG: Record<string, (string | null)[]> = {
   "bookings-pos": ["/images/product/booking-wizard.jpg", "/images/product/reports-sales.jpg", "/images/product/bookings.webp"],
   "scheduling": ["/images/product/event-planner.webp", "/images/product/staff.webp", "/images/product/gear.webp"],
   "gear-rentals": ["/images/product/gear.webp", "/images/product/fleet.webp", "/images/product/event-planner.webp"],
   "staff": ["/images/product/staff.webp", "/images/product/event-planner.webp", "/images/product/client-profile.jpg"],
   "customers-participants": ["/images/product/client-profile.jpg", "/images/product/bookings.webp", "/images/product/dashboard-overview.jpg"],
   "payments": ["/images/product/reports-sales.jpg", "/images/product/reports-financials.jpg", "/images/product/partners.webp"],
+  "courses": ["/images/product/event-planner.webp", null, null],
+  "partners": ["/images/product/partners.webp", null, null],
+  "fleet": ["/images/product/fleet.webp", null, null],
+  "rooms": ["/images/product/accommodation-calendar.jpg", null, null],
+  "spots": [null, null, null],
 };
 
 // Wave 2 pilot: a live product widget in place of a feature screenshot.
@@ -61,6 +68,9 @@ const PROOF_IMAGE_BY_SLUG: Record<string, string> = {
   "staff": "/images/product/staff.webp",
   "customers-participants": "/images/product/client-profile.jpg",
   "payments": "/images/product/reports-sales.jpg",
+  "partners": "/images/product/partners.webp",
+  "fleet": "/images/product/fleet.webp",
+  "rooms": "/images/product/accommodation-calendar.jpg",
 };
 
 export function generateStaticParams() {
@@ -153,21 +163,19 @@ export default async function PlatformCapabilityPage({ params }: { params: Promi
 
       {/* Feature Sections */}
       {capability.featureSections && capability.featureSections.length > 0 &&
-        capability.featureSections.map((feature, i) => (
+        capability.featureSections.map((feature, i) => {
+          const demo = featureDemo(capability.slug, i);
+          const image = featureImages[i % featureImages.length];
+          const media = demo ?? (image ? <ScreenshotFrame src={image} alt={`${capability.title}: ${feature.heading}`} /> : null);
+          return (
           <section key={i} className={`py-16 md:py-24 ${i % 2 === 0 ? "bg-bg-alt" : ""}`}>
             <Container>
-                <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center [&>*]:min-w-0">
-                  <div className={i % 2 === 1 ? "lg:order-last" : ""}>
-                    {featureDemo(capability.slug, i) ?? (
-                      <ScreenshotFrame
-                        src={featureImages[i % featureImages.length]}
-                        alt={`${capability.title}: ${feature.heading}`}
-                      />
-                    )}
-                  </div>
+                <div className={media ? "grid lg:grid-cols-2 gap-10 lg:gap-14 items-center [&>*]:min-w-0" : "max-w-3xl"}>
+                  {media && <div className={i % 2 === 1 ? "lg:order-last" : ""}>{media}</div>}
                   <div>
                     <h2 className="text-[28px] leading-tight font-bold text-ink md:text-[36px]">{feature.heading}</h2>
                     <p className="mt-4 text-[17px] leading-7 text-ink-secondary">{feature.body}</p>
+                    {feature.points.length > 0 && (
                     <ul className="mt-6 space-y-3 text-[15px] text-ink-secondary">
                       {feature.points.map((point, j) => (
                         <li key={j} className="flex gap-3">
@@ -176,11 +184,13 @@ export default async function PlatformCapabilityPage({ params }: { params: Promi
                         </li>
                       ))}
                     </ul>
+                    )}
                   </div>
                 </div>
             </Container>
           </section>
-        ))}
+          );
+        })}
 
       {/* How it connects */}
       {capability.connections && capability.connections.length > 0 && (

@@ -51,6 +51,11 @@ const capabilityIcons: Record<string, string> = {
   staff: 'Users',
   'customers-participants': 'IdCard',
   payments: 'BarChart3',
+  courses: 'GraduationCap',
+  partners: 'Handshake',
+  fleet: 'Ship',
+  rooms: 'BedDouble',
+  spots: 'MapPin',
 };
 
 function capLink(slug: string): NavLink | null {
@@ -68,14 +73,21 @@ const platformGroups: NavGroup[] = [
   {
     title: 'Run the day',
     icon: 'CalendarRange',
-    items: ['scheduling', 'gear-rentals', 'staff', 'customers-participants']
+    items: ['scheduling', 'courses', 'staff', 'customers-participants']
+      .map(capLink)
+      .filter((l): l is NavLink => Boolean(l)),
+  },
+  {
+    title: 'Resources & places',
+    icon: 'Boxes',
+    items: ['gear-rentals', 'fleet', 'rooms', 'spots']
       .map(capLink)
       .filter((l): l is NavLink => Boolean(l)),
   },
   {
     title: 'Sell & settle',
     icon: 'Store',
-    items: ['bookings-pos', 'payments'].map(capLink).filter((l): l is NavLink => Boolean(l)),
+    items: ['bookings-pos', 'partners', 'payments'].map(capLink).filter((l): l is NavLink => Boolean(l)),
   },
   {
     title: 'Automate & connect',

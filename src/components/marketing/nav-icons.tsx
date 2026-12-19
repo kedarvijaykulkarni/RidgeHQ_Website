@@ -27,6 +27,9 @@ import {
   Wind,
   Anchor,
   Kayak,
+  MapPin,
+  BedDouble,
+  Handshake,
   type LucideIcon,
 } from "lucide-react";
 
@@ -60,6 +63,9 @@ const ICONS: Record<string, LucideIcon> = {
   Wind,
   Anchor,
   Kayak,
+  MapPin,
+  BedDouble,
+  Handshake,
 };
 
 export function NavIcon({ name, className }: { name?: string; className?: string }) {
