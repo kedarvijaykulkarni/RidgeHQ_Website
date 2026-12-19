@@ -183,15 +183,20 @@ export function FinalCta({
   );
 }
 
-/** A finished Copilot action, as it looks in the app. Decorative. */
+/** A finished Copilot action, as it looks in the app. Static. */
 export function ConfirmedAction({ tool, outcome }: { tool: string; outcome: string }) {
   return (
-    <div aria-hidden="true" data-theme="light" className="rounded-xl border border-app-border bg-white p-4 text-app-text">
+    <div data-theme="light" className="rounded-xl border border-app-border bg-white p-4 text-app-text">
+      <p className="mb-3 flex items-center justify-between gap-3 text-[13px] font-semibold">
+        Copilot <span className="demo-badge">Demo data</span>
+      </p>
       <div className="flex items-center justify-between gap-3 rounded-md bg-st-success/10 px-3 py-2.5 text-[13px] text-st-success-text">
         <span className="min-w-0 [overflow-wrap:anywhere]">
           ✓ <code>{tool}</code> done. {outcome}
         </span>
-        <span className="font-medium text-app-teal-700">Undo</span>
+        <span className="font-medium text-app-teal-700" aria-hidden="true">
+          Undo
+        </span>
       </div>
       <p className="mt-3 text-[12px] text-app-muted">Medium- and high-risk actions wait for your confirm. Every action is logged.</p>
     </div>

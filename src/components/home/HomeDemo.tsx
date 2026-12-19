@@ -229,7 +229,7 @@ export function HomeConditions() {
         ["16:00", 16],
         ["18:00", 12],
       ]}
-      flaggedHour="16:00"
+      flaggedHour={onSaturday ? "16:00" : undefined}
       rule={
         onSaturday ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-st-warning/40 bg-st-warning/5 px-3 py-2.5">
@@ -244,7 +244,7 @@ export function HomeConditions() {
         ) : (
           <p className="flex flex-wrap items-center gap-2 rounded-lg border border-st-success/30 bg-st-success/10 px-3 py-2.5 text-[13px] text-st-success-text">
             <AppBadge tone="success">Resolved</AppBadge>
-            Sunset Fun Dive moved to Sun 20 Dec 16:00, forecast 11 kn.
+            No session left outside your limits on Saturday. Sunset Fun Dive now runs Sun 20 Dec 16:00, forecast 11 kn.
           </p>
         )
       }
