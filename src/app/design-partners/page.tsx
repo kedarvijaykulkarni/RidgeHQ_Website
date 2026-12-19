@@ -1,5 +1,4 @@
-import { Container, Section } from "@/components/ui/Layout";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { LeadPageHero } from "@/components/marketing/LeadPageHero";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { PageFaq } from "@/components/marketing/PageFaq";
 import { pageSeo } from "@/lib/config/seo";
@@ -48,73 +47,73 @@ const faqs = [
   },
 ];
 
+const BULLET = "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent";
+
 export default function DesignPartnersPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="min-h-[80vh]">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Design Partners", href: "/design-partners" }]} />
-          <div className="max-w-2xl mx-auto text-center mb-12 space-y-4">
-            <div className="inline-flex items-center rounded-full border border-border bg-bg-elevated px-3 py-1 text-sm text-accent-2 font-medium mb-4">
-              Founding Operator Pilot
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Design Partner Program</h1>
-            <p className="text-lg text-ink-secondary">
-              RidgeHQ runs bookings, scheduling, staff, gear, and payments for dive centers, surf schools, and other activity businesses in one system. We&rsquo;re onboarding a small group of operators before the broad launch and working with each one directly &mdash; apply below.
+    <div className="flex w-full flex-col">
+      <LeadPageHero
+        crumb={{ label: "Design Partners", href: "/design-partners" }}
+        eyebrow="Founding Operator Pilot"
+        title="Design Partner Program"
+        lead={
+          <p>
+            RidgeHQ runs bookings, scheduling, staff, gear, and payments for dive centers, surf schools, and other activity businesses in one system. We&rsquo;re onboarding a small group of operators before the broad launch and working with each one directly &mdash; apply below.
+          </p>
+        }
+        form={<CustomLeadForm />}
+      >
+        <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ink-3">What to expect</h2>
+        <ul className="mt-3 space-y-2 text-[15px] text-ink-2">
+          {["Founder-led onboarding", "Help migrating your existing data", "Regular feedback calls and early influence over the roadmap", "Early pricing access"].map((t) => (
+            <li key={t} className="flex gap-3">
+              <span className={BULLET} aria-hidden="true" />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ink-3">Who we&rsquo;re looking for</h2>
+        <ul className="mt-3 space-y-2 text-[15px] text-ink-2">
+          {[
+            "Operators with real scheduling, staff, and gear coordination to do",
+            "Willing to provide structured, honest feedback",
+            "Open to trying AI Copilot workflows, with confirmation on every change",
+          ].map((t) => (
+            <li key={t} className="flex gap-3">
+              <span className={BULLET} aria-hidden="true" />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </LeadPageHero>
+
+      <section className="bg-soft py-16 md:py-24" aria-labelledby="why-title">
+        <div className="container-rh">
+          <div className="max-w-[760px]">
+            <h2 id="why-title" className="section-title">
+              Why a design partner programme
+            </h2>
+            <p className="section-lead mt-4">
+              Activity businesses lose hours every week being the link between a booking widget, a
+              spreadsheet, a whiteboard, and a group chat. RidgeHQ is built to remove that work &mdash; and
+              the fastest way to get it right is to build it alongside operators running real days, rather
+              than guessing from the outside. A small group means every partner works with the founder
+              directly.
             </p>
           </div>
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((st, i) => (
+              <li key={st.title} className="card p-6">
+                <p className="num text-sm font-semibold text-accent">Step {i + 1}</p>
+                <h3 className="mt-2 font-semibold">{st.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">{st.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-12 mb-16">
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold">What to expect</h2>
-              <ul className="space-y-3 text-ink-secondary">
-                <li>• Founder-led onboarding</li>
-                <li>• Help migrating your existing data</li>
-                <li>• Regular feedback calls and early influence over the roadmap</li>
-                <li>• Early pricing access</li>
-              </ul>
-            </div>
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold">Who we&rsquo;re looking for</h2>
-              <ul className="space-y-3 text-ink-secondary">
-                <li>• Operators with real scheduling, staff, and gear coordination to do</li>
-                <li>• Willing to provide structured, honest feedback</li>
-                <li>• Open to trying AI Copilot workflows, with confirmation on every change</li>
-              </ul>
-            </div>
-          </div>
-
-          <CustomLeadForm />
-        </Container>
-      </Section>
-
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-4xl mx-auto space-y-10">
-            <div className="space-y-4 text-center">
-              <h2 className="text-3xl font-bold">Why a design partner programme</h2>
-              <p className="text-lg text-ink-secondary leading-relaxed">
-                Activity businesses lose hours every week being the link between a booking widget, a
-                spreadsheet, a whiteboard, and a group chat. RidgeHQ is built to remove that work &mdash; and
-                the fastest way to get it right is to build it alongside operators running real days, rather
-                than guessing from the outside. A small group means every partner works with the founder
-                directly.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              {steps.map((s, i) => (
-                <div key={s.title} className="glass-card glass-card-hover p-6 space-y-2">
-                  <p className="text-sm font-mono text-accent">Step {i + 1}</p>
-                  <h3 className="text-lg font-bold">{s.title}</h3>
-                  <p className="text-sm text-ink-secondary leading-relaxed">{s.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <PageFaq faqs={faqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={faqs} className="border-t border-border" />
     </div>
   );
 }

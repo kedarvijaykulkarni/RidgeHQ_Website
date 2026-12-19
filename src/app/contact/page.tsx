@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
+import { LeadPageHero } from "@/components/marketing/LeadPageHero";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { pageSeo } from "@/lib/config/seo";
 
@@ -21,43 +20,43 @@ const routes = [
 
 export default function ContactPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="min-h-[80vh] flex items-center">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Contact", href: "/contact" }]} />
-          <div className="max-w-2xl mx-auto text-center mb-12 space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Contact Us</h1>
-            <p className="text-lg text-ink-secondary">
-              Have a question about RidgeHQ, our pilot program, or a potential partnership? Reach out below. RidgeHQ is founder-led, so your message reaches the person building the product.
-            </p>
-          </div>
-
+    <div className="flex w-full flex-col">
+      <LeadPageHero
+        crumb={{ label: "Contact", href: "/contact" }}
+        eyebrow="Founder-led"
+        title="Contact Us"
+        lead={
+          <p>
+            Have a question about RidgeHQ, our pilot program, or a potential partnership? Reach out below. RidgeHQ is founder-led, so your message reaches the person building the product.
+          </p>
+        }
+        form={
           <CustomLeadForm
             title="Contact our team"
             description="Let us know how we can help and we'll get back to you shortly."
             buttonText="Send Message"
           />
-        </Container>
-      </Section>
+        }
+      />
 
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-5xl mx-auto space-y-8">
-            <h2 className="text-3xl font-bold text-center">Looking for something specific?</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {routes.map((r) => (
-                <div key={r.href} className="glass-card glass-card-hover p-6 space-y-2">
-                  <h3 className="text-lg font-bold">{r.title}</h3>
-                  <p className="text-sm text-ink-secondary leading-relaxed">{r.detail}</p>
-                  <Link href={r.href} className="link-inline text-sm font-medium inline-block">
-                    {r.link} &rarr;
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <section className="bg-soft py-16 md:py-24" aria-labelledby="routes-title">
+        <div className="container-rh">
+          <h2 id="routes-title" className="section-title">
+            Looking for something specific?
+          </h2>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {routes.map((r) => (
+              <li key={r.href} className="card flex flex-col p-6">
+                <h3 className="font-semibold">{r.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{r.detail}</p>
+                <Link href={r.href} className="link-inline mt-4 inline-block text-sm">
+                  {r.link} &rarr;
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }
