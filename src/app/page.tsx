@@ -52,7 +52,7 @@ export default function Home() {
             RidgeHQ is available via a predictable subscription. We charge 0% platform commission on your direct bookings, because you shouldn&rsquo;t be penalized for your own marketing success.
           </p>
           <Button asChild>
-            <Link href="/pricing">View Pilot Pricing Details</Link>
+            <Link href="/pricing">See Plans and Pricing</Link>
           </Button>
         </Container>
       </Section>
@@ -161,7 +161,7 @@ export default function Home() {
             RidgeHQ is available via a predictable subscription. We charge 0% platform commission on your direct bookings, because you shouldn&rsquo;t be penalized for your own marketing success.
           </p>
           <Button asChild>
-            <Link href="/pricing">View Pilot Pricing Details</Link>
+            <Link href="/pricing">See Plans and Pricing</Link>
           </Button>
         </Container>
       </Section>
