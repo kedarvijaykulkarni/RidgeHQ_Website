@@ -69,6 +69,9 @@ RidgeHQ does not name specific competitors on the site — comparisons are by ca
 
 - [RidgeHQ vs. Commission-Based Booking Platforms](https://www.ridgehq.app/compare/commission-based-booking-platforms)
 - [RidgeHQ vs. Spreadsheets, WhatsApp, and Paper](https://www.ridgehq.app/compare/spreadsheets-and-manual-tools)
+- [RidgeHQ vs. Dive Shop 360](https://www.ridgehq.app/compare/dive-shop-360): retail-first point of sale against day-first scheduling, with dated sources
+- [RidgeHQ vs. Sailia](https://www.ridgehq.app/compare/sailia): percentage pricing against a flat plan, memberships and integrations, with dated sources
+- [RidgeHQ vs. Viking Bookings](https://www.ridgehq.app/compare/viking-bookings): lesson scheduling and pricing for kite and surf schools, with dated sources
 
 ## Operational problems (use cases)
 

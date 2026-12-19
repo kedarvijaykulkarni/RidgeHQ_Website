@@ -13,7 +13,7 @@ import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
 import { pageSeo } from "@/lib/config/seo";
 import { useCases } from "@/lib/config/use-cases";
 import { tools } from "@/lib/config/tools";
-import { comparisons } from "@/lib/config/comparisons";
+import { comparisonsForVertical } from "@/lib/config/comparisons";
 import { platformCapabilities } from "@/lib/config/platform";
 import { postsForIndustry } from "@/lib/config/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
@@ -352,7 +352,7 @@ export default async function VerticalPage({ params }: { params: Promise<{ slug:
             <Link href="/pricing" className="chip-link">
               Pricing
             </Link>
-            {comparisons.map((c) => (
+            {comparisonsForVertical(vertical.slug).map((c) => (
               <Link key={c.slug} href={`/compare/${c.slug}`} className="chip-link">
                 {c.title}
               </Link>
