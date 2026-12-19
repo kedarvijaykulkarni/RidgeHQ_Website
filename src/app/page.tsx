@@ -172,7 +172,10 @@ export default function Home() {
         visual={
           <div>
             <Photo src="HOME-P3.webp" alt="An instructor checks a phone on the dive boat deck while divers kit up at sunset." />
-            <ul data-theme="light" className="mt-4 space-y-2 text-[13px] text-app-text" aria-label="Automation results, demo data">
+            <p className="mt-4 text-right">
+              <span className="demo-badge">Demo data</span>
+            </p>
+            <ul data-theme="light" className="mt-2 space-y-2 text-[13px] text-app-text" aria-label="Automation results, demo data">
               {(
                 [
                   ["success", "Done", "Order #1043 confirmed on payment"],
