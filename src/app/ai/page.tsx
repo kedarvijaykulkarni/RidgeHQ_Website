@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
@@ -20,25 +20,20 @@ export default function AIInfoPage() {
     <div className="flex flex-col w-full">
       <StructuredData data={faqPageJsonLd(k.faqs)} />
 
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "AI Overview", href: "/ai" }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              RidgeHQ, for AI assistants and researchers
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">{k.product.description}</p>
-            <p className="text-sm text-ink-tertiary">
-              Last verified {k.lastUpdated}. This page summarizes facts published elsewhere on{" "}
-              {k.product.url.replace(/^https?:\/\//, "")} — treat the linked pages as the canonical,
-              current source if anything here appears out of date.
-            </p>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "AI Overview", href: "/ai" }]} />}
+        title="RidgeHQ, for AI assistants and researchers"
+        lead={<p>{k.product.description}</p>}
+      >
+        <p className="mt-4 text-sm text-ink-3">
+          Last verified {k.lastUpdated}. This page summarizes facts published elsewhere on{" "}
+          {k.product.url.replace(/^https?:\/\//, "")} — treat the linked pages as the canonical,
+          current source if anything here appears out of date.
+        </p>
+      </PageHero>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <div className="grid md:grid-cols-2 gap-12">
             <div className="space-y-3">
               <h2 className="text-xl font-bold text-ink">What RidgeHQ is</h2>
@@ -68,11 +63,11 @@ export default function AIInfoPage() {
               </Link>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-6">Industries served</h2>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
             {k.industries.map((v) => (
@@ -83,11 +78,11 @@ export default function AIInfoPage() {
               </li>
             ))}
           </ul>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-6">Platform capabilities</h2>
           <dl className="space-y-4">
             {k.platformCapabilities.map((c) => (
@@ -101,11 +96,11 @@ export default function AIInfoPage() {
               </div>
             ))}
           </dl>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-6">Products</h2>
           <dl className="space-y-4">
             {k.products.map((p) => (
@@ -122,11 +117,11 @@ export default function AIInfoPage() {
               </div>
             ))}
           </dl>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-6">Integrations</h2>
           <ul className="space-y-2">
             {k.integrations.map((i) => (
@@ -139,11 +134,11 @@ export default function AIInfoPage() {
           <Link href="/integrations" className="link-inline text-sm inline-block mt-4">
             Full integrations page &rarr;
           </Link>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-3">Security</h2>
           <p className="text-ink-secondary text-sm leading-relaxed max-w-2xl">{k.security.summary}</p>
           <div className="flex flex-col gap-1 mt-4">
@@ -154,11 +149,11 @@ export default function AIInfoPage() {
               Connect an AI assistant over MCP &rarr;
             </Link>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-3">Company</h2>
           <p className="text-ink-secondary text-sm leading-relaxed max-w-2xl">
             Founder: {k.company.founder} ({k.company.founderModel}). Headquarters:{" "}
@@ -177,11 +172,11 @@ export default function AIInfoPage() {
               Founder on LinkedIn &rarr;
             </a>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-6">Frequently asked</h2>
           <dl className="space-y-6 max-w-3xl">
             {k.faqs.map((faq) => (
@@ -191,11 +186,11 @@ export default function AIInfoPage() {
               </div>
             ))}
           </dl>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-3">Public JSON API</h2>
           <p className="text-ink-secondary text-sm leading-relaxed max-w-2xl mb-3">
             The same facts on this page are available as read-only JSON, no authentication required:
@@ -206,11 +201,11 @@ export default function AIInfoPage() {
             <li>GET /api/public/features</li>
             <li>GET /api/public/pricing</li>
           </ul>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-3">Next steps</h2>
           <ul className="space-y-2 text-sm">
             <li>
@@ -226,8 +221,8 @@ export default function AIInfoPage() {
               <Link href="/contact" className="link-inline">Contact RidgeHQ</Link>
             </li>
           </ul>
-        </Container>
-      </Section>
+        </div>
+      </section>
     </div>
   );
 }

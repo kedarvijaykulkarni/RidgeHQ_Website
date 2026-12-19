@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
@@ -70,34 +70,29 @@ export default function DocsPage() {
     <div className="flex flex-col w-full">
       <StructuredData data={faqPageJsonLd(faqs)} />
 
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Docs", href: "/docs" }]} />
-          <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center rounded-full border border-border bg-bg-elevated px-3 py-1 text-sm text-accent-2 font-medium">
-              Model Context Protocol (MCP)
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              Connect your AI assistant to RidgeHQ
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">
-              Connect an AI assistant you already use &mdash; Claude, ChatGPT, or Claude Code &mdash;
-              to your RidgeHQ account and operate day-to-day scheduling from the assistant. Ask it
-              things like &ldquo;What&rsquo;s on today&rsquo;s morning brief?&rdquo; or &ldquo;Who&rsquo;s on Saturday&rsquo;s
-              boat?&rdquo; and it answers from your live data. For everyday changes, such as moving a
-              session, it asks you to confirm before it does anything.
-            </p>
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-warning">
-              Requires a RidgeHQ account on the <strong>Grow or Scale</strong> plan. This is not a
-              public or no-account service &mdash; Starter plans don&rsquo;t include the AI assistant
-              features.
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Docs", href: "/docs" }]} />}
+        eyebrow="Model Context Protocol (MCP)"
+        title="Connect your AI assistant to RidgeHQ"
+        lead={
+          <p>
+            Connect an AI assistant you already use &mdash; Claude, ChatGPT, or Claude Code &mdash;
+            to your RidgeHQ account and operate day-to-day scheduling from the assistant. Ask it
+            things like &ldquo;What&rsquo;s on today&rsquo;s morning brief?&rdquo; or &ldquo;Who&rsquo;s on Saturday&rsquo;s
+            boat?&rdquo; and it answers from your live data. For everyday changes, such as moving a
+            session, it asks you to confirm before it does anything.
+          </p>
+        }
+      >
+        <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-warning">
+          Requires a RidgeHQ account on the <strong>Grow or Scale</strong> plan. This is not a
+          public or no-account service &mdash; Starter plans don&rsquo;t include the AI assistant
+          features.
+        </div>
+      </PageHero>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <div className="max-w-3xl space-y-4">
             <h2 className="text-2xl font-bold text-ink">How to connect</h2>
             <p className="text-ink-secondary leading-relaxed">
@@ -108,7 +103,7 @@ export default function DocsPage() {
           </div>
 
           <div className="mt-10 grid md:grid-cols-2 gap-8">
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-3 text-ink">Claude or ChatGPT (recommended)</h3>
               <p className="text-ink-secondary mb-4 text-sm leading-relaxed">
                 No token to handle. Add a custom connector with the server address shown on the
@@ -129,7 +124,7 @@ export default function DocsPage() {
               </p>
             </div>
 
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-3 text-ink">Claude Code &amp; CLI clients</h3>
               <p className="text-ink-secondary mb-4 text-sm leading-relaxed">
                 Create a personal access token (PAT) in Settings, Access tokens. Name it for the
@@ -147,14 +142,14 @@ export default function DocsPage() {
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-2xl font-bold text-ink mb-6">What it can and can&rsquo;t do</h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-lg font-bold mb-4 text-ink">It can</h3>
               <ul className="space-y-3">
                 {canDo.map((item) => (
@@ -169,7 +164,7 @@ export default function DocsPage() {
                 everyday scheduling changes ask you to confirm first, every time.
               </p>
             </div>
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-lg font-bold mb-4 text-ink">It will never</h3>
               <ul className="space-y-3">
                 {cannotDo.map((item) => (
@@ -184,11 +179,11 @@ export default function DocsPage() {
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <div className="max-w-3xl space-y-4">
             <h2 className="text-2xl font-bold text-ink">Security &amp; privacy</h2>
             <ul className="space-y-3 text-sm text-ink-secondary">
@@ -235,11 +230,11 @@ export default function DocsPage() {
               .
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <div className="max-w-3xl space-y-4">
             <h2 className="text-2xl font-bold text-ink">Listings &amp; directories</h2>
             <p className="text-ink-secondary text-sm leading-relaxed">
@@ -251,11 +246,11 @@ export default function DocsPage() {
               assistant connector directories. Links will appear here once those listings are live.
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-2xl font-bold text-ink mb-6">Frequently asked</h2>
           <dl className="space-y-6 max-w-3xl">
             {faqs.map((faq) => (
@@ -265,11 +260,11 @@ export default function DocsPage() {
               </div>
             ))}
           </dl>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="border-t border-border">
-        <Container>
+      <section className="border-t border-line py-16 md:py-20">
+        <div className="container-rh">
           <h2 className="text-xl font-bold text-ink mb-3">Next steps</h2>
           <ul className="space-y-2 text-sm">
             <li>
@@ -288,8 +283,8 @@ export default function DocsPage() {
               </Link>
             </li>
           </ul>
-        </Container>
-      </Section>
+        </div>
+      </section>
     </div>
   );
 }
