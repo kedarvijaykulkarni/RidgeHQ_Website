@@ -17,6 +17,7 @@ import { comparisons } from "@/lib/config/comparisons";
 import { platformCapabilities } from "@/lib/config/platform";
 import { postsForIndustry } from "@/lib/config/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { SkiPlaybookChapters } from "@/components/marketing/SkiPlaybookChapters";
 
 const DEFAULT_FEATURE_IMAGES = [
   "/images/product/bookings.webp",
@@ -258,6 +259,8 @@ export default async function VerticalPage({ params }: { params: Promise<{ slug:
         </Container>
       </Section>
       
+      {vertical.slug === "ski-schools" && <SkiPlaybookChapters />}
+
       {/* FAQs */}
       {vertical.faqs && vertical.faqs.length > 0 && (
         <Section>

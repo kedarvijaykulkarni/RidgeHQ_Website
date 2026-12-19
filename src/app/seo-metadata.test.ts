@@ -87,6 +87,9 @@ describe("site-wide search metadata", () => {
     "platform", "products", "ai-copilot", "ai", "docs", "tools", "use-cases",
     "compare", "integrations", "pricing", "solutions", "blog", "contact",
     "book-demo", "design-partners", "about", "press", "security", "privacy", "terms",
+    "solutions/ski-schools/playbook", "solutions/ski-schools/multi-channel-sales",
+    "solutions/ski-schools/morning-assignment", "solutions/ski-schools/no-shows",
+    "solutions/ski-schools/ai-ready",
   ];
 
   async function collectAll(): Promise<{ path: string; title: string; description: string }[]> {

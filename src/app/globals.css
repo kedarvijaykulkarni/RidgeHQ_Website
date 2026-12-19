@@ -33,6 +33,8 @@
   --color-obsidian-card: #12141A;
   --color-obsidian-line: rgb(255 255 255 / 0.08);
   --color-ok: oklch(58% 0.14 155);
+  /* Small green text that must pass 4.5:1 in both themes. */
+  --color-ok-text: var(--ok-text);
   --color-warn: oklch(62% 0.16 65);
   --color-danger: oklch(55% 0.2 25);
   /* RidgeHQAPP admin tokens (apps/web globals.css): product widgets only. */
@@ -54,6 +56,15 @@
   --color-st-success-text: #166534;
   --color-st-warning-text: #92400e;
   --color-st-danger-text: #b91c1c;
+  --color-st-warning-fill: #92400e;
+  --color-st-danger-fill: #b91c1c;
+  /* Prototype token names (html/src/site.css), aliased to the site's theme
+     variables so ported markup keeps working in both themes. */
+  --color-ink-2: var(--ink-secondary);
+  --color-ink-3: var(--ink-tertiary);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-soft: var(--bg-alt);
   --color-st-info-text: #0369a1;
 }
 
@@ -88,6 +99,7 @@
     /* Caution text/icons (beta notes, "may not be the right fit" callouts) —
        AA against --bg and against a bg-amber-500/10 panel. */
     --warning: oklch(48% 0.13 60);
+    --ok-text: oklch(45% 0.13 155);
     --card-shadow-hover: 0 18px 40px -16px oklch(25% 0.03 250 / 0.28), 0 0 20px -6px var(--accent-soft);
     color-scheme: light;
   }
@@ -115,6 +127,7 @@
     --glass-grid: oklch(100% 0 0 / 0.015);
     --glass-border: oklch(100% 0 0 / 0.04);
     --warning: oklch(88% 0.15 90);
+    --ok-text: oklch(80% 0.15 155);
     --card-shadow-hover: 0 20px 50px -12px oklch(0% 0 0 / 0.9), 0 0 20px -5px var(--accent-soft);
     color-scheme: dark;
   }
@@ -403,4 +416,50 @@
   .animate-accordion-up {
     animation: accordion-up 0.2s ease-out;
   }
+}
+
+/* ---- Prototype kit utilities used by the ported long-form pages (Wave 4b).
+   Same names and shapes as html/src/site.css; white surfaces map to the
+   theme's --bg so they follow dark mode. App-* pieces stay app-coloured. */
+@utility container-rh {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+}
+@utility btn-cta {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 ease-out bg-cta text-cta-text shadow-sm hover:bg-cta-hover;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 ease-out border border-line-strong bg-bg text-ink hover:border-ink/30 hover:bg-soft;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-bg;
+}
+@utility card-dark {
+  @apply rounded-xl border border-obsidian-line bg-obsidian-card transition duration-200 hover:border-white/15 hover:shadow-[inset_0_0_40px_-12px_rgb(99_102_241_/_0.35)];
+}
+@utility demo-badge-dark {
+  @apply rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white/50;
+}
+@utility num {
+  @apply font-mono tabular-nums;
+}
+@utility link {
+  @apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
+}
+@utility photo-slot {
+  @apply relative overflow-hidden rounded-xl border border-line;
+}
+@utility text-gradient {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility app-badge-danger {
+  @apply border-st-danger/20 bg-st-danger/10 text-st-danger-text;
+}
+@utility app-btn-secondary {
+  @apply border border-app-border bg-white text-app-text hover:bg-app-sky;
+}
+@utility app-risk {
+  @apply ml-1 inline-block rounded px-1 py-0.5 font-sans text-[10px] font-semibold uppercase;
 }

@@ -83,6 +83,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
+  // Ski-school playbook chapters (Wave 4b): static pages under /solutions/ski-schools.
+  const skiPlaybookRoutes = ['playbook', 'multi-channel-sales', 'morning-assignment', 'no-shows', 'ai-ready'].map((topic) => ({
+    url: `${baseUrl}/solutions/ski-schools/${topic}`,
+    lastModified: '2026-12-19',
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
   const productRoutes = products.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
     lastModified: p.lastUpdated,
@@ -142,6 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...solutionRoutes,
+    ...skiPlaybookRoutes,
     ...productRoutes,
     ...platformRoutes,
     ...blogRoutes,
