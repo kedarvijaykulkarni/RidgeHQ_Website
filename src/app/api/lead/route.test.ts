@@ -94,7 +94,10 @@ describe("POST /api/lead", () => {
     const big = new URLSearchParams({ ...valid, Description: "x".repeat(40 * 1024) }).toString();
     expect((await withHeaders({}, big)).status).toBe(413);
     expect((await withHeaders({ "content-type": "application/json" }, "{}")).status).toBe(415);
+    expect((await withHeaders({ "content-type": "text/plain; note=application/x-www-form-urlencoded" })).status).toBe(415);
     expect(zoho).not.toHaveBeenCalled();
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    expect((await withHeaders({ "content-type": "application/x-www-form-urlencoded; charset=UTF-8" })).status).toBe(200);
   });
 
   it("redirects a plain form post: /thank-you on success, back to the form on failure", async () => {
@@ -106,6 +109,9 @@ describe("POST /api/lead", () => {
     zohoAnswers(200);
     res = await post(valid, false, `${ORIGIN}/book-demo?utm=x`);
     expect(res.headers.get("location")).toBe("/book-demo?lead=failed#lead-form");
+
+    res = await post(valid, false, `${ORIGIN}//evil.example/page`);
+    expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-form");
 
     res = await post(valid, false, "https://evil.example/page");
     expect(res.headers.get("location")).toBe("/contact?lead=failed#lead-form");

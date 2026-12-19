@@ -61,10 +61,37 @@ describe("zohoAccepted", () => {
     expect(zohoAccepted({ status: 200, location: null, body: "<p>Invalid form</p>" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 500, location: null, body: RETURN }, RETURN)).toBe(false);
   });
+  it("treats a relative Location as a Zoho page, not our return URL", () => {
+    expect(zohoAccepted({ status: 302, location: "/thank-you", body: "" }, RETURN)).toBe(false);
+  });
   it("rejects look-alike targets that only share a prefix or host", () => {
     expect(zohoAccepted({ status: 302, location: `${RETURN}-unrelated`, body: "" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 302, location: "https://www.ridgehq.app.evil.example/thank-you", body: "" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 200, location: null, body: `<a href="${RETURN}-x">` }, RETURN)).toBe(false);
+  });
+});
+
+describe("field parity with the old form", () => {
+  it("forwards every visitor field under its Zoho name", async () => {
+    const all: Record<string, string> = {
+      "First Name": "Ana",
+      "Last Name": "Test",
+      Email: "ana@example.com",
+      Phone: "+41 27 000 00 00",
+      Company: "Example Ski School",
+      Website: "https://example.com",
+      "Address - City": "Verbier",
+      "Address - Country / Region": "Other",
+      Description: "Two hundred lessons a week.",
+      zc_gad: "gclid-123",
+    };
+    const r = checkLead(Object.entries(all));
+    expect(r.ok).toBe(true);
+    const f = fakeFetch({ status: 302, location: RETURN });
+    await submitLeadToZoho(r.ok ? r.fields : {}, RETURN, f);
+    const sent = new URLSearchParams(String(f.mock.calls[0][1]?.body));
+    for (const [k, v] of Object.entries(all)) expect(sent.get(k)).toBe(v);
+    for (const k of ["xnQsjsdp", "xmIwtLD", "actionType", "returnURL", "aG9uZXlwb3Q"]) expect(sent.has(k)).toBe(true);
   });
 });
 

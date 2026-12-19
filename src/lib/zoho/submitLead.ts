@@ -78,20 +78,21 @@ export function isBot(input: Iterable<[string, unknown]>): boolean {
  * an HTTP redirect to it, or a page that redirects to it in script/meta.
  */
 export function zohoAccepted(res: { status: number; location: string | null; body: string }, returnUrl: string): boolean {
-  if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl);
+  // A relative Location points at Zoho itself, never at our site.
+  if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl, ZOHO_WEB_TO_LEAD_URL);
   if (res.status >= 200 && res.status < 300) {
     // Every quoted URL in the page that points at the return URL counts.
     const urls = res.body.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
-    return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl));
+    return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL));
   }
   return false;
 }
 
 /** Same origin and path as the return URL (query and hash may differ). */
-function sameTarget(url: string | null, returnUrl: string): boolean {
+function sameTarget(url: string | null, returnUrl: string, base: string): boolean {
   if (!url) return false;
   try {
-    const a = new URL(url, returnUrl);
+    const a = new URL(url, base);
     const b = new URL(returnUrl);
     return a.origin === b.origin && a.pathname.replace(/\/$/, "") === b.pathname.replace(/\/$/, "");
   } catch {

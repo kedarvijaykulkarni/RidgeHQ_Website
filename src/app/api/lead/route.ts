@@ -15,7 +15,8 @@ const MAX_BODY_BYTES = 32 * 1024;
  */
 export async function POST(request: NextRequest) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
-  if (!(request.headers.get("content-type") ?? "").includes("application/x-www-form-urlencoded")) {
+  const mediaType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (mediaType !== "application/x-www-form-urlencoded") {
     return reply(request, wantsJson, 415, { ok: false, error: "invalid" });
   }
   const text = await readCapped(request, MAX_BODY_BYTES);
@@ -97,7 +98,8 @@ function backToForm(referer: string | null, origin: string): string {
   if (referer) {
     try {
       const r = new URL(referer);
-      if (r.origin === origin) path = r.pathname;
+      // A single leading slash only: "//host/..." would be a cross-origin redirect.
+      if (r.origin === origin && /^\/(?!\/)/.test(r.pathname)) path = r.pathname;
     } catch {
       // keep /contact
     }
