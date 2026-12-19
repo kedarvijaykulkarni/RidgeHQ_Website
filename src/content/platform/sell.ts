@@ -23,7 +23,7 @@ export const sell: PageContent = {
     accent: "Wherever it's sold.",
     chips: [
       "0% direct booking commission",
-      "Orders confirm only after payment",
+      "Online orders confirm after payment",
       "Credit notes, not silent edits"
     ],
     secondary: {
