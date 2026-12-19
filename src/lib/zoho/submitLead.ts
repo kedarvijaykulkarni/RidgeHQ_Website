@@ -78,9 +78,25 @@ export function isBot(input: Iterable<[string, unknown]>): boolean {
  * an HTTP redirect to it, or a page that redirects to it in script/meta.
  */
 export function zohoAccepted(res: { status: number; location: string | null; body: string }, returnUrl: string): boolean {
-  if (res.status >= 300 && res.status < 400) return (res.location ?? "").startsWith(returnUrl);
-  if (res.status >= 200 && res.status < 300) return res.body.includes(returnUrl);
+  if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl);
+  if (res.status >= 200 && res.status < 300) {
+    // Every quoted URL in the page that points at the return URL counts.
+    const urls = res.body.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
+    return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl));
+  }
   return false;
+}
+
+/** Same origin and path as the return URL (query and hash may differ). */
+function sameTarget(url: string | null, returnUrl: string): boolean {
+  if (!url) return false;
+  try {
+    const a = new URL(url, returnUrl);
+    const b = new URL(returnUrl);
+    return a.origin === b.origin && a.pathname.replace(/\/$/, "") === b.pathname.replace(/\/$/, "");
+  } catch {
+    return false;
+  }
 }
 
 export type SubmitResult = "accepted" | "rejected" | "unreachable";
@@ -105,6 +121,14 @@ export async function submitLeadToZoho(
     return "unreachable";
   }
   const location = res.headers.get("location");
-  const text = res.status >= 200 && res.status < 300 ? await res.text().catch(() => "") : "";
+  let text = "";
+  if (res.status >= 200 && res.status < 300) {
+    try {
+      text = await res.text();
+    } catch {
+      // The answer was cut off: we don't know what Zoho decided.
+      return "unreachable";
+    }
+  }
   return zohoAccepted({ status: res.status, location, body: text }, returnUrl) ? "accepted" : "rejected";
 }

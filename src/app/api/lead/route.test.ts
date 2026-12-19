@@ -65,22 +65,36 @@ describe("POST /api/lead", () => {
     expect(zoho).not.toHaveBeenCalled();
   });
 
-  it("builds the return URL from the forwarded public host", async () => {
-    zohoAnswers(302, "https://preview.example.app/thank-you");
-    const res = await POST(
+  const withHeaders = (headers: Record<string, string>, body: string = new URLSearchParams(valid).toString()) =>
+    POST(
       new NextRequest(`${ORIGIN}/api/lead`, {
         method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/x-www-form-urlencoded",
-          "x-forwarded-host": "preview.example.app",
-          "x-forwarded-proto": "https",
-        },
-        body: new URLSearchParams(valid).toString(),
+        headers: { accept: "application/json", "content-type": "application/x-www-form-urlencoded", ...headers },
+        body,
       }),
     );
+  const sentReturnUrl = () => new URLSearchParams(zoho.mock.calls[0][1].body).get("returnURL");
+
+  it("uses a forwarded host only when it is one of our deployments", async () => {
+    process.env.VERCEL_URL = "preview.example.app";
+    zohoAnswers(302, "https://preview.example.app/thank-you");
+    const res = await withHeaders({ "x-forwarded-host": "preview.example.app", "x-forwarded-proto": "https" });
+    delete process.env.VERCEL_URL;
     expect(await res.json()).toEqual({ ok: true });
-    expect(new URLSearchParams(zoho.mock.calls[0][1].body).get("returnURL")).toBe("https://preview.example.app/thank-you");
+    expect(sentReturnUrl()).toBe("https://preview.example.app/thank-you");
+  });
+
+  it("ignores a forged forwarded host and uses the site URL", async () => {
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    await withHeaders({ "x-forwarded-host": "evil.example", "x-forwarded-proto": "https" });
+    expect(sentReturnUrl()).toBe(`${ORIGIN}/thank-you`);
+  });
+
+  it("refuses a body over the limit even without Content-Length, and other content types", async () => {
+    const big = new URLSearchParams({ ...valid, Description: "x".repeat(40 * 1024) }).toString();
+    expect((await withHeaders({}, big)).status).toBe(413);
+    expect((await withHeaders({ "content-type": "application/json" }, "{}")).status).toBe(415);
+    expect(zoho).not.toHaveBeenCalled();
   });
 
   it("redirects a plain form post: /thank-you on success, back to the form on failure", async () => {

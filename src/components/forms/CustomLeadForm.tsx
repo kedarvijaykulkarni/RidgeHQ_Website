@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -35,6 +35,8 @@ export function CustomLeadForm({
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errorText, setErrorText] = useState("");
+  // Synchronous latch: state updates are async, so two fast submits could both pass a state check.
+  const sending = useRef(false);
 
   useEffect(() => {
     // A plain (no-JavaScript) post that failed comes back here with ?lead=failed.
@@ -50,7 +52,8 @@ export function CustomLeadForm({
   // anything else is shown here and the visitor's answers stay in the form.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (status === "sending") return;
+    if (sending.current) return;
+    sending.current = true;
     setStatus("sending");
     setErrorText("");
     try {
@@ -61,6 +64,7 @@ export function CustomLeadForm({
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fields?: string[] };
       if (res.ok && data.ok) {
+        // Leave the latch closed: the visitor is on their way to /thank-you.
         router.push("/thank-you");
         return;
       }
@@ -72,6 +76,7 @@ export function CustomLeadForm({
     } catch {
       setErrorText(SEND_FAILED);
     }
+    sending.current = false;
     setStatus("error");
   };
 

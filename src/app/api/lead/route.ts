@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkLead, isBot, submitLeadToZoho, type SubmitResult } from "@/lib/zoho/submitLead";
+import { siteUrl } from "@/lib/config/site";
 
 const MAX_BODY_BYTES = 32 * 1024;
 
@@ -14,15 +15,12 @@ const MAX_BODY_BYTES = 32 * 1024;
  */
 export async function POST(request: NextRequest) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
-  const length = Number(request.headers.get("content-length") ?? "0");
-  if (length > MAX_BODY_BYTES) return reply(request, wantsJson, 413, { ok: false, error: "too_large" });
-
-  let form: FormData;
-  try {
-    form = await request.formData();
-  } catch {
-    return reply(request, wantsJson, 400, { ok: false, error: "invalid" });
+  if (!(request.headers.get("content-type") ?? "").includes("application/x-www-form-urlencoded")) {
+    return reply(request, wantsJson, 415, { ok: false, error: "invalid" });
   }
+  const text = await readCapped(request, MAX_BODY_BYTES);
+  if (text === null) return reply(request, wantsJson, 413, { ok: false, error: "too_large" });
+  const form = new URLSearchParams(text);
 
   const entries = [...form.entries()];
   // Bots that fill the honeypot get the same answer as people, and nothing is sent.
@@ -49,11 +47,48 @@ function reply(request: NextRequest, wantsJson: boolean, status: number, payload
   return new NextResponse(null, { status: 303, headers: { location, "cache-control": "no-store" } });
 }
 
-/** The public origin the visitor used (Vercel and proxies set x-forwarded-*). */
+/**
+ * The public origin the visitor used, if it is one of ours. Proxy headers are
+ * only trusted when they name an allowed origin; anything else falls back to
+ * the canonical site URL, so a forged header cannot pick Zoho's returnURL.
+ */
 function siteOrigin(request: NextRequest): string {
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host;
-  const proto = (request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "")).split(",")[0];
-  return `${proto}://${host.split(",")[0].trim()}`;
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host)
+    .split(",")[0]
+    .trim();
+  const proto = (request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", ""))
+    .split(",")[0]
+    .trim();
+  const candidate = `${proto}://${host}`;
+  return allowedOrigins().has(candidate) || isLoopback(candidate) ? candidate : siteUrl;
+}
+
+function allowedOrigins(): Set<string> {
+  const vercel = [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL];
+  return new Set([siteUrl, ...vercel.filter(Boolean).map((h) => `https://${h}`)]);
+}
+
+function isLoopback(origin: string): boolean {
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+
+/** The request body as text, or null if it is larger than `max` bytes. */
+async function readCapped(request: NextRequest, max: number): Promise<string | null> {
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
 /** The path the form was on (same origin only), marked as failed. */

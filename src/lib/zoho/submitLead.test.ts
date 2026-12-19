@@ -61,6 +61,11 @@ describe("zohoAccepted", () => {
     expect(zohoAccepted({ status: 200, location: null, body: "<p>Invalid form</p>" }, RETURN)).toBe(false);
     expect(zohoAccepted({ status: 500, location: null, body: RETURN }, RETURN)).toBe(false);
   });
+  it("rejects look-alike targets that only share a prefix or host", () => {
+    expect(zohoAccepted({ status: 302, location: `${RETURN}-unrelated`, body: "" }, RETURN)).toBe(false);
+    expect(zohoAccepted({ status: 302, location: "https://www.ridgehq.app.evil.example/thank-you", body: "" }, RETURN)).toBe(false);
+    expect(zohoAccepted({ status: 200, location: null, body: `<a href="${RETURN}-x">` }, RETURN)).toBe(false);
+  });
 });
 
 describe("submitLeadToZoho", () => {
@@ -83,5 +88,11 @@ describe("submitLeadToZoho", () => {
   it("reports a rejection and an unreachable Zoho", async () => {
     await expect(submitLeadToZoho(fields, RETURN, fakeFetch({ status: 200, body: "error" }))).resolves.toBe("rejected");
     await expect(submitLeadToZoho(fields, RETURN, fakeFetch(new Error("offline")))).resolves.toBe("unreachable");
+  });
+
+  it("reports unreachable when a 2xx answer is cut off", async () => {
+    const broken = { status: 200, headers: new Headers(), text: () => Promise.reject(new Error("timeout")) } as unknown as Response;
+    const f = jest.fn<Promise<Response>, Parameters<typeof fetch>>(async () => broken);
+    await expect(submitLeadToZoho(fields, RETURN, f)).resolves.toBe("unreachable");
   });
 });

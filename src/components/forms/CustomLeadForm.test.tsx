@@ -53,6 +53,19 @@ describe("CustomLeadForm", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("sends one request when the visitor submits twice quickly", async () => {
+    let resolve!: (v: unknown) => void;
+    global.fetch = jest.fn(() => new Promise((r) => (resolve = r))) as unknown as typeof fetch;
+    render(<CustomLeadForm />);
+    fill();
+    const form = screen.getByRole("button", { name: /Apply/ }).closest("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    await act(async () => resolve({ ok: true, status: 200, json: async () => ({ ok: true }) }));
+    expect(push).toHaveBeenCalledTimes(1);
+  });
+
   it("names the fields the server refused", async () => {
     answer(400, { ok: false, error: "invalid", fields: ["Email", "Address - City"] });
     render(<CustomLeadForm />);
