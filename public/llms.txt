@@ -65,7 +65,7 @@ RidgeHQ is built for 12 activity-business verticals — dive centers, surf schoo
 
 ## Comparisons
 
-RidgeHQ does not name specific competitors on the site — comparisons are by category, with honest strengths and limitations on both sides:
+Two comparisons by category and three with named products, with strengths and limitations on both sides. Facts about a named product come from its own public pages, listed on each page with the date they were read:
 
 - [RidgeHQ vs. Commission-Based Booking Platforms](https://www.ridgehq.app/compare/commission-based-booking-platforms)
 - [RidgeHQ vs. Spreadsheets, WhatsApp, and Paper](https://www.ridgehq.app/compare/spreadsheets-and-manual-tools)

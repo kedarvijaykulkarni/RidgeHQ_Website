@@ -20,6 +20,7 @@ describe("named vendor comparisons", () => {
 
   it("links a vendor only from the verticals it serves", () => {
     expect(comparisonsForVertical("ski-schools").some((c) => c.vendor)).toBe(false);
+    expect(comparisonsForVertical("surf-schools").map((c) => c.slug)).not.toContain("sailia");
     expect(comparisonsForVertical("dive-centers").map((c) => c.slug)).toContain("dive-shop-360");
   });
 });

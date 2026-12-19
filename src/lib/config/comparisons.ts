@@ -233,7 +233,7 @@ export const comparisons: Comparison[] = [
     vendor: {
       name: "Sailia",
       checkedOn: "2026-12-19",
-      relevantVerticalSlugs: ["sailing-schools", "windsurf-schools", "surf-schools"],
+      relevantVerticalSlugs: ["sailing-schools"],
       sources: [
         { title: "Sailia Pricing", url: "https://sailia.com/pricing" },
         { title: "Sailia Features", url: "https://sailia.com/features" },
