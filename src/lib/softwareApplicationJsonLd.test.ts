@@ -30,17 +30,21 @@ describe("softwareApplicationJsonLd", () => {
     expect(result["@type"]).toEqual(["SoftwareApplication", "WebApplication"]);
     expect(result["@id"]).toBe(SOFTWARE_ID);
     expect(result.url).toBe(siteUrl);
-    expect(result.offers["@type"]).toBe("Offer");
+    expect(result.offers).toEqual(softwareOfferJsonLd().offers);
   });
 });
 
 describe("softwareOfferJsonLd", () => {
-  it("builds a lightweight SoftwareApplication reference carrying the Offer", () => {
+  it("builds a lightweight SoftwareApplication reference with one priced Offer per plan", () => {
     const result = softwareOfferJsonLd();
 
     expect(result["@type"]).toBe("SoftwareApplication");
     expect(result["@id"]).toBe(SOFTWARE_ID);
-    expect(result.offers["@type"]).toBe("Offer");
+    expect(result.offers.map((o) => [o["@type"], o.name, o.price, o.priceCurrency])).toEqual([
+      ["Offer", "RidgeHQ Starter", 49, "EUR"],
+      ["Offer", "RidgeHQ Grow", 89, "EUR"],
+      ["Offer", "RidgeHQ Scale", 149, "EUR"],
+    ]);
   });
 });
 
@@ -61,10 +65,10 @@ describe("productSoftwareJsonLd", () => {
     expect(result.offers.availability).toBe("https://schema.org/PreOrder");
   });
 
-  it("uses the shared offer's availability for an available product", () => {
+  it("puts no price on a single module, which isn't sold on its own", () => {
     const available = productSoftwareJsonLd(sampleProduct, "/images/product/sample.webp");
-    const sharedOffer = softwareOfferJsonLd();
-    expect(available.offers.availability).toBe(sharedOffer.offers.availability);
+    expect(available.offers.availability).toBe("https://schema.org/InStock");
+    expect(available.offers).not.toHaveProperty("price");
   });
 });
 

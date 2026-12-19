@@ -1,6 +1,7 @@
 import { siteUrl } from "@/lib/config/site";
 import { marketingConfig } from "@/lib/config/marketing";
 import { platformCapabilities } from "@/lib/config/platform";
+import { PLAN_CURRENCY, plans } from "@/lib/config/plans";
 import type { Product } from "@/lib/config/products";
 
 const ORG_ID = `${siteUrl}/#organization`;
@@ -9,23 +10,34 @@ export const SOFTWARE_ID = `${siteUrl}/#software`;
 const abs = (path: string) => `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
- * Shared Offer for the RidgeHQ subscription. No `price` is emitted while
- * pricing is pilot-only — the figure is quoted on request, and inventing
- * one would be false structured data. Add `price` / `priceSpecification`
- * here when public pricing launches.
+ * Offer for a single product module. No `price`: modules aren't sold on their
+ * own, and which plan a module needs varies, so it points to /pricing.
  */
 function ridgeHqOffer() {
   return {
     "@type": "Offer",
     url: `${siteUrl}/pricing`,
-    priceCurrency: "USD",
+    priceCurrency: PLAN_CURRENCY,
     category: "Subscription",
-    availability:
-      marketingConfig.pricingMode === "pilot"
-        ? "https://schema.org/LimitedAvailability"
-        : "https://schema.org/InStock",
+    availability: "https://schema.org/InStock",
     description: `Flat monthly subscription with ${marketingConfig.commissionRateDirectBookings} platform commission on direct bookings. You pay only your payment-gateway fee.`,
   };
+}
+
+/** One Offer per public plan, priced per month in euros (excluding tax). */
+function planOffers() {
+  return plans.map((p) => ({
+    ...ridgeHqOffer(),
+    name: `RidgeHQ ${p.name}`,
+    price: p.monthlyPrice,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: p.monthlyPrice,
+      priceCurrency: PLAN_CURRENCY,
+      unitCode: "MON",
+      valueAddedTaxIncluded: false,
+    },
+  }));
 }
 
 /** Full SoftwareApplication entity for RidgeHQ. Emit once, on the homepage. */
@@ -52,14 +64,14 @@ export function softwareApplicationJsonLd() {
     },
     publisher: { "@id": ORG_ID },
     provider: { "@id": ORG_ID },
-    offers: ridgeHqOffer(),
+    offers: planOffers(),
     // aggregateRating / review: add once genuine customer reviews exist.
   };
 }
 
 /**
  * Lightweight reference to the RidgeHQ SoftwareApplication carrying the
- * Offer. Use on /pricing so the offer sits on the page that is about it.
+ * plan Offers. Use on /pricing so they sit on the page that is about it.
  */
 export function softwareOfferJsonLd() {
   return {
@@ -70,7 +82,7 @@ export function softwareOfferJsonLd() {
     url: siteUrl,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web browser",
-    offers: ridgeHqOffer(),
+    offers: planOffers(),
   };
 }
 

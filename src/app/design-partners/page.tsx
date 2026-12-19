@@ -2,6 +2,7 @@ import { LeadPageHero } from "@/components/marketing/LeadPageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { PageFaq } from "@/components/marketing/PageFaq";
+import { designPartnerPilot, formatEur } from "@/lib/config/plans";
 import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
@@ -11,8 +12,7 @@ export const metadata = {
 };
 
 // Programme terms from the Brain vault's public-page-source-brief.md §5 and
-// business-context.md. Commercial terms (price, contract length) are
-// deliberately not stated here while pricing is in pilot mode.
+// business-context.md; the price is DECISIONS.md #166, from plans.ts.
 const steps = [
   { title: "Apply", detail: "Tell us about your operation below — what you run, how many staff and bookings, and the tools you use today." },
   { title: "Talk it through", detail: "A conversation with the founder about where your day goes wrong and whether RidgeHQ is a fit right now. If it isn't, we'll say so." },
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: "How much does it cost?",
     answer:
-      "The pilot is a paid programme. Current terms are on the pricing page and are confirmed with you directly before you start.",
+      `${formatEur(designPartnerPilot.monthlyPrice)} a month for ${designPartnerPilot.days} days with Grow features, then ${formatEur(designPartnerPilot.thenMonthlyPrice)} a month. Both prices are agreed before you start, and founder onboarding is included.`,
   },
   {
     question: "Is RidgeHQ only for dive centers?",

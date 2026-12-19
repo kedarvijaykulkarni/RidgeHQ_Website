@@ -10,7 +10,8 @@ export interface MarketingConfig {
 
 export const marketingConfig: MarketingConfig = {
   phase: 'pilot',
-  pricingMode: 'pilot',
+  // Owner approval 2026-12-19 (D2): the €49/€89/€149 plans in plans.ts are public.
+  pricingMode: 'public',
   allowSelfServiceSignup: false,
   commissionRateDirectBookings: '0%',
 };

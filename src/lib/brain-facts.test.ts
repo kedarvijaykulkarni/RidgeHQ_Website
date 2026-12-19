@@ -2,6 +2,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { marketingConfig } from "@/lib/config/marketing";
+import { designPartnerPilot, oneTimeServices, planFeatureGroups, plans } from "@/lib/config/plans";
 
 // Pinned copy of the RidgeHQAPP public fact export (docs/brain-facts/export.json).
 // Regenerate it with `brain_facts.py export` in RidgeHQAPP; never edit it by hand.
@@ -54,8 +55,35 @@ describe("pinned Brain fact export", () => {
     expect(digest).toBe(PINNED_MANIFEST_SHA256);
   });
 
-  it("keeps the live site in pilot pricing mode while the ladder is held", () => {
-    expect(marketingConfig.pricingMode).toBe("pilot");
+  const fact = (id: string) => exported.facts.find((f: { id: string }) => f.id === id);
+
+  // The fact's scope holds the ladder until the operator pricing calls are done;
+  // the owner approved publishing it on 2026-12-19 (docs/vault-sync-log.md).
+  it("publishes exactly the approved plan, pilot and service prices", () => {
+    expect(marketingConfig.pricingMode).toBe("public");
+    expect(marketingConfig.allowSelfServiceSignup).toBe(false);
+    expect(fact("pricing.monthly-plans").statement).toBe(
+      `${plans.map((p) => `${p.name} €${p.monthlyPrice} a month`).join(", ")}.`,
+    );
+    const { monthlyPrice, days, thenMonthlyPrice } = designPartnerPilot;
+    expect(fact("pricing.design-partner-pilot").statement).toBe(
+      `Design Partner pilot: €${monthlyPrice} a month for ${days} days with Grow features, then €${thenMonthlyPrice} a month.`,
+    );
+    const [setup, migration] = oneTimeServices;
+    expect(oneTimeServices).toHaveLength(2);
+    expect(fact("onboarding.service-prices").statement).toBe(
+      `${setup.name} costs €${setup.price} and ${migration.name} costs €${migration.price}.`,
+    );
+  });
+
+  it("keeps facts without website approval off the pricing surfaces", () => {
+    const text = ["src/lib/config/plans.ts", "src/app/pricing/page.tsx", "public/llms.txt"]
+      .map((f) => fs.readFileSync(path.join(process.cwd(), f), "utf8"))
+      .join("\n");
+    // Annual price, AI allowance and overage figures.
+    expect(text).not.toMatch(/890|\b600\b|2,000|€0\.0/);
+    expect(JSON.stringify([plans, planFeatureGroups, oneTimeServices])).not.toMatch(/SMS|multi-location|unlimited|allowance/i);
+    expect(text.slice(text.indexOf("export const metadata"))).not.toMatch(/AI allowance/i);
   });
 
   it("keeps waivers as an approved website claim and QR signing out of it", () => {

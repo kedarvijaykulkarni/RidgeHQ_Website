@@ -38,7 +38,7 @@ const faqs = [
   {
     question: "Is there a free trial?",
     answer:
-      "RidgeHQ is currently onboarding operators through a paid Founding Operator Pilot rather than open self-service sign-up. The pricing page has the current terms.",
+      "No. There is no free plan or self-service signup: every plan starts with a demo. The pricing page lists the monthly plans and the paid Design Partner pilot.",
   },
 ];
 

@@ -1,3 +1,5 @@
+import { planPriceSummary } from './plans';
+
 export interface FAQ {
   question: string;
   answer: string;
@@ -11,6 +13,10 @@ export const generalFaqs: FAQ[] = [
   {
     question: 'Do you charge a commission on bookings?',
     answer: 'No. We charge 0% platform commission on your direct website bookings. You only pay your standard payment gateway fees (like Stripe) and our predictable monthly subscription.',
+  },
+  {
+    question: 'How much does RidgeHQ cost?',
+    answer: `${planPriceSummary}, billed monthly in euros, excluding applicable taxes. Every plan starts with a demo; there is no self-service signup and no free plan.`,
   },
   {
     question: 'How does the AI Copilot work?',

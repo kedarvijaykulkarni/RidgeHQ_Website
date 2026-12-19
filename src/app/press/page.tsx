@@ -5,6 +5,7 @@ import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { FAQAccordion } from "@/components/marketing/FAQAccordion";
 import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
+import { planPriceSummary } from "@/lib/config/plans";
 import { pageSeo } from "@/lib/config/seo";
 import { siteUrl } from "@/lib/config/site";
 import { visibleBlogPosts } from "@/lib/config/blog";
@@ -34,7 +35,7 @@ const pressFaqs = [
   {
     question: "Is RidgeHQ publicly available yet?",
     answer:
-      "RidgeHQ is currently in a private, paid Founding Operator Pilot phase. There is no public self-service signup or published price list yet — see /pricing for current terms.",
+      "RidgeHQ is sold through a demo, with three published monthly plans on /pricing, and is onboarding its first operators through a paid Design Partner pilot. There is no self-service signup.",
   },
 ];
 
@@ -94,8 +95,8 @@ export default function PressPage() {
               staff permissions, and an AI Copilot that is bounded by the same role
               permissions as staff and requires explicit confirmation before executing a
               medium- or high-risk action. RidgeHQ charges 0% commission on direct
-              bookings and is currently in a private, paid Founding Operator Pilot phase
-              ahead of general availability.
+              bookings, publishes its monthly plans, and is onboarding its first operators
+              through a paid Design Partner pilot.
             </p>
           </div>
 
@@ -108,7 +109,8 @@ export default function PressPage() {
                 ["Founder model", "Solo founder, built with AI coding assistants"],
                 ["Headquarters", "Thane, Mumbai, India"],
                 ["Website", "www.ridgehq.app"],
-                ["Current phase", "Private, paid Founding Operator Pilot"],
+                ["Current phase", "Paid Design Partner pilot; plans sold through a demo"],
+                ["Pricing", planPriceSummary],
                 ["Commission on direct bookings", "0%"],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 py-4">

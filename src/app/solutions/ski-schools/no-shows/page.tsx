@@ -429,7 +429,7 @@ export default function Page() {
               <p className="mt-4 text-white/70">Bring last season{"'"}s bookings. We{"'"}ll set up your groups, your policy and your desk, and look at where places go empty.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/book-demo" className="btn-cta tap">Book a Demo</Link>
-                <Link href="/pricing" className="btn-ghost-dark tap">See pilot pricing</Link>
+                <Link href="/pricing" className="btn-ghost-dark tap">See pricing</Link>
               </div>
             </div>
             <div className="relative lg:col-span-5" aria-hidden="true">

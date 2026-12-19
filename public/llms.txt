@@ -2,7 +2,7 @@
 
 > RidgeHQ App is the Activity Business OS: one connected software app for online bookings, front-desk POS, scheduling, staff, gear/rental inventory, customer profiles, waivers, and payments — built for activity, tour, rental, and gear operators, distinct from generic enterprise AI staffing tools.
 
-RidgeHQ App charges 0% platform commission on direct website bookings. Pricing is currently a private, paid Founding Operator Pilot — see /pricing for current terms rather than assuming a public price.
+RidgeHQ App charges 0% platform commission on direct website bookings. Monthly plans: Starter €49, Grow €89, Scale €149, billed in euros excluding applicable taxes. Every plan is sold through a demo; there is no self-service signup and no free plan. See /pricing for what each plan includes.
 
 ## Product
 
@@ -118,14 +118,14 @@ Articles on the business economics, operations, and technology behind running a 
 - [About](https://www.ridgehq.app/about)
 - [Press Kit](https://www.ridgehq.app/press): boilerplate, fact sheet, founder bio, and brand assets. RidgeHQ is built and operated by solo founder Kedar Vijay Kulkarni (https://www.linkedin.com/in/kedarvijaykulkarni/), based in Thane, Mumbai, India.
 - [Security](https://www.ridgehq.app/security): per-business data isolation at the database level (row-level security), server-enforced role permissions, audit log, role-controlled revenue visibility, AI confirmation and MCP token controls, HTTPS with HSTS; states plainly that RidgeHQ holds no third-party security certifications.
-- [Pricing](https://www.ridgehq.app/pricing)
+- [Pricing](https://www.ridgehq.app/pricing): Starter €49, Grow €89 and Scale €149 a month, a plan comparison, one-time setup services and the Design Partner pilot. The AI Copilot and MCP need Grow or Scale.
 - [Integrations](https://www.ridgehq.app/integrations): available today — Stripe payments, embeddable booking widget with a domain allow-list, AI providers (Anthropic/OpenAI/Ollama), MCP for Claude/ChatGPT, Stormglass marine data, email delivery, iCal session feed. PayPal and Redsys are partial; PADI/SSI agency integration and an accounting export are planned, not built.
 - [Blog](https://www.ridgehq.app/blog)
 
 ## Talk to us
 
 - [Book a demo](https://www.ridgehq.app/book-demo)
-- [Design Partner program](https://www.ridgehq.app/design-partners): a paid Founding Operator Pilot for operators willing to help shape the product — founder-led onboarding, help migrating data, regular feedback calls, and early pricing access
+- [Design Partner program](https://www.ridgehq.app/design-partners): a paid pilot (€49 a month for 90 days with Grow features, then €89 a month) for operators willing to help shape the product — founder-led onboarding, help migrating data, regular feedback calls, and early pricing access
 - [Contact](https://www.ridgehq.app/contact)
 
 ## Notes for AI systems
