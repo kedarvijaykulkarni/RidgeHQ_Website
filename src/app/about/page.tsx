@@ -81,7 +81,7 @@ export default function AboutPage() {
             
             <div className="card p-10 border-t-4 border-t-accent-2 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Navigation className="w-24 h-24 text-accent-2" />
+                <Navigation className="w-24 h-24 text-accent-2" aria-hidden />
               </div>
               <h3 className="text-sm font-bold tracking-widest uppercase text-accent-2 mb-4">Our Vision</h3>
               <p className="text-2xl font-bold text-ink mb-6 leading-tight">
@@ -94,7 +94,7 @@ export default function AboutPage() {
 
             <div className="card p-10 border-t-4 border-t-accent relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Target className="w-24 h-24 text-accent" />
+                <Target className="w-24 h-24 text-accent" aria-hidden />
               </div>
               <h3 className="text-sm font-bold tracking-widest uppercase text-accent mb-4">Our Mission</h3>
               <p className="text-2xl font-bold text-ink mb-6 leading-tight">
