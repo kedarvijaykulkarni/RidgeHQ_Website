@@ -42,17 +42,22 @@ export default function ProductsPage() {
   return (
     <div className="flex flex-col w-full">
       <StructuredData data={productsItemListJsonLd(products)} />
-      <Section className="pb-12 pt-24">
-        <Container>
+      <section className="relative overflow-hidden pt-10 pb-14 md:pt-16 md:pb-16">
+        <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[var(--accent)]/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <Container className="relative">
           <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Products", href: "/products" }]} />
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">The RidgeHQ product line.</h1>
-            <p className="text-xl text-ink-secondary">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-[38px] leading-[1.05] font-extrabold tracking-tight text-ink md:text-[52px] md:leading-[1.04]">The RidgeHQ product line.</h1>
+            <p className="mt-5 text-[17px] leading-7 text-ink-secondary md:text-lg">
               One connected platform for the whole operational day &mdash; and named parts of it you can focus on: rentals, waivers, and channel distribution.
             </p>
           </div>
         </Container>
-      </Section>
+      </section>
 
       <Section className="pt-0">
         <Container>
@@ -60,6 +65,7 @@ export default function ProductsPage() {
             {products.map((product) => (
               <FeatureCard
                 key={product.id}
+                headingLevel="h2"
                 title={product.status === "early-access" ? `${product.title} — in development` : product.title}
                 description={product.description}
                 href={product.href}
@@ -72,8 +78,8 @@ export default function ProductsPage() {
       <Section className="pt-0">
         <Container>
           <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl font-bold text-center">One system, named by the job it does</h2>
-            <p className="text-lg text-ink-secondary leading-relaxed">
+            <h2 className="section-title text-center">One system, named by the job it does</h2>
+            <p className="text-[17px] leading-7 text-ink-secondary">
               The Activity Platform is the whole operational core: bookings and point of sale, the
               weekly planner, staff, gear and fleet, customer profiles, payments, and the daily close.
               The Rental App and the Waiver App are not separate systems to integrate &mdash; they are the
@@ -96,7 +102,7 @@ export default function ProductsPage() {
         </Container>
       </Section>
 
-      <PageFaq faqs={productsFaqs} className="bg-bg-elevated/50 border-t border-border" />
+      <PageFaq faqs={productsFaqs} className="bg-bg-alt border-t border-border" />
 
       <CTASection />
     </div>
