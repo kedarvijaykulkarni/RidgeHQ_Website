@@ -456,4 +456,262 @@ export const platformCapabilities: Capability[] = [
       { question: "Can we share performance numbers with staff without showing revenue?", answer: "Yes. The operational statistics view (trips, participant-days, returning customers, activity mix, utilisation) deliberately contains no money figures, and a role setting controls who can see revenue anywhere else." },
     ],
   },
+  {
+    id: 'courses',
+    title: 'Courses',
+    slug: 'courses',
+    metaTitle: 'Courses: multi-day courses sold online',
+    metaDescription: 'Sell course intakes online with dates and spots left, let guests pick each session of a multi-session programme, and track every course run and its sessions.',
+    lastUpdated: '2026-12-19',
+    href: '/platform/courses',
+    description: "Publish each intake with its dates and seats, and guests see exactly how many spots are left.",
+    heroHeadline: "Four-day courses, booked in one go.",
+    heroTagline: "Publish each intake with its dates and seats, and guests see exactly how many spots are left. For programmes where the guest chooses the days, they pick every session on your booking page before they pay.",
+    heroProofPoints: [
+      "Intakes with spots left",
+      "Pick every session online",
+      "One tracker for every run",
+    ],
+    featureSections: [
+      {
+        heading: "Every intake, its instructors and how full it is.",
+        body: "Each course run is one course and intake. The tracker lists its dates, the instructors assigned to its sessions and enrolment against capacity. Open a run for its sessions, its bookings and who is booked into each session.",
+        points: [
+          "Instructors come from the planner, not a second list",
+          "Each session links to the Event Planner",
+          "A shareable link for each run",
+        ],
+      },
+      {
+        heading: "\"Two spots left on Wednesday's course\" is on your website, live.",
+        body: "Each course carries its intakes: a name, start and end dates and a capacity. Your booking page lists the active ones with spots left, greys out the full ones and asks for the participant details the course needs before checkout.",
+        points: [
+          "\"Fully booked\" intakes can't be chosen",
+          "A required level is checked for every participant",
+          "Age ranges are checked against the birthdate",
+        ],
+      },
+      {
+        heading: "Three dives, three days the guest chooses.",
+        body: "Sell a programme as a set number of sessions. The booking page shows a calendar of available dates and the times on each; the guest picks one session per day until the count is complete, and only then can they confirm.",
+        points: [
+          "Seats left shown on every time",
+          "\"2 of 3 sessions selected\" in the cart until it's complete",
+          "Optionally allow a partial booking of fewer sessions",
+        ],
+      },
+    ],
+    connections: [
+      { to: "Scheduling & Dispatch", detail: "Instructors come from the planner, not a second list." },
+    ],
+    faqs: [
+      { question: "Can guests see the course dates before they book?", answer: "Yes. Your booking page lists each active intake with its start and end dates and the spots left. For a programme sold as a number of sessions, the guest sees the available dates and times and picks each session." },
+      { question: "How are instructors assigned to a course?", answer: "On the course's sessions in the Event Planner. The tracker shows whoever is assigned to the run's sessions, and \"Unassigned\" when nobody is yet." },
+      { question: "Does the attendance sheet mean they turned up?", answer: "No. A tick means the participant is booked into that session, not that they checked in. Check-in is a separate step." },
+      { question: "Do you connect to PADI or SSI?", answer: "Not yet. Training-agency connections are planned, not live. See Integrations for the current status of each one." },
+    ],
+  },
+  {
+    id: 'partners',
+    title: 'Partners & commission',
+    slug: 'partners',
+    metaTitle: 'Partners: agents, hotels and commission',
+    metaDescription: 'Partner profiles, commission groups with per-product rules, who pays whom, and partner invoices per currency, from the bookings partners bring.',
+    lastUpdated: '2026-12-19',
+    href: '/platform/partners',
+    description: "Hotels, travel desks and agencies get a partner profile and a commission group.",
+    heroHeadline: "The hotel desk sells your dives. The commission adds itself up.",
+    heroTagline: "Hotels, travel desks and agencies get a partner profile and a commission group. Attach a partner to a booking and RidgeHQ tracks what you owe them, what they owe you, and the invoice for the period.",
+    heroProofPoints: [
+      "Percentage or net-price rules",
+      "Customer pays you, or partner settles",
+      "Never sums currencies",
+    ],
+    featureSections: [
+      {
+        heading: "What you owe them. What they owe you. Kept apart.",
+        body: "Commission owed to the partner comes from confirmed orders attributed to them. When a partner settles, their guests pay nothing at checkout and the order total shows as owed by the partner, reconciled through partner invoices.",
+        points: [
+          "Booking summary email to the partner, on or off",
+          "Every partner booking, one click from its order",
+          "Invoices are drafted, sent, paid or voided",
+        ],
+      },
+      {
+        heading: "Ten percent on fun dives, a net price on courses.",
+        body: "A commission group holds one rule per product: a percentage, or a net price you keep. Put every hotel in \"Hotels\" and change their deal in one place.",
+        points: [
+          "Rules per product, edited or deleted any time",
+          "Net-price values in your currency",
+          "Partner profiles and groups are managed by Managers",
+        ],
+      },
+      {
+        heading: "One optional field on the booking form.",
+        body: "When the travel desk phones in a guest, staff pick the partner while booking. The order carries the partner from then on, so commission and settlement follow without a spreadsheet.",
+        points: [],
+      },
+    ],
+    connections: [
+      { to: "Online Bookings & POS", detail: "Your website widget, the front desk and partner bookings all sell from the same availability." },
+    ],
+    faqs: [
+      { question: "What's the difference between the two payment options?", answer: "\"Customer pays school\" is a normal checkout. \"Partner settles\" confirms the booking without collecting payment; the partner remits the order total separately, and it shows as owed by the partner until reconciled through partner invoices." },
+      { question: "We sell in more than one currency. What happens?", answer: "Commission is shown per currency and never summed across currencies. A partner invoice covers one currency; choose \"All currencies\" to create one invoice each." },
+      { question: "Can a partner log in and book?", answer: "Partner bookings are recorded by your staff, with the partner chosen on the booking form. Bookings from your public booking page are never attributed to a partner. Partners can receive a booking summary email if you switch it on for them." },
+      { question: "What happens when we stop working with a partner?", answer: "Deactivate them. RidgeHQ first checks for open orders (draft, pending or confirmed) and asks you to resolve or reassign them, so nothing is left hanging. The profile, past bookings and invoices stay." },
+    ],
+  },
+  {
+    id: 'fleet',
+    title: 'Fleet',
+    slug: 'fleet',
+    metaTitle: 'Fleet: boats, vehicles and their paperwork',
+    metaDescription: 'Boats, vehicles, boards and bikes with passenger capacity, registration, crew and an inspection log, and alerts before a licence or insurance lapses.',
+    lastUpdated: '2026-12-19',
+    href: '/platform/fleet',
+    description: "Every boat, vehicle, board and bike in one register, with passenger capacity, registration, crew and an inspection log.",
+    heroHeadline: "The boat's insurance runs out in January. You'll know in December.",
+    heroTagline: "Every boat, vehicle, board and bike in one register, with passenger capacity, registration, crew and an inspection log. RidgeHQ flags overdue inspections and any licence or insurance expiring within 30 days.",
+    heroProofPoints: [
+      "30-day licence & insurance alerts",
+      "Overdue inspections flagged",
+      "Crew from your staff list",
+    ],
+    featureSections: [
+      {
+        heading: "Log the inspection, and the overdue flag clears.",
+        body: "An asset page holds its details, the three compliance dates, its crew and every inspection. Logging an inspection with a next due date moves the asset's next inspection forward.",
+        points: [
+          "Inspection date, next due, inspector and notes",
+          "Crew picked from your staff, removed in one click",
+          "\"Action needed\" on any date that needs you",
+        ],
+      },
+      {
+        heading: "Anything with a hull, an engine or wheels.",
+        body: "Add an asset with a name, a type and a subtype like \"RIB\" or \"Minibus\", the passengers it carries, its registration number and the three dates that matter: licence expiry, insurance expiry and next inspection.",
+        points: [
+          "Filter the fleet by type",
+          "Notes for anything the fields don't cover",
+          "Managers add assets; the whole team sees the alerts",
+        ],
+      },
+      {
+        heading: "Which boat earns its fuel.",
+        body: "The operational statistics report counts trips, participants and fill rate for each vessel from the sessions it ran. No money figures, so the whole team can see it.",
+        points: [],
+      },
+    ],
+    faqs: [
+      { question: "When does RidgeHQ warn me?", answer: "When an inspection date has passed, and when a licence or insurance expires within the next 30 days. Assets with an alert are counted at the top of the fleet page and outlined on the grid." },
+      { question: "Does logging an inspection update the asset?", answer: "Yes. The inspection date becomes the last inspection, and the next due date you enter becomes the asset's next inspection." },
+      { question: "Who can be crew?", answer: "Anyone on your staff list. Pick them on the asset page, remove them the same way." },
+      { question: "Can the Copilot manage the fleet?", answer: "Not today. The fleet register is edited by your team. See Automation for what the Copilot can read and do." },
+    ],
+  },
+  {
+    id: 'rooms',
+    title: 'Rooms & accommodation',
+    slug: 'rooms',
+    metaTitle: 'Rooms: accommodation and occupancy calendar',
+    metaDescription: 'Room types, room units and an occupancy calendar with booked, maintenance and blocked nights, sold online next to your activities.',
+    lastUpdated: '2026-12-19',
+    href: '/platform/rooms',
+    description: "Room types, room units and an occupancy calendar with booked, maintenance and blocked nights, sold online next to your activities.",
+    heroHeadline: "Beds and boat seats, in the same system.",
+    heroTagline: "Room types, the units behind them and an occupancy calendar that shows who is staying, which room is out for repairs and which nights are blocked. Guests pick check-in, check-out and a free room when they book online.",
+    heroProofPoints: [
+      "Booked · Maintenance · Blocked",
+      "Overlaps refused",
+      "Sold online with dates",
+    ],
+    featureSections: [
+      {
+        heading: "Sell \"a garden bungalow\". Assign Garden 2.",
+        body: "A room type carries the guest capacity. The units underneath are the actual rooms, each with its own max pax. Retire a unit and it is never offered for new dates; its history stays.",
+        points: [
+          "Max pax per type and per unit",
+          "Available and Active/Retired flags per unit",
+          "Filter the calendar by room type",
+        ],
+      },
+      {
+        heading: "The guest picks the dates. Only free rooms are offered.",
+        body: "On your booking page a room is an accommodation product, sold per room rather than per person. The guest chooses check-in and check-out, then a room that is free for every night. It lands on the calendar as a booked block in the same order as their dives.",
+        points: [
+          "Rooms in maintenance or blocked are not offered",
+          "Accommodation can also be part of a camp package",
+          "Staff book rooms from the same admin booking form",
+        ],
+      },
+      {
+        heading: "Drag a stay to another room. Change its type only with a reason.",
+        body: "Managers drag a block to another room or date. Overlaps are refused. If the guest booked a different room type, RidgeHQ asks for a reason, keeps the price and records the override with the Manager's name.",
+        points: [
+          "The target room must still be free and available",
+          "Reason of 3 to 500 characters, on the audit log",
+          "The Copilot can't override a room type",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Is this a hotel PMS?", answer: "No. It covers what an activity business with rooms needs: room types and units, an occupancy calendar with booked, maintenance and blocked nights, and rooms sold online or at the desk with the activities." },
+      { question: "How far ahead does the calendar show?", answer: "Four weeks (28 nights) at a time, with previous and next buttons and a room-type filter." },
+      { question: "Can two bookings land in the same room on the same night?", answer: "No. Creating or moving a block checks for overlaps on that room, and retired rooms are never offered for new dates." },
+      { question: "Who can change the calendar?", answer: "Adding, moving and changing blocks is for Managers. Other staff can see the calendar." },
+    ],
+  },
+  {
+    id: 'spots',
+    title: 'Spots',
+    slug: 'spots',
+    metaTitle: 'Spots: dive sites, breaks and kite beaches',
+    metaDescription: 'Every dive site, break or beach on one map, with tides and marine conditions per spot and the sessions and trips heading there next.',
+    lastUpdated: '2026-12-19',
+    href: '/platform/spots',
+    description: "Every dive site, break or beach on one map, with tides and marine conditions per spot and the sessions and trips heading there next.",
+    heroHeadline: "Every site you dive, surf or ride, on one map.",
+    heroTagline: "A spot is a named place with coordinates. Sessions and trips point at it, and RidgeHQ pulls tide and marine data for it, so the team sees the conditions for where they are actually going.",
+    heroProofPoints: [
+      "Pick on the map or type coordinates",
+      "Tides and marine data per spot",
+      "Duplicate coordinates blocked",
+    ],
+    featureSections: [
+      {
+        heading: "What's heading to the Pinnacle, and what the water is doing there.",
+        body: "Open a spot to see its upcoming sessions for the next 7 days, trips that visit it in the next 30, today's tides and the latest marine reading: waves, wind, water temperature and visibility.",
+        points: [
+          "Booked count against capacity for each session",
+          "Multi-stop trips show up at every spot they visit",
+          "Your own conditions link (a surf report, webcam or tide station) one click away",
+        ],
+      },
+      {
+        heading: "Click the map, name it, done. The same rock can't be added twice.",
+        body: "Managers drop a pin or type latitude and longitude. If another spot already sits at those coordinates, RidgeHQ says so before you save and blocks the duplicate, so conditions and history stay on one record.",
+        points: [
+          "Optional max depth, in metres",
+          "Optional conditions link for staff, checked as a real https:// address",
+          "Only Managers add, edit or delete spots; every staff role can read them",
+        ],
+      },
+      {
+        heading: "The forecast for Twins, not for \"the island\".",
+        body: "Tide and marine data are fetched for each spot's coordinates. Each activity can carry its own limits, and a session outside them is flagged next to the hours that break them.",
+        points: [
+          "Wind, waves, water temperature and tide",
+          "Limits per activity, checked per session",
+          "Moving the session stays your call",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "What does a spot store?", answer: "A name, an optional description, latitude and longitude, an optional max depth in metres and an optional conditions link. When a Manager deletes a spot it is deactivated, not erased, so it drops off the list and the map." },
+      { question: "Where do the conditions come from?", answer: "RidgeHQ fetches tide and marine data (waves, wind, water temperature) for each spot's coordinates. The conditions link is separate: a convenience link to whatever source your team already trusts." },
+      { question: "Can two spots share the same coordinates?", answer: "No. The form warns you as soon as the coordinates match an existing spot and blocks the save, so you edit that spot instead of creating a copy." },
+      { question: "Will the Copilot move a session because of the weather?", answer: "It can suggest a reschedule, which changes nothing. Moving the session is a separate medium-risk action that only runs after you confirm it, and it can be undone from the logs." },
+    ],
+  },
 ];
