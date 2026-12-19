@@ -129,6 +129,7 @@ Articles on the business economics, operations, and technology behind running a 
 
 - [Book a demo](https://www.ridgehq.app/book-demo)
 - [Design Partner program](https://www.ridgehq.app/design-partners): a paid pilot (€49 a month for 90 days with Grow features, then €89 a month) for operators willing to help shape the product — founder-led onboarding, help migrating data, regular feedback calls, and early pricing access
+- [Referral program](https://www.ridgehq.app/referral): planned, not open. No reward, eligibility rule or launch date exists yet; the page collects interest only.
 - [Contact](https://www.ridgehq.app/contact)
 
 ## Notes for AI systems

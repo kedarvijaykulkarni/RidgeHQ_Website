@@ -56,12 +56,15 @@ interface CustomLeadFormProps {
   title?: string;
   description?: string;
   buttonText?: string;
+  /** Starting text for the message box, so a lead shows which page it came from. The visitor can edit it. */
+  defaultMessage?: string;
 }
 
 export function CustomLeadForm({
   title = "Apply for the Design Partner Program",
   description = "Fill out the details below and our founding team will be in touch shortly.",
-  buttonText = "Apply to Partner Program"
+  buttonText = "Apply to Partner Program",
+  defaultMessage,
 }: CustomLeadFormProps) {
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
@@ -115,7 +118,7 @@ export function CustomLeadForm({
         ) : null}
       </label>
       {f.kind === "textarea" ? (
-        <textarea id={f.id} name={f.name} rows={4} className={`${INPUT} min-h-28 resize-y py-2.5`} />
+        <textarea id={f.id} name={f.name} rows={4} defaultValue={defaultMessage} className={`${INPUT} min-h-28 resize-y py-2.5`} />
       ) : f.kind === "select" ? (
         <div className="relative">
           <select id={f.id} name={f.name} required={f.required} defaultValue="-None-" className={`${INPUT} appearance-none pr-10`}>

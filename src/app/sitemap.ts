@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ['/contact', '2026-12-15'],
       ['/book-demo', '2026-12-19'],
       ['/design-partners', '2026-12-19'],
+      ['/referral', '2026-12-19'],
       ['/about', '2026-10-06'],
       ['/press', '2026-12-19'],
       ['/security', '2026-12-15'],
