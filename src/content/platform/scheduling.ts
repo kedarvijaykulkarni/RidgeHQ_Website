@@ -97,7 +97,7 @@ export const scheduling: PageContent = {
       step: "Re-plan with the Copilot",
       title: "\"Move the beginners to when the wind drops.\" Then you confirm.",
       accent: "Then you confirm.",
-      body: "The Copilot checks the forecast, the instructor and the boat, proposes the move, and waits. Confirm it and the planner above updates; undo it within an hour if plans change again.",
+      body: "The Copilot checks the forecast, the instructor and the boat, proposes the move, and waits. Confirm it and the plan updates; undo it within an hour if plans change again.",
       links: [
         {
           label: "What runs automatically",

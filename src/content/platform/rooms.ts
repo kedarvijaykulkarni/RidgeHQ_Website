@@ -77,7 +77,7 @@ export const rooms: PageContent = {
       step: "Ask about the rooms",
       title: "\"Anything free tonight?\" Read from the same calendar.",
       accent: "Read from the same calendar.",
-      body: "The Copilot reads room availability, which never changes data. Change the calendar above and ask again: the answer follows.",
+      body: "The Copilot reads room availability, which never changes data.",
       tone: "dark"
     },
     {

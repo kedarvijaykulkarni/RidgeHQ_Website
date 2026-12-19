@@ -60,6 +60,7 @@ export interface PageContent {
     title: string;
     accent?: string;
     lead: string;
+    tone?: "dark";
     chips?: string[];
     secondary?: LinkItem;
     photo?: PhotoItem;

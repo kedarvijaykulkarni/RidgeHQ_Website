@@ -212,16 +212,17 @@ export function DesignPage({
   children?: ReactNode;
 }) {
   const hero = visuals.hero ?? (c.hero.photo ? <Photo {...c.hero.photo} priority /> : null);
+  const dark = c.hero.tone === "dark";
   const flips = c.sections.map((s) => !s.cards && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
   return (
     <>
       <StructuredData data={webPageJsonLd({ path: c.path, name: c.meta.title, description: c.meta.description, ...(list ? { type: "CollectionPage" as const, items: list } : {}) })} />
       {jsonLd ? <StructuredData data={jsonLd} /> : null}
 
-      <section className="relative overflow-hidden pt-6 pb-14 md:pb-20">
-        <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+      <section data-theme={dark ? "dark" : undefined} className={`relative overflow-hidden pt-6 pb-14 md:pb-20 ${dark ? "bg-obsidian text-white" : ""}`}>
+        {dark ? null : <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />}
         <div
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/10 blur-3xl"
+          className={`pointer-events-none absolute -top-40 h-[520px] w-[520px] rounded-full ${dark ? "left-1/3 bg-accent-2/30 blur-[120px]" : "right-[-10%] bg-accent/10 blur-3xl"}`}
           aria-hidden="true"
         />
         <div className="container-rh relative">
@@ -249,7 +250,7 @@ export function DesignPage({
                 <Eyebrow>{c.hero.eyebrow}</Eyebrow>
               </div>
               <h1 className="mt-5 text-[36px] leading-[1.07] font-extrabold md:text-[48px]">
-                <Title text={c.hero.title} accent={c.hero.accent} className="text-gradient" />
+                <Title text={c.hero.title} accent={c.hero.accent} className={dark ? "text-white/60" : "text-gradient"} />
               </h1>
               <p className="mt-5 text-[17px] leading-7 text-ink-2">{c.hero.lead}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">

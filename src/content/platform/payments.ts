@@ -101,7 +101,7 @@ export const payments: PageContent = {
       id: "close-the-day-with",
       step: "04 — Daily close",
       title: "Close the day with a variance check, not a guess.",
-      body: "Takings by method come straight from the day's orders. Count the drawer, see the difference against expected cash, then close. Sales from the desk above already count here.",
+      body: "Takings by method come straight from the day's orders. Count the drawer, see the difference against expected cash, then close.",
       bullets: [
         "Cash, desk card and online payments kept apart",
         "Refunds and credit notes on the same sheet",

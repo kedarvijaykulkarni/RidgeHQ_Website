@@ -20,6 +20,7 @@ export const automate: PageContent = {
     eyebrow: "Platform · Automate",
     title: "The routine runs itself. You approve what matters.",
     lead: "Confirmations, reminders and the morning brief go out on their own. When the forecast or the plan changes, the Copilot proposes the fix, and changes like moving a session or refunding a booking wait for your confirm.",
+    tone: "dark",
     accent: "You approve what matters.",
     chips: [
       "Confirm on medium and high risk",

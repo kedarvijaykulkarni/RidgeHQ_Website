@@ -78,7 +78,7 @@ export const bookingsPos: PageContent = {
       id: "an-online-booking-is",
       step: "01 — Checkout",
       title: "An online booking is already on the plan.",
-      body: "The order arrives with its participants, answers and payment, marked Online, on the same Bookings list as your desk sales. Finish the checkout above and watch it appear here.",
+      body: "The order arrives with its participants, answers and payment, marked Online, on the same Bookings list as your desk sales.",
       bullets: [
         "Every order carries its origin: Online, POS or Partner",
         "Participants and their answers sit on the booking",
