@@ -82,7 +82,8 @@ describe("pinned Brain fact export", () => {
       .join("\n");
     // Annual price, AI allowance and overage figures.
     expect(text).not.toMatch(/890|\b600\b|2,000|€0\.0/);
-    expect(JSON.stringify([plans, planFeatureGroups, oneTimeServices])).not.toMatch(/SMS|multi-location|unlimited/i);
+    expect(JSON.stringify([plans, planFeatureGroups, oneTimeServices])).not.toMatch(/SMS|multi-location|unlimited|allowance/i);
+    expect(text.slice(text.indexOf("export const metadata"))).not.toMatch(/AI allowance/i);
   });
 
   it("keeps waivers as an approved website claim and QR signing out of it", () => {

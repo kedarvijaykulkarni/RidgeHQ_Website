@@ -43,7 +43,7 @@ const faqs: FAQ[] = [
   {
     question: "Which plans include the AI Copilot?",
     answer:
-      "Grow and Scale. Starter doesn't include the AI Copilot or connecting Claude and ChatGPT over MCP. Both plans have a monthly AI allowance, which we go through with you in the demo.",
+      "Grow and Scale. Starter doesn't include the AI Copilot or connecting Claude and ChatGPT over MCP. We go through how it works on your plan in the demo.",
   },
   {
     question: "Can I sign up without a demo?",
