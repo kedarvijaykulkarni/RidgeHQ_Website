@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { FAQAccordion } from "@/components/marketing/FAQAccordion";
@@ -57,24 +57,21 @@ export default function PressPage() {
         }}
       />
 
-      <Section className="pt-24 pb-12">
-        <Container className="max-w-3xl">
-          <PageBreadcrumbs trail={[{ label: "Press", href: "/press" }]} />
-          <div className="inline-flex items-center rounded-full border border-border bg-bg-elevated px-3 py-1 text-sm text-accent-2 font-medium mb-8 mt-6">
-            Press Kit
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-            RidgeHQ press &amp; media resources
-          </h1>
-          <p className="text-xl text-ink-secondary leading-relaxed">
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Press", href: "/press" }]} />}
+        eyebrow="Press Kit"
+        title="RidgeHQ press & media resources"
+        lead={
+          <p>
             Boilerplate copy, a fact sheet, founder background, and brand assets for
             journalists and partners writing about RidgeHQ.
           </p>
-        </Container>
-      </Section>
+        }
+      />
 
-      <Section className="bg-bg-elevated/30">
-        <Container className="max-w-3xl space-y-12">
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh">
+          <div className="max-w-3xl space-y-12">
           <div>
             <h2 className="text-2xl font-bold text-ink mb-4">Boilerplate</h2>
             <p className="text-sm uppercase tracking-widest text-ink-tertiary mb-2">Short</p>
@@ -154,7 +151,7 @@ export default function PressPage() {
               (capital R and H). Please don&apos;t alter the logo&apos;s colors or
               proportions.
             </p>
-            <div className="flex flex-wrap items-center gap-6 bg-bg-elevated/50 border border-border rounded-xl p-6">
+            <div className="flex flex-wrap items-center gap-6 bg-bg border border-border rounded-xl p-6">
               <Image
                 src="/images/logo/ridgehq-logo-512x512.png"
                 alt="RidgeHQ logo"
@@ -214,17 +211,20 @@ export default function PressPage() {
               .
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+        </div>
+      </section>
 
-      <Section>
-        <Container className="max-w-3xl">
-          <h2 className="text-2xl font-bold text-ink mb-8 text-center">
+      <section className="py-16 md:py-24">
+        <div className="container-rh">
+          <div className="max-w-3xl">
+          <h2 className="text-2xl font-bold text-ink mb-8">
             Frequently asked questions
           </h2>
           <FAQAccordion items={pressFaqs} />
-        </Container>
-      </Section>
+        </div>
+        </div>
+      </section>
     </div>
   );
 }

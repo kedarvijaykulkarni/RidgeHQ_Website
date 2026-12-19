@@ -1,5 +1,3 @@
-import { Container, Section } from "@/components/ui/Layout";
-import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 
@@ -11,23 +9,26 @@ export const metadata = {
 
 export default function ThankYouPage() {
   return (
-    <Section className="min-h-[70vh] flex items-center">
-      <Container>
-        <div className="max-w-xl mx-auto text-center space-y-6 glass-card p-12">
-          <div className="w-16 h-16 bg-accent/20 rounded-full mx-auto flex items-center justify-center mb-6">
-            <CheckCircle2 className="w-8 h-8 text-accent" />
+    <section className="relative flex min-h-[70vh] items-center py-16">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="grid-texture absolute inset-0" />
+      </div>
+      <div className="container-rh relative">
+        <div className="card mx-auto max-w-xl p-8 text-center shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-12">
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent/15">
+            <CheckCircle2 className="h-8 w-8 text-accent" aria-hidden />
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Request Received</h1>
-          <p className="text-lg text-ink-secondary">
+          <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">Request Received</h1>
+          <p className="mt-4 text-lg text-ink-2">
             Thank you for reaching out to RidgeHQ. A member of our founding team will review your details and get back to you shortly.
           </p>
-          <div className="pt-6">
-            <Button variant="outline" asChild>
-              <Link href="/">Return to Homepage</Link>
-            </Button>
+          <div className="pt-8">
+            <Link href="/" className="btn-ghost tap">
+              Return to Homepage
+            </Link>
           </div>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

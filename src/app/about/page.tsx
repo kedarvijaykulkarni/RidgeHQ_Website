@@ -1,7 +1,6 @@
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CTASection } from "@/components/marketing/CTASection";
-import { Button } from "@/components/ui/Button";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { verticals } from "@/lib/config/verticals";
 import Link from "next/link";
@@ -18,35 +17,34 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col w-full">
       {/* Section 1 — About Hero */}
-      <Section className="relative overflow-hidden pt-24 pb-20">
-        <div className="absolute inset-0 bg-[var(--accent-soft)] pointer-events-none"></div>
-        <Container className="relative z-10 text-center max-w-4xl">
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "About", href: "/about" }]} />
-          <div className="inline-flex items-center rounded-full border border-border bg-bg-elevated px-3 py-1 text-sm text-accent-2 font-medium mb-8">
-            About RidgeHQ
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-8">
-            We&apos;re building the operating system behind activity businesses.
-          </h1>
-          <p className="text-xl text-ink-secondary mb-10 max-w-2xl mx-auto leading-relaxed">
-            Running an activity business involves complex operations connecting bookings, sessions, customers, staff, guides, equipment, rentals, locations, trips, accommodation, payments, and changing conditions. 
-            <br/><br/>
-            These workflows are deeply connected, but often fragmented across different software and manual systems. RidgeHQ exists to connect that operational day.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href="/platform">Explore the Platform</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link href="/contact">Talk to Us</Link>
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "About", href: "/about" }]} />}
+        eyebrow="About RidgeHQ"
+        title={"We're building the operating system behind activity businesses."}
+        lead={
+          <>
+            <p>
+              Running an activity business involves complex operations connecting bookings, sessions, customers, staff, guides, equipment, rentals, locations, trips, accommodation, payments, and changing conditions.
+            </p>
+            <p className="mt-4">
+              These workflows are deeply connected, but often fragmented across different software and manual systems. RidgeHQ exists to connect that operational day.
+            </p>
+          </>
+        }
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/platform" className="btn-cta tap">
+            Explore the Platform
+          </Link>
+          <Link href="/contact" className="btn-ghost tap">
+            Talk to Us
+          </Link>
+        </div>
+      </PageHero>
 
       {/* Section 2 — Why RidgeHQ Exists */}
-      <Section className="bg-bg-elevated/30">
-        <Container>
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-3xl md:text-4xl font-bold">The activity is the visible part. Operations make it possible.</h2>
             <div className="text-lg text-ink-secondary leading-relaxed text-left space-y-4">
@@ -71,19 +69,19 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Section 3 — Vision + Mission */}
-      <Section>
-        <Container>
+      <section className="py-16 md:py-24">
+        <div className="container-rh">
           <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto relative">
             {/* Visual connector line (hidden on mobile) */}
             <div className="hidden lg:block absolute top-1/2 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/50 to-transparent -z-10"></div>
             
-            <div className="glass-card glass-card-hover p-10 border-t-4 border-t-accent-2 relative overflow-hidden">
+            <div className="card p-10 border-t-4 border-t-accent-2 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Navigation className="w-24 h-24 text-accent-2" />
+                <Navigation className="w-24 h-24 text-accent-2" aria-hidden />
               </div>
               <h3 className="text-sm font-bold tracking-widest uppercase text-accent-2 mb-4">Our Vision</h3>
               <p className="text-2xl font-bold text-ink mb-6 leading-tight">
@@ -94,9 +92,9 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="glass-card glass-card-hover p-10 border-t-4 border-t-accent relative overflow-hidden">
+            <div className="card p-10 border-t-4 border-t-accent relative overflow-hidden">
               <div className="absolute top-0 right-0 p-8 opacity-10">
-                <Target className="w-24 h-24 text-accent" />
+                <Target className="w-24 h-24 text-accent" aria-hidden />
               </div>
               <h3 className="text-sm font-bold tracking-widest uppercase text-accent mb-4">Our Mission</h3>
               <p className="text-2xl font-bold text-ink mb-6 leading-tight">
@@ -107,12 +105,12 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Section 4 — How we think about building RidgeHQ */}
-      <Section className="bg-bg-elevated/30">
-        <Container>
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh">
           <div className="max-w-3xl mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">How we think about building RidgeHQ</h2>
             <p className="text-lg text-ink-secondary">
@@ -121,47 +119,47 @@ export default function AboutPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-4">Operator value first.</h3>
               <p className="text-ink-secondary">
                 Every capability should solve an operational problem worth more than the cost and complexity it introduces. We would rather solve an important operational problem deeply than add another feature simply to make a longer checklist.
               </p>
             </div>
             
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-4">Time is a real cost.</h3>
               <p className="text-ink-secondary">
                 Operators often become the human bridge between booking systems, calendars, spreadsheets, messages, staff, equipment, and payments. RidgeHQ should reduce unnecessary coordination and allow people to spend more time on customers, teams and the actual activity.
               </p>
             </div>
 
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-4">Earn retention. Don&rsquo;t engineer lock-in.</h3>
               <p className="text-ink-secondary">
                 We want businesses to keep RidgeHQ because it continues earning its place in the operation — not because leaving has been made intentionally difficult. We focus on usefulness, reliability, data clarity, and constant improvement over time.
               </p>
             </div>
 
-            <div className="glass-card glass-card-hover p-8">
+            <div className="card p-8">
               <h3 className="text-xl font-bold mb-4">Economics should work for both sides.</h3>
               <p className="text-ink-secondary">
                 RidgeHQ should operate on a commercial model where the operator can clearly understand what the platform costs and what value it provides. We favor predictable subscription economics and currently charge 0% platform commission on direct bookings.
               </p>
             </div>
 
-            <div className="glass-card glass-card-hover p-8 md:col-span-2 lg:col-span-1">
+            <div className="card p-8 md:col-span-2 lg:col-span-1">
               <h3 className="text-xl font-bold mb-4">Trust before automation.</h3>
               <p className="text-ink-secondary">
                 We believe AI belongs inside operational workflows only where context is understood, permissions apply, risky actions require confirmation, and actions are accountable. We don&apos;t claim full autonomy or zero-error decisions.
               </p>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Section 5 — Built for the Activity Economy */}
-      <Section>
-        <Container>
+      <section className="py-16 md:py-24">
+        <div className="container-rh">
           <div className="max-w-3xl mb-12">
             <h2 className="text-3xl font-bold mb-4">Different activities. The same operational challenge.</h2>
             <p className="text-lg text-ink-secondary">
@@ -170,19 +168,19 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {verticals.map((v) => (
-              <div key={v.id} className="p-4 border border-border rounded-xl bg-bg-elevated/50 flex items-center gap-3">
+              <div key={v.id} className="p-4 border border-border rounded-xl bg-bg flex items-center gap-3">
                 <div className="w-2 h-2 rounded-full bg-[var(--accent)]/50"></div>
                 <span className="font-medium text-ink-secondary text-sm">{v.name}</span>
               </div>
             ))}
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Section 6 — Early-Stage Honesty */}
-      <Section className="bg-bg-elevated/50">
-        <Container>
-          <div className="max-w-4xl mx-auto glass-card p-10 md:p-16 border-t-4 border-t-[var(--accent)]">
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh">
+          <div className="max-w-4xl mx-auto card p-10 md:p-16 border-t-4 border-t-[var(--accent)]">
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold mb-6">Built closely with operators.</h2>
               <p className="text-lg text-ink-secondary leading-relaxed max-w-2xl mx-auto">
@@ -204,8 +202,8 @@ export default function AboutPage() {
               buttonText="Apply to Partner Program"
             />
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Section 7 — Conversion */}
       <CTASection 

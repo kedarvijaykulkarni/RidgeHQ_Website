@@ -1,4 +1,4 @@
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { pageSeo } from "@/lib/config/seo";
 
@@ -124,23 +124,27 @@ const sections: { heading: string; body: string[] }[] = [
 
 export default function TermsPage() {
   return (
-    <Section className="min-h-[70vh]">
-      <Container>
-        <div className="max-w-3xl mx-auto space-y-8">
-          <PageBreadcrumbs trail={[{ label: "Terms of Service", href: "/terms" }]} />
-          <h1 className="text-4xl font-bold">Terms of Service</h1>
-          <p className="mt-2 text-sm text-ink-secondary">Last updated: July 2026</p>
-          <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-warning">
-            These terms are written to reflect RidgeHQ&apos;s actual subscription plans and business
+    <div className="flex min-h-[70vh] w-full flex-col">
+      <PageHero
+        size="md"
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Terms of Service", href: "/terms" }]} />}
+        title="Terms of Service"
+      >
+        <p className="mt-4 text-sm text-ink-2">Last updated: July 2026</p>
+        <p className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-warning">
+          These terms are written to reflect RidgeHQ&apos;s actual subscription plans and business
             model during our design partner and early access phase. They should still be reviewed by
             qualified legal counsel before general availability.
-          </p>
-          
-          <div className="mt-8 flex flex-col gap-8 text-ink-secondary">
+        </p>
+      </PageHero>
+
+      <section className="border-t border-line pb-16 pt-12 md:pb-24">
+        <div className="container-rh">
+          <div className="flex max-w-3xl flex-col gap-10 text-ink-2">
             {sections.map((section) => (
               <div key={section.heading}>
-                <h2 className="text-2xl font-bold text-ink mb-4">{section.heading}</h2>
-                <div className="flex flex-col gap-4 text-ink-secondary">
+                <h2 className="text-2xl font-bold text-ink">{section.heading}</h2>
+                <div className="mt-4 flex flex-col gap-4 leading-relaxed">
                   {section.body.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
@@ -149,7 +153,7 @@ export default function TermsPage() {
             ))}
           </div>
         </div>
-      </Container>
-    </Section>
+      </section>
+    </div>
   );
 }
