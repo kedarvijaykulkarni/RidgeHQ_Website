@@ -1,9 +1,6 @@
-import { Container, Section } from "@/components/ui/Layout";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { marketingConfig } from "@/lib/config/marketing";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { pageSeo } from "@/lib/config/seo";
@@ -19,78 +16,94 @@ export const metadata = {
 export default function PricingPage() {
   const isPilot = marketingConfig.pricingMode === 'pilot';
 
-  return (
-    <Section className="min-h-[80vh]">
-      <StructuredData data={softwareOfferJsonLd()} />
-      <Container>
-        <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Pricing", href: "/pricing" }]} />
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-6">
-          <Badge variant="secondary">Predictable Pricing</Badge>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            Transparent subscription. Zero direct booking fees.
-          </h1>
-          <p className="text-lg text-ink-secondary">
-            We charge {marketingConfig.commissionRateDirectBookings} platform commission on your direct website bookings. You only pay your standard payment gateway fees (like Stripe) and our predictable monthly subscription.
-          </p>
-        </div>
+  const plan = isPilot ? "Founding Operator Pilot" : "Standard Plan";
 
-        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
-          <div className="glass-card p-8 md:p-12 order-2 md:order-1">
-            <h3 className="text-2xl font-bold mb-4">
-              {isPilot ? "Founding Operator Pilot" : "Standard Plan"}
-            </h3>
-            <div className="space-y-4 mb-8 text-ink-secondary">
-              <p>
-                {isPilot 
-                  ? "We are currently accepting a limited number of operators into our private paid pilot program."
-                  : "Everything you need to run your daily operations from one connected platform."
-                }
-              </p>
-              <ul className="space-y-3">
-                <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-accent shrink-0" /> Full access to the Activity Business OS</li>
-                <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-accent shrink-0" /> {marketingConfig.commissionRateDirectBookings} platform commission on direct bookings</li>
-                <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-accent shrink-0" /> Integrated AI Copilot</li>
-                <li className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-accent shrink-0" /> Direct founder onboarding and support</li>
-              </ul>
-              <p className="text-sm text-ink-secondary">
-                Want to run RidgeHQ from Claude, ChatGPT, or Claude Code too? See{" "}
-                <Link href="/docs" className="link-inline">
-                  how to connect an AI assistant
-                </Link>
-                .
-              </p>
-            </div>
-            {isPilot ? (
-              <Button size="lg" className="w-full" asChild>
-                <Link href="/book-demo">Request Pilot Pricing</Link>
-              </Button>
-            ) : (
-              <Button size="lg" className="w-full" asChild>
-                <Link href="/book-demo">Get Started</Link>
-              </Button>
-            )}
-          </div>
-          
-          <div className="order-1 md:order-2 space-y-6 px-4">
-            <h2 className="text-2xl font-bold">Why we do this</h2>
-            <p className="text-ink-secondary leading-relaxed">
-              Many platforms promise low monthly fees but take 1.5% to 3% of your gross revenue for every online booking. When your business scales, your software cost skyrockets. 
+  return (
+    <div className="flex w-full flex-col">
+      <StructuredData data={softwareOfferJsonLd()} />
+      <section className="relative pb-10 pt-10 md:pb-14 md:pt-16" aria-labelledby="pricing-h1">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="grid-texture absolute inset-0" />
+        </div>
+        <div className="container-rh relative">
+          <PageBreadcrumbs className="mb-6" trail={[{ label: "Pricing", href: "/pricing" }]} />
+          <div className="max-w-[760px]">
+            <span className="eyebrow">
+              <span className="h-1.5 w-1.5 rounded-full bg-cta" aria-hidden="true" />
+              Predictable Pricing
+            </span>
+            <h1 id="pricing-h1" className="mt-5 text-[38px] font-extrabold leading-[1.05] md:text-[56px] md:leading-[1.04]">
+              Transparent subscription. Zero direct booking fees.
+            </h1>
+            <p className="mt-5 text-[17px] leading-7 text-ink-2">
+              We charge {marketingConfig.commissionRateDirectBookings} platform commission on your direct website bookings. You only pay your standard payment gateway fees (like Stripe) and our predictable monthly subscription.
             </p>
-            <p className="text-ink-secondary leading-relaxed">
+          </div>
+        </div>
+      </section>
+
+      <section className="pb-16 md:pb-24" aria-labelledby="plan-title">
+        <div className="container-rh grid items-start gap-10 lg:grid-cols-12 [&>*]:min-w-0">
+          <article className="card p-6 ring-2 ring-accent shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-8 lg:col-span-7">
+            <h2 id="plan-title" className="text-2xl font-bold">
+              {plan}
+            </h2>
+            <p className="mt-3 text-ink-2">
+              {isPilot
+                ? "We are currently accepting a limited number of operators into our private paid pilot program."
+                : "Everything you need to run your daily operations from one connected platform."}
+            </p>
+            <ul className="mt-6 space-y-3 text-[15px]">
+              {[
+                "Full access to the Activity Business OS",
+                `${marketingConfig.commissionRateDirectBookings} platform commission on direct bookings`,
+                "Integrated AI Copilot",
+                "Direct founder onboarding and support",
+              ].map((t) => (
+                <li key={t} className="flex gap-3">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-ink-2">
+              Want to run RidgeHQ from Claude, ChatGPT, or Claude Code too? See{" "}
+              <Link href="/docs" className="link-inline">
+                how to connect an AI assistant
+              </Link>
+              .
+            </p>
+            <Link href="/book-demo" className="btn-cta tap mt-8 w-full">
+              {isPilot ? "Request Pilot Pricing" : "Get Started"}
+            </Link>
+          </article>
+
+          <div className="lg:col-span-5 lg:pt-4">
+            <h2 className="section-title">Why we do this</h2>
+            <p className="mt-4 leading-relaxed text-ink-2">
+              Many platforms promise low monthly fees but take 1.5% to 3% of your gross revenue for every online booking. When your business scales, your software cost skyrockets.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-2">
               We believe you shouldn&rsquo;t be penalized for your own marketing success. RidgeHQ connects your operations with a predictable SaaS subscription, leaving your revenue margins intact.
             </p>
           </div>
         </div>
+      </section>
 
-        <div className="mt-24 max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-center mb-8">Pricing Enquiry</h2>
-          <CustomLeadForm 
-            title="Pricing Enquiry"
-            description="Get a tailored quote based on your operational volume."
-            buttonText="Request Pricing"
-          />
+      <section className="bg-soft py-16 md:py-24" aria-labelledby="enquiry-title">
+        <div className="container-rh">
+          <h2 id="enquiry-title" className="section-title text-center">
+            Pricing Enquiry
+          </h2>
+          <div className="mt-10">
+            <CustomLeadForm
+              title="Pricing Enquiry"
+              description="Get a tailored quote based on your operational volume."
+              buttonText="Request Pricing"
+            />
+          </div>
         </div>
-      </Container>
-    </Section>
+      </section>
+    </div>
   );
 }
