@@ -29,8 +29,11 @@ export interface ComparisonVendor {
   sources: { title: string; url: string }[];
   /** /solutions pages that link to this comparison. */
   relevantVerticalSlugs: string[];
-  /** The vendor's published percentage fee, used as the calculator's starting value. */
-  percentFee?: number;
+  /**
+   * The vendor's published pay-as-you-go percentage, used as the calculator's
+   * starting value, and the other published options it leaves out.
+   */
+  percentFee?: { rate: number; otherOptions: string };
 }
 
 export interface Comparison {
@@ -310,7 +313,7 @@ export const comparisons: Comparison[] = [
       name: "Viking Bookings",
       checkedOn: "2026-12-19",
       relevantVerticalSlugs: ["kitesurf-schools", "surf-schools", "windsurf-schools"],
-      percentFee: 3,
+      percentFee: { rate: 3, otherOptions: "the 2.25% option paid upfront for the year, or the €4,900 fixed yearly price" },
       sources: [
         { title: "Pricing", url: "https://www.vikingbookings.com/plans" },
         { title: "Watersports Booking & Management Software", url: "https://vikingbookings.com/" },
@@ -345,7 +348,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Wind and spots",
-        category: "Weather and course updates, and guests can reschedule themselves after a weather cancellation.",
+        category: "Lists tides by activity and product, and weather updates. Guests can reschedule themselves after a weather cancellation.",
         ridgehq: "Wind, swell and tide for each spot, with your own limits per activity.",
       },
       {

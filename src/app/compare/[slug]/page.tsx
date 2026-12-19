@@ -69,12 +69,13 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
                 Price it on your numbers
               </h2>
               <p className="section-lead mt-4">
-                The fee starts at {vendor.percentFee}%, the rate {vendor.name} publishes for its pay-as-you-go option. With low
-                bookings a percentage can be the cheaper choice, and the result will say so. Setup fees aren&rsquo;t included.
+                The fee is set to {vendor.percentFee.rate}%, the rate {vendor.name} publishes for paying on recorded revenue. It
+                doesn&rsquo;t cover {vendor.percentFee.otherOptions}, or any setup fee. With low bookings a percentage can be the
+                cheaper choice, and the result will say so.
               </p>
             </div>
             <div className="lg:col-span-7">
-              <CommissionCalculator defaultFee={vendor.percentFee} />
+              <CommissionCalculator defaultFee={vendor.percentFee.rate} />
             </div>
           </div>
         </section>
