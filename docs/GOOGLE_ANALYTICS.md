@@ -75,6 +75,21 @@ In **Admin → Data streams → (web stream) → Enhanced measurement**:
 
 To report on the click params, register under **Admin → Custom definitions → Custom dimensions** (event scope): `ui_location`, `ui_element`, `outbound`. `link_text` and `link_url` are built-in dimensions and need nothing.
 
+## Core Web Vitals (`LCP`, `CLS`, `INP`)
+
+`WebVitalsReporter` (mounted in `src/app/layout.tsx`) uses Next's `useReportWebVitals` and sends one GA4 event per metric report, named `LCP`, `CLS` or `INP`, following Google's web-vitals recipe:
+
+| Param | Meaning |
+|---|---|
+| `value` | integer delta (CLS ×1000), so GA sums are meaningful |
+| `metric_value` | the metric's current value (ms; CLS unitless) |
+| `metric_delta` | change since the last report for this page view |
+| `metric_id` | groups the reports of one page view |
+| `metric_rating` | `good` / `needs-improvement` / `poor` |
+| `page_template` | `home`, `solution`, `platform`, `product`, `blog`, their `-index` pages, or `other` |
+
+Register `metric_value`, `metric_rating` and `page_template` as event-scoped custom dimensions (and `metric_value` as a custom metric if you want p75 in Explorations) to read per-template p75 values. The migration plan uses these for a pre-release baseline and its INP regression rule (p75 > 200 ms, or > 50 ms worse than baseline).
+
 ## Video tracking (YouTube embeds)
 
 `src/components/marketing/YouTubeEmbed.tsx` (the home page's Copilot demo) sends GA4's standard video events itself, via the YouTube IFrame API, which attaches to the lazy-loaded embed when it scrolls into view:
