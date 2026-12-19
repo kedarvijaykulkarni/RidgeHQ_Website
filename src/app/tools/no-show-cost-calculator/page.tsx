@@ -16,6 +16,7 @@ export default function NoShowCostCalculatorPage() {
       title="No-Show Cost Calculator"
       intro="A booking that no-shows still held a seat, a slot, an instructor, or a boat spot that someone else could have taken. Enter your own numbers below to see what that adds up to over a year."
       calculator={<NoShowCostCalculator />}
+      whyHeading="Why this happens"
       whyBody={
         <>
           <p>
