@@ -108,7 +108,7 @@ export function HomePlanner() {
       now={10.67}
       calendars={calendars}
       conditions="0.9 m · 11 kn NE · high tide 14:22"
-      tide={(h) => (tide(h) - 0.4) / 1.2}
+      tidePeak={14.37}
     />
   );
 }

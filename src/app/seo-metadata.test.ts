@@ -5,7 +5,7 @@ import { verticals } from "@/lib/config/verticals";
 import { comparisons } from "@/lib/config/comparisons";
 import { tools } from "@/lib/config/tools";
 import { products } from "@/lib/config/products";
-import { platformCapabilities } from "@/lib/config/platform";
+import { platformPages, platformSlug } from "@/content/platform";
 import { useCases } from "@/lib/config/use-cases";
 import { generateMetadata as solutionMetadata } from "./solutions/[slug]/page";
 import { generateMetadata as compareMetadata } from "./compare/[slug]/page";
@@ -100,7 +100,7 @@ describe("site-wide search metadata", () => {
     }
     const dynamic: [string, { slug: string }[]][] = [
       ["products", products],
-      ["platform", platformCapabilities],
+      ["platform", platformPages.map((p) => ({ slug: platformSlug(p) }))],
       ["use-cases", useCases],
     ];
     for (const [dir, items] of dynamic) {

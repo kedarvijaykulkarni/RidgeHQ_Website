@@ -41,8 +41,8 @@ export interface EventPlannerProps {
   calendars: PlannerCalendar[];
   /** Conditions summary in the toolbar. */
   conditions?: string;
-  /** Height (0 to 1) of the tide curve at an hour; leave out for land activities. */
-  tide?: (hour: number) => number;
+  /** Hour of high tide, for the tide curve; leave out for land activities. */
+  tidePeak?: number;
   startHour?: number;
   hours?: number;
 }
@@ -58,7 +58,7 @@ export function EventPlanner({
   now,
   calendars,
   conditions,
-  tide,
+  tidePeak,
   startHour = 8,
   hours = 13,
 }: EventPlannerProps) {
@@ -77,7 +77,8 @@ export function EventPlanner({
     .sort((a, b) => a.s.from - b.s.from);
   const picked = calendars.flatMap((cal) => cal.sessions.map((s) => ({ s, cal }))).find(({ s }) => s.id === open);
   const pct = (h: number) => `${((h - startHour) / hours) * 100}%`;
-  const tidePath = tide
+  const tide = (h: number) => 0.5 + 0.5 * Math.cos((2 * Math.PI * (h - (tidePeak ?? 0))) / 13.14);
+  const tidePath = tidePeak !== undefined
     ? Array.from({ length: hours * 4 + 1 }, (_, i) => `${i ? "L" : "M"}${(i * 2.5).toFixed(1)} ${(15 - tide(startHour + i / 4) * 13).toFixed(1)}`).join("")
     : null;
 

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { verticals } from '@/lib/config/verticals'
 import { products } from '@/lib/config/products'
-import { platformCapabilities } from '@/lib/config/platform'
+import { platformPages } from '@/content/platform'
 import { visibleBlogPosts } from '@/lib/config/blog'
 import { useCases } from '@/lib/config/use-cases'
 import { comparisons } from '@/lib/config/comparisons'
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = (
     [
       ['', '2026-12-19'],
-      ['/platform', '2026-12-15'],
+      ['/platform', '2026-12-20'],
       ['/products', '2026-10-06'],
       ['/ai-copilot', '2026-12-15'],
       ['/ai', '2026-12-19'],
@@ -99,9 +99,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  const platformRoutes = platformCapabilities.map((c) => ({
-    url: `${baseUrl}/platform/${c.slug}`,
-    lastModified: c.lastUpdated,
+  const platformRoutes = platformPages.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }))
