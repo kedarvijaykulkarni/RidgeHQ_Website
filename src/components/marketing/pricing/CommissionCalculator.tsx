@@ -12,8 +12,8 @@ const SLIDERS = [
   { key: "fee", label: "Fee charged by a commission platform (%)", min: 1, max: 25, step: 0.5 },
 ] as const;
 
-export function CommissionCalculator() {
-  const [values, setValues] = React.useState({ bookings: 320, value: 50, fee: 6 });
+export function CommissionCalculator({ defaultFee = 6 }: { defaultFee?: number }) {
+  const [values, setValues] = React.useState({ bookings: 320, value: 50, fee: defaultFee });
   const [planId, setPlanId] = React.useState<PlanId>("grow");
   const tracked = React.useRef(false);
 

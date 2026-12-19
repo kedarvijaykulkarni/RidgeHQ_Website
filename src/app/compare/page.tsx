@@ -10,7 +10,7 @@ export const metadata = {
   ...pageSeo("/compare"),
   title: "Compare RidgeHQ to Your Current Tools",
   description:
-    "Honest, category-level comparisons between RidgeHQ and how activity businesses run today, with strengths and limitations stated on both sides.",
+    "Compare RidgeHQ with Dive Shop 360, Sailia, Viking Bookings, commission-based platforms and spreadsheets, with strengths and limits on both sides.",
 };
 
 export default function ComparePage() {
@@ -21,16 +21,16 @@ export default function ComparePage() {
         title="How RidgeHQ compares"
         lead={
           <p>
-            Comparisons by category — how a typical commission-based booking platform or a
-            spreadsheet-and-chat setup works, versus RidgeHQ — with honest strengths and limitations
-            on both sides, not a one-sided pitch.
+            RidgeHQ next to three named products, and next to the two common ways of working: a
+            commission-based booking platform, or spreadsheets and chat. Each page says where the
+            alternative is the better choice.
           </p>
         }
       />
 
       <section className="pb-16 md:pb-24">
         <ul className="container-rh grid gap-4 md:grid-cols-2">
-          {comparisons.map((c) => (
+          {[...comparisons.filter((c) => c.vendor), ...comparisons.filter((c) => !c.vendor)].map((c) => (
             <li key={c.slug}>
               <Link href={`/compare/${c.slug}`} className="card group flex h-full flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lg md:p-8">
                 <h2 className="text-xl font-bold text-ink transition-colors group-hover:text-accent">{c.title}</h2>
@@ -53,9 +53,9 @@ export default function ComparePage() {
           <p className="mt-4 text-lg leading-relaxed text-ink-2">
             Most activity businesses are choosing between three ways of working: a booking platform
             that takes a commission on each sale, a set of general tools held together by spreadsheets
-            and chat, or one operational system. Each has real strengths. These pages compare by
-            category rather than by naming vendors, and they list where the alternative is genuinely
-            the better choice.
+            and chat, or one operational system. Each has real strengths. Start with
+            the way of working that looks most like yours. If you already have a product in mind, its
+            page uses only what that company publishes, with the sources and the date we read them.
           </p>
           <div className="card mt-8 p-6 md:p-8">
             <h3 className="text-xl font-bold text-ink">Questions worth answering before you switch</h3>
@@ -78,9 +78,9 @@ export default function ComparePage() {
 
 const compareFaqs = [
   {
-    question: "Why don't you name specific competitors?",
+    question: "Where do the facts about other products come from?",
     answer:
-      "Because the useful decision is usually between ways of working — commission-based booking, spreadsheets and chat, or one operational system — rather than between brands, and category comparisons stay accurate as individual products change.",
+      "From each company's own public pages. Every named comparison lists those pages and the date we read them, and says so when a page doesn't mention something. If you spot anything out of date, tell us and we'll correct it.",
   },
   {
     question: "Is RidgeHQ always the better choice?",

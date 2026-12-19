@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ['/tools/capacity-utilization-calculator', '2026-12-15'],
       ['/tools/spreadsheet-readiness-assessment', '2026-10-05'],
       ['/use-cases', '2026-12-15'],
-      ['/compare', '2026-12-15'],
+      ['/compare', '2026-12-19'],
       ['/integrations', '2026-12-15'],
       ['/pricing', '2026-12-19'],
       ['/solutions', '2026-10-06'],

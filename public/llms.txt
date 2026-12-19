@@ -65,10 +65,13 @@ RidgeHQ is built for 12 activity-business verticals — dive centers, surf schoo
 
 ## Comparisons
 
-RidgeHQ does not name specific competitors on the site — comparisons are by category, with honest strengths and limitations on both sides:
+Two comparisons by category and three with named products, with strengths and limitations on both sides. Facts about a named product come from its own public pages, listed on each page with the date they were read:
 
 - [RidgeHQ vs. Commission-Based Booking Platforms](https://www.ridgehq.app/compare/commission-based-booking-platforms)
 - [RidgeHQ vs. Spreadsheets, WhatsApp, and Paper](https://www.ridgehq.app/compare/spreadsheets-and-manual-tools)
+- [RidgeHQ vs. Dive Shop 360](https://www.ridgehq.app/compare/dive-shop-360): retail-first point of sale against day-first scheduling, with dated sources
+- [RidgeHQ vs. Sailia](https://www.ridgehq.app/compare/sailia): percentage pricing against a flat plan, memberships and integrations, with dated sources
+- [RidgeHQ vs. Viking Bookings](https://www.ridgehq.app/compare/viking-bookings): lesson scheduling and pricing for kite and surf schools, with dated sources
 
 ## Operational problems (use cases)
 

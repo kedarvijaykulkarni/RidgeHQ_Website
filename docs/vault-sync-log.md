@@ -361,3 +361,13 @@ QR-linked signing gets one roadmap section per post, linking to the canonical wa
 - The registry scope of `pricing.monthly-plans` still says "held until the operator pricing calls are done". It needs updating in RidgeHQAPP.
 - Customer card payments through Stripe are on hold (#249), and `feature.direct-card-payments` is restricted. The site still presents Stripe as live on `/integrations`, `/platform/payments`, the general FAQ, `llms.txt` and the sailing payments post. Not changed here; the new pricing copy names no provider.
 - The blog post `flat-pricing-0-commission-direct-bookings-dive-centers` mentions multi-location management in the Scale tier.
+
+## 2026-12-19 — Named competitor pages (redesign Wave 6b, owner decision D1)
+
+**Owner approval (2026-12-19):** `/compare/dive-shop-360`, `/compare/sailia` and `/compare/viking-bookings`. This replaces the "never name a competitor" rule of 2026-09-12 for these three only; any other name needs a new decision.
+
+**Sources:** each vendor's own public pages, read 2026-12-19 and listed on the page. Nothing comes from review sites or rivals.
+
+**Vault notes found out of date (`competitors.md`):** Sailia is listed there "from £250/month"; its pricing page now says 5% of bookings under £100k a year and 3.5% to £300k, with no monthly fee or minimum. Dive Shop 360 shows Startup at $149 a month (its homepage shows $199 beside it) and advertises AI-powered replies to customers. Viking Bookings charges 3% of recorded revenue, 2.25% of estimated annual revenue paid upfront, or €4,900 per location a year, plus a €380 setup fee.
+
+**Re-check:** the vendor pages change. Re-read the sources and move `checkedOn` at least every three months (next: 2027-03-19).
