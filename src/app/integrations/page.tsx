@@ -1,4 +1,3 @@
-import { Container, Section } from "@/components/ui/Layout";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { IntegrationCard } from "@/components/marketing/IntegrationCard";
 import { integrations } from "@/lib/config/integrations";
@@ -68,55 +67,64 @@ export default function IntegrationsPage() {
   const roadmap = integrations.filter((i) => i.state !== "implemented");
 
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Integrations", href: "/integrations" }]} />
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">Connected to your ecosystem.</h1>
-            <p className="text-xl text-ink-secondary">
+    <div className="flex w-full flex-col">
+      <section className="relative pb-12 pt-10 md:pb-16 md:pt-16" aria-labelledby="int-h1">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="grid-texture absolute inset-0" />
+        </div>
+        <div className="container-rh relative">
+          <PageBreadcrumbs className="mb-6" trail={[{ label: "Integrations", href: "/integrations" }]} />
+          <div className="max-w-[820px]">
+            <h1 id="int-h1" className="text-[38px] font-extrabold leading-[1.05] md:text-[56px] md:leading-[1.04]">
+              Connected to your ecosystem.
+            </h1>
+            <p className="mt-5 text-[17px] leading-7 text-ink-2 md:text-lg">
               RidgeHQ is the operational core; integrations bring payments, your website, conditions, email,
               calendars, and AI into it. Below is what connects today, what is partly available, and what is
               still on the roadmap &mdash; labelled honestly.
             </p>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <Section className="pt-0">
-        <Container>
-          <div className="space-y-16">
-            <div>
-              <h2 className="text-2xl font-bold mb-8">Available today</h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {implemented.map((int) => (
-                  <IntegrationCard key={int.id} integration={int} />
-                ))}
-              </div>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-10">
-              {groups.map((g) => (
-                <div key={g.heading} className="space-y-3">
-                  <h2 className="text-2xl font-bold">{g.heading}</h2>
-                  <p className="text-ink-secondary leading-relaxed">{g.body}</p>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold mb-8">Partly available and on the roadmap</h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                {roadmap.map((int) => (
-                  <IntegrationCard key={int.id} integration={int} />
-                ))}
-              </div>
-            </div>
+      <section className="pb-16 md:pb-24" aria-labelledby="today-title">
+        <div className="container-rh">
+          <h2 id="today-title" className="section-title">
+            Available today
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {implemented.map((int) => (
+              <IntegrationCard key={int.id} integration={int} />
+            ))}
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      <PageFaq faqs={faqs} className="bg-bg-elevated/50 border-t border-border" />
+      <section className="bg-soft py-16 md:py-24">
+        <div className="container-rh grid gap-4 md:grid-cols-2">
+          {groups.map((g) => (
+            <article key={g.heading} className="card p-6 md:p-8">
+              <h2 className="text-xl font-bold">{g.heading}</h2>
+              <p className="mt-3 leading-relaxed text-ink-2">{g.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24" aria-labelledby="roadmap-title">
+        <div className="container-rh">
+          <h2 id="roadmap-title" className="section-title">
+            Partly available and on the roadmap
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {roadmap.map((int) => (
+              <IntegrationCard key={int.id} integration={int} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PageFaq faqs={faqs} className="border-t border-border bg-soft" />
 
       <CTASection headline="Need a specific integration?" description="We prioritize our roadmap based on operator needs. Let us know what you're connecting." primaryCtaText="Contact Us" primaryCtaHref="/contact" />
     </div>
