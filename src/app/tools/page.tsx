@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { pageSeo } from "@/lib/config/seo";
 import { tools } from "@/lib/config/tools";
@@ -14,41 +14,35 @@ export const metadata = {
 
 export default function ToolsPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Tools", href: "/tools" }]} />
-          <div className="max-w-3xl space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-ink">
-              Free calculators for activity businesses.
-            </h1>
-            <p className="text-xl text-ink-secondary">
-              Educational tools with the formulas exposed and every input editable — these estimate the
-              cost of a problem, they don&rsquo;t claim a guaranteed RidgeHQ saving.
-            </p>
-          </div>
-        </Container>
-      </Section>
+    <div className="flex w-full flex-col">
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Tools", href: "/tools" }]} />}
+        title="Free calculators for activity businesses."
+        lead={
+          <p>
+            Educational tools with the formulas exposed and every input editable — these estimate the
+            cost of a problem, they don&rsquo;t claim a guaranteed RidgeHQ saving.
+          </p>
+        }
+      />
 
-      <Section className="pt-0 border-t border-[var(--border)]">
-        <Container>
-          <div className="grid md:grid-cols-2 gap-6">
-            {tools.map((tool) => (
-              <Link
-                key={tool.slug}
-                href={`/tools/${tool.slug}`}
-                className="glass-card glass-card-hover group rounded-2xl border border-[var(--border)] p-8"
-              >
-                <h2 className="text-xl font-bold text-ink mb-2 transition-colors group-hover:text-accent">{tool.title}</h2>
-                <p className="text-ink-secondary text-sm leading-relaxed mb-4">{tool.description}</p>
-                <span className="inline-flex items-center gap-1 text-sm text-accent">
-                  Open calculator <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <section className="pb-16 md:pb-24">
+        <div className="container-rh grid gap-4 md:grid-cols-2">
+          {tools.map((tool) => (
+            <Link
+              key={tool.slug}
+              href={`/tools/${tool.slug}`}
+              className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:shadow-lg md:p-8"
+            >
+              <h2 className="text-xl font-bold text-ink transition-colors group-hover:text-accent">{tool.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-2">{tool.description}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm text-accent">
+                Open calculator <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

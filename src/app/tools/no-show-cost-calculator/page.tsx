@@ -1,10 +1,6 @@
-import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
-import { CTASection } from "@/components/marketing/CTASection";
-import { pageSeo } from "@/lib/config/seo";
+import { CalculatorPageShell } from "@/components/marketing/tools/CalculatorPageShell";
 import { NoShowCostCalculator } from "@/components/marketing/tools/NoShowCostCalculator";
-import { ToolRelatedSolutions } from "@/components/marketing/tools/ToolRelatedSolutions";
+import { pageSeo } from "@/lib/config/seo";
 
 export const metadata = {
   ...pageSeo("/tools/no-show-cost-calculator"),
@@ -15,67 +11,30 @@ export const metadata = {
 
 export default function NoShowCostCalculatorPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Tools", href: "/tools" }, { label: "No-Show Cost Calculator", href: "/tools/no-show-cost-calculator" }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              No-Show Cost Calculator
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">
-              A booking that no-shows still held a seat, a slot, an instructor, or a boat spot that
-              someone else could have taken. Enter your own numbers below to see what that adds up to
-              over a year.
-            </p>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="pt-0">
-        <Container>
-          <NoShowCostCalculator />
-        </Container>
-      </Section>
-
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl space-y-4 text-ink-secondary text-sm leading-relaxed">
-            <h2 className="text-xl font-bold text-ink">Why this happens</h2>
-            <p>
-              No-shows are more common when there is friction between booking and arrival — no deposit,
-              no reminder, or a booking that lives in a system your team never actually looks at day to
-              day. Reducing the rate usually comes from tightening whichever of those is weakest for
-              your operation, not from a single fix.
-            </p>
-            <p>
-              RidgeHQ doesn&rsquo;t claim a specific reduction in no-shows for your business — the
-              calculator above only estimates the cost of the problem as it stands today.
-            </p>
-          </div>
-        </Container>
-      </Section>
-
-      <ToolRelatedSolutions slug="no-show-cost-calculator" />
-
-      <CTASection
-        headline="See how RidgeHQ handles bookings and reminders"
-        description="Confirmation emails and deposits are part of every booking on RidgeHQ, not a separate step."
-        primaryCtaText="Book a Demo"
-        primaryCtaHref="/book-demo"
-        secondaryCtaText="Explore Bookings & POS"
-        secondaryCtaHref="/platform/bookings-pos"
-      />
-
-      <Section className="pt-0 pb-16">
-        <Container>
-          <p className="text-center text-sm text-ink-tertiary">
-            <Link href="/tools" className="link-inline">
-              See all calculators &rarr;
-            </Link>
+    <CalculatorPageShell
+      slug="no-show-cost-calculator"
+      title="No-Show Cost Calculator"
+      intro="A booking that no-shows still held a seat, a slot, an instructor, or a boat spot that someone else could have taken. Enter your own numbers below to see what that adds up to over a year."
+      calculator={<NoShowCostCalculator />}
+      whyHeading="Why this happens"
+      whyBody={
+        <>
+          <p>
+            No-shows are more common when there is friction between booking and arrival — no deposit,
+            no reminder, or a booking that lives in a system your team never actually looks at day to
+            day. Reducing the rate usually comes from tightening whichever of those is weakest for
+            your operation, not from a single fix.
           </p>
-        </Container>
-      </Section>
-    </div>
+          <p>
+            RidgeHQ doesn&rsquo;t claim a specific reduction in no-shows for your business — the
+            calculator above only estimates the cost of the problem as it stands today.
+          </p>
+        </>
+      }
+      ctaHeadline="See how RidgeHQ handles bookings and reminders"
+      ctaDescription="Confirmation emails and deposits are part of every booking on RidgeHQ, not a separate step."
+      ctaSecondaryText="Explore Bookings & POS"
+      ctaSecondaryHref="/platform/bookings-pos"
+    />
   );
 }

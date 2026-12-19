@@ -28,7 +28,7 @@ export function ReadinessAssessment() {
   }
 
   return (
-    <div className="glass-card rounded-2xl border border-[var(--border)] p-6 md:p-10 space-y-10">
+    <div className="card p-6 shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-10 space-y-10">
       <div className="space-y-8">
         {readinessQuestions.map((q, qIndex) => (
           <fieldset key={q.id}>

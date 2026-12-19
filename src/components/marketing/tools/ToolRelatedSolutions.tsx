@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Container, Section } from "@/components/ui/Layout";
 import { tools } from "@/lib/config/tools";
 import { verticals } from "@/lib/config/verticals";
 
@@ -14,8 +13,8 @@ export function ToolRelatedSolutions({ slug }: { slug: string }) {
   if (relatedVerticals.length === 0) return null;
 
   return (
-    <Section className="border-t border-border">
-      <Container>
+    <section className="border-t border-line py-16 md:py-20">
+      <div className="container-rh">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-ink">Built for operators like you</h2>
         </div>
@@ -30,7 +29,7 @@ export function ToolRelatedSolutions({ slug }: { slug: string }) {
             </Link>
           ))}
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }
