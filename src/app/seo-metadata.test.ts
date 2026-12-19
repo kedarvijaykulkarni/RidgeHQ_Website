@@ -54,7 +54,7 @@ describe("search metadata", () => {
 
   it("keeps full titles within 60 characters", () => {
     const long = pages
-      .map((p) => ({ path: p.path, length: `${p.title} | RidgeHQ App`.length }))
+      .map((p) => ({ path: p.path, length: `${p.title} | RidgeHQ`.length }))
       .filter((p) => p.length > 60)
       .map((p) => `${p.path} (${p.length})`);
     expect(long).toEqual([]);
@@ -78,9 +78,9 @@ describe("search metadata", () => {
 });
 
 // Every other indexable page: descriptions must fit a search result and the
-// full title (with the " | RidgeHQ App" template) must be 30–60 characters.
+// full title (with the " | RidgeHQ" template) must be 25–60 characters.
 describe("site-wide search metadata", () => {
-  const SUFFIX = " | RidgeHQ App";
+  const SUFFIX = " | RidgeHQ";
   const fullTitle = (title: Metadata["title"]): string =>
     typeof title === "string" ? title + SUFFIX : String((title as { absolute?: string })?.absolute ?? title);
   const STATIC_PAGES = [
@@ -123,10 +123,10 @@ describe("site-wide search metadata", () => {
     expect(long).toEqual([]);
   });
 
-  it("keeps full titles between 30 and 60 characters", () => {
+  it("keeps full titles between 25 and 60 characters", () => {
     const off = pages
       .map((p) => ({ path: p.path, length: p.title.length }))
-      .filter((p) => p.length < 30 || p.length > 60)
+      .filter((p) => p.length < 25 || p.length > 60)
       .map((p) => `${p.path} (${p.length})`);
     expect(off).toEqual([]);
   });

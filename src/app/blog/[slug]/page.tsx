@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     ...pageSeo(`/blog/${post.slug}`),
-    // Template appends " | RidgeHQ App"; seoTitle keeps the result near 60 chars.
+    // Template appends " | RidgeHQ"; seoTitle keeps the result near 60 chars.
     title: post.seoTitle ?? post.title,
     description: post.excerpt,
   };

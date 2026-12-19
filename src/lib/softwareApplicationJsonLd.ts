@@ -46,10 +46,10 @@ export function softwareApplicationJsonLd() {
     "@context": "https://schema.org",
     "@type": ["SoftwareApplication", "WebApplication"],
     "@id": SOFTWARE_ID,
-    name: "RidgeHQ App",
-    alternateName: ["RidgeHQ", "RidgeHQ Software", "The Activity Business OS"],
+    name: "RidgeHQ",
+    alternateName: ["RidgeHQ App", "RidgeHQ Software"],
     description:
-      "Run your entire activity business from one HQ. The RidgeHQ app connects bookings, schedules, staff, customers, gear, rentals, trips and payments in one live software platform, with an AI copilot built into the operational core.",
+      "Booking, scheduling and operations software for activity businesses. Sessions, staff, gear, boats, customers and payments share one plan, with an AI copilot that asks before it changes anything.",
     url: siteUrl,
     image: abs("/opengraph-image"),
     screenshot: abs("/images/product/dash-responsive-desktop.webp"),

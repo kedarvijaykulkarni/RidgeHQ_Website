@@ -50,7 +50,7 @@ const LOCATION_FIELDS: Field[] = [
 const COUNTRIES = ["United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Other"];
 
 const INPUT =
-  "mt-1 min-h-11 w-full rounded-lg border border-line-strong bg-bg px-3 text-[14px] text-ink placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "mt-1 min-h-11 w-full rounded-lg border border-line-strong bg-bg px-3 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 interface CustomLeadFormProps {
   title?: string;

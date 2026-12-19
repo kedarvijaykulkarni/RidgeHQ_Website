@@ -1,10 +1,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Button } from "@/components/ui/Button"
-import { Container } from "@/components/ui/Layout"
-import { NavMenu } from "@/components/marketing/NavMenu"
-import { MobileNav } from "@/components/marketing/MobileNav"
+import { DesktopNav, MobileNav } from "@/components/marketing/SiteNav"
 import { ThemeToggle } from "@/components/marketing/ThemeToggle"
 
 export function Header() {
@@ -14,9 +11,9 @@ export function Header() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Container>
-        <div className="flex h-16 items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
+      <div className="container-rh">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
             <Link href="/" aria-label="RidgeHQ home" className="flex min-h-11 items-center gap-2.5 rounded-md">
               <Image
                 src="/images/logo/ridgehq-logo-128x128.png"
@@ -30,23 +27,25 @@ export function Header() {
                 Ridge<span className="text-gradient-accent">HQ</span>
               </span>
             </Link>
-            <NavMenu />
+            <DesktopNav />
           </div>
           <div className="flex items-center gap-1 sm:gap-2">
-            <ThemeToggle />
+            <span className="hidden sm:block">
+              <ThemeToggle />
+            </span>
             <Link
-              href="/contact"
-              className="hidden min-h-11 items-center rounded-md px-3 text-sm font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-alt)] hover:text-[var(--ink)] sm:inline-flex"
+              href="/design-partners"
+              className="tap hidden items-center rounded-md px-3 text-sm font-medium text-ink-2 hover:bg-soft hover:text-ink xl:inline-flex"
             >
-              Contact
+              Design Partners
             </Link>
-            <Button className="hidden h-11 rounded-lg px-5 sm:inline-flex" asChild>
-              <Link href="/book-demo">Book a Demo</Link>
-            </Button>
+            <Link href="/book-demo" className="btn-cta tap px-3.5 whitespace-nowrap sm:px-5">
+              Book a Demo
+            </Link>
             <MobileNav />
           </div>
         </div>
-      </Container>
+      </div>
     </header>
   )
 }
