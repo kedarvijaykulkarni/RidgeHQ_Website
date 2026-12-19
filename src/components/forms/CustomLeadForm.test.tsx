@@ -1,0 +1,70 @@
+/** @jest-environment jsdom */
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { axe, toHaveNoViolations } from "jest-axe";
+import { CustomLeadForm } from "./CustomLeadForm";
+
+expect.extend(toHaveNoViolations);
+
+const push = jest.fn();
+jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+jest.mock("next/script", () => ({ __esModule: true, default: () => null }));
+
+function fill() {
+  const set = (label: RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  set(/Last Name/, "Test");
+  set(/Work Email/, "test@example.com");
+  set(/Company Name/, "Example Ski School");
+  set(/City/, "Verbier");
+  set(/Country/, "Other");
+}
+
+const submit = () => act(async () => {
+  fireEvent.submit(screen.getByRole("button", { name: /Apply/ }).closest("form")!);
+});
+
+function answer(status: number, body: object) {
+  global.fetch = jest.fn().mockResolvedValue({ ok: status < 300, status, json: async () => body }) as unknown as typeof fetch;
+}
+
+beforeEach(() => push.mockReset());
+
+describe("CustomLeadForm", () => {
+  it("goes to /thank-you only after the server confirms the lead", async () => {
+    answer(200, { ok: true });
+    render(<CustomLeadForm />);
+    fill();
+    await submit();
+    const [url, init] = (global.fetch as jest.Mock).mock.calls[0];
+    expect(url).toBe("/api/lead");
+    expect(String(init.body)).toContain("Company=Example+Ski+School");
+    expect(push).toHaveBeenCalledWith("/thank-you");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows the rejection, keeps the answers and lets the visitor retry", async () => {
+    answer(502, { ok: false, error: "rejected" });
+    const { container } = render(<CustomLeadForm />);
+    fill();
+    await submit();
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert").textContent).toContain("couldn't send your details");
+    expect((screen.getByLabelText(/Company Name/) as HTMLInputElement).value).toBe("Example Ski School");
+    expect((screen.getByRole("button", { name: /Apply/ }) as HTMLButtonElement).disabled).toBe(false);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("names the fields the server refused", async () => {
+    answer(400, { ok: false, error: "invalid", fields: ["Email", "Address - City"] });
+    render(<CustomLeadForm />);
+    fill();
+    await submit();
+    expect(screen.getByRole("alert").textContent).toBe("Please check: Work Email, City.");
+  });
+
+  it("shows the failure when a no-JavaScript post came back with ?lead=failed", () => {
+    window.history.pushState({}, "", "/contact?lead=failed");
+    render(<CustomLeadForm />);
+    expect(screen.getByRole("alert").textContent).toContain("couldn't send your details");
+    window.history.pushState({}, "", "/");
+  });
+});

@@ -1,10 +1,25 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import Script from "next/script";
+
+const SEND_FAILED =
+  "We couldn't send your details just now. Please try again in a moment, or email hello@ridgehq.app.";
+
+const FIELD_LABELS: Record<string, string> = {
+  "First Name": "First Name",
+  "Last Name": "Last Name",
+  Email: "Work Email",
+  Phone: "Phone Number",
+  Company: "Company Name",
+  Website: "Website",
+  "Address - City": "City",
+  "Address - Country / Region": "Country / Region",
+  Description: "Tell us about your operation",
+};
 
 interface CustomLeadFormProps {
   title?: string;
@@ -18,28 +33,50 @@ export function CustomLeadForm({
   buttonText = "Apply to Partner Program"
 }: CustomLeadFormProps) {
   const router = useRouter();
-  const [returnUrl, setReturnUrl] = useState("https://www.ridgehq.app/thank-you");
-  // Tracks whether the user has actually submitted, so the hidden iframe's
-  // initial (about:blank) load event doesn't trigger a premature redirect.
-  const hasSubmitted = useRef(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [errorText, setErrorText] = useState("");
 
   useEffect(() => {
-    // Set the return URL dynamically based on the current environment so it works locally and in production.
-    // eslint-disable-next-line
-    setReturnUrl(`${window.location.origin}/thank-you`);
+    // A plain (no-JavaScript) post that failed comes back here with ?lead=failed.
+    if (new URLSearchParams(window.location.search).get("lead") === "failed") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStatus("error");
+      setErrorText(SEND_FAILED);
+    }
   }, []);
 
-  // The form POSTs into a hidden iframe so Zoho still receives the lead exactly
-  // as before, but the response never replaces our page. Once Zoho responds
-  // (iframe fires `load`), we send the visitor to our own thank-you page.
-  const handleTargetLoad = () => {
-    if (hasSubmitted.current) {
-      router.push("/thank-you");
+  // The form posts to our own /api/lead, which forwards the lead to Zoho and
+  // reports whether Zoho accepted it. Only an accepted lead goes to /thank-you;
+  // anything else is shown here and the visitor's answers stay in the form.
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setErrorText("");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { accept: "application/json" },
+        body: new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; fields?: string[] };
+      if (res.ok && data.ok) {
+        router.push("/thank-you");
+        return;
+      }
+      setErrorText(
+        data.fields?.length
+          ? `Please check: ${data.fields.map((f) => FIELD_LABELS[f] ?? f).join(", ")}.`
+          : SEND_FAILED,
+      );
+    } catch {
+      setErrorText(SEND_FAILED);
     }
+    setStatus("error");
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto p-8 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border)] shadow-xl relative overflow-hidden">
+    <div id="lead-form" className="w-full max-w-2xl mx-auto p-8 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border)] shadow-xl relative overflow-hidden">
       {/* Decorative gradient */}
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"></div>
 
@@ -48,31 +85,17 @@ export function CustomLeadForm({
         <p className="text-[var(--ink-secondary)] mt-2">{description}</p>
       </div>
 
-      {/* Hidden target: Zoho's response loads here instead of navigating away from our site. */}
-      <iframe
-        name="zoho-lead-target"
-        title="Lead form submission handler"
-        aria-hidden="true"
-        tabIndex={-1}
-        className="hidden"
-        onLoad={handleTargetLoad}
-      />
-
       <form
-        action="https://crm.zoho.in/crm/WebToLeadForm"
+        action="/api/lead"
         name="WebToLeads1393031000000539006"
         method="POST"
         acceptCharset="UTF-8"
-        target="zoho-lead-target"
-        onSubmit={() => { hasSubmitted.current = true; }}
+        onSubmit={handleSubmit}
+        aria-describedby={status === "error" ? "lead-error" : undefined}
         className="space-y-6"
       >
-        {/* Zoho Hidden Fields */}
-        <input type="hidden" name="xnQsjsdp" value="db4f7ed1a29d2e065e821b81d6801e52bd1a825dd7de961eeafb258d3989e52d" />
+        {/* Zoho's fixed form identifiers are added on the server (src/lib/zoho/submitLead.ts). */}
         <input type="hidden" name="zc_gad" id="zc_gad" value="" />
-        <input type="hidden" name="xmIwtLD" value="687ea5a725558af84ea06c41f64bfc4b7757697f2eb2c40487e84815b088a7b7c6716a8f0d06407139300ac23667d58b" />
-        <input type="hidden" name="actionType" value="TGVhZHM=" />
-        <input type="hidden" name="returnURL" value={returnUrl} />
         <input type="hidden" name="aG9uZXlwb3Q" value="" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -198,9 +221,15 @@ export function CustomLeadForm({
           </div>
         </div>
 
+        {status === "error" && errorText && (
+          <p id="lead-error" role="alert" className="rounded-md border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--ink)]">
+            {errorText}
+          </p>
+        )}
+
         <div className="pt-4 flex justify-end">
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
-            {buttonText}
+          <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "sending"} aria-busy={status === "sending"}>
+            {status === "sending" ? "Sending…" : buttonText}
           </Button>
         </div>
         
