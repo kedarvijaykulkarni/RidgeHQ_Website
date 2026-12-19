@@ -223,6 +223,9 @@ export function ActivityLog({ id, entries, className = "" }: { id: string; entri
           </li>
         ))}
       </ul>
+      {entries.some((e) => e.onUndo) ? (
+        <p className="border-t border-app-border px-4 py-2.5 text-xs text-app-muted">You can undo a reversible action for 1 hour.</p>
+      ) : null}
     </section>
   );
 }

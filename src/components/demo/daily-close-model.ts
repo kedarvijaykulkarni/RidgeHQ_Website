@@ -8,7 +8,7 @@ export const ORIGIN_LABELS: Record<Origin, string> = {
 export const METHOD_LABELS: Record<Method, string> = {
   cash: "Cash",
   card: "Card (desk)",
-  stripe: "Stripe (online)",
+  stripe: "Card (online)",
 };
 
 export interface DailyCloseTotals {

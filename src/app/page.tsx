@@ -129,7 +129,7 @@ export default function Home() {
           "Boats, pools and rooms as bookable resources",
           "Instructor overlaps refused before they happen",
         ]}
-        link={{ href: "/platform", label: "Explore Manage" }}
+        link={{ href: "/platform/manage", label: "Explore Manage" }}
         visual={
           <div className="relative">
             <Photo
@@ -154,7 +154,7 @@ export default function Home() {
           "Booking widget on your own site, synced live",
           "Daily close with revenue by origin",
         ]}
-        link={{ href: "/platform/bookings-pos", label: "Explore Sell" }}
+        link={{ href: "/platform/sell", label: "Explore Sell" }}
         visual={<HomeRegister />}
       />
 
@@ -168,7 +168,7 @@ export default function Home() {
           "Per-participant digital waivers, built in",
           "Manifests from confirmed divers, certs and sizes",
         ]}
-        link={{ href: "/ai-copilot", label: "Explore Automate" }}
+        link={{ href: "/platform/automate", label: "Explore Automate" }}
         visual={
           <div>
             <Photo src="HOME-P3.webp" alt="An instructor checks a phone on the dive boat deck while divers kit up at sunset." />

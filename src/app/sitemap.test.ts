@@ -5,7 +5,7 @@ import nextConfig from "../../next.config";
 import { BLOG_REDIRECTS } from "@/lib/config/blog-redirects";
 import { verticals } from "@/lib/config/verticals";
 import { products } from "@/lib/config/products";
-import { platformCapabilities } from "@/lib/config/platform";
+import { platformPages } from "@/content/platform";
 import { visibleBlogPosts } from "@/lib/config/blog";
 import { useCases } from "@/lib/config/use-cases";
 import { comparisons } from "@/lib/config/comparisons";
@@ -66,9 +66,9 @@ describe("sitemap", () => {
     }
   });
 
-  it("includes one entry per platform capability", () => {
-    for (const c of platformCapabilities) {
-      expect(urls).toContain(`${siteUrl}/platform/${c.slug}`);
+  it("includes one entry per platform page", () => {
+    for (const c of platformPages) {
+      expect(urls).toContain(`${siteUrl}${c.path}`);
     }
   });
 
@@ -134,7 +134,7 @@ describe("sitemap", () => {
     const dynamicRoutes = [
       ...verticals.map((v) => `/solutions/${v.slug}`),
       ...products.map((p) => `/products/${p.slug}`),
-      ...platformCapabilities.map((c) => `/platform/${c.slug}`),
+      ...platformPages.map((p) => p.path),
       ...visibleBlogPosts.map((p) => `/blog/${p.slug}`),
       ...useCases.map((u) => `/use-cases/${u.slug}`),
       ...comparisons.map((c) => `/compare/${c.slug}`),

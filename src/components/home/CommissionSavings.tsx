@@ -4,15 +4,31 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { event } from "@/lib/analytics/google-analytics";
 
-const SLIDERS = [
-  { key: "bookings", label: "Direct bookings / month", min: 20, max: 2000, step: 10 },
-  { key: "value", label: "Average booking value (฿)", min: 200, max: 20000, step: 100 },
-  { key: "fee", label: "Fee charged by a commission platform (%)", min: 1, max: 25, step: 0.5 },
-] as const;
 
 /** What a per-booking fee would cost in a year. */
-export function CommissionSavings() {
-  const [values, setValues] = useState({ bookings: 320, value: 2400, fee: 6 });
+export function CommissionSavings({
+  symbol = "฿",
+  value = 2400,
+  valueMin = symbol === "฿" ? 200 : 10,
+  valueMax = 20000,
+  valueStep = 100,
+  source = "home",
+}: {
+  symbol?: string;
+  /** Starting average booking value. */
+  value?: number;
+  valueMin?: number;
+  valueMax?: number;
+  valueStep?: number;
+  /** Page name in the analytics event. */
+  source?: string;
+}) {
+  const sliders = [
+    { key: "bookings", label: "Direct bookings / month", min: 20, max: 2000, step: 10 },
+    { key: "value", label: `Average booking value (${symbol})`, min: valueMin, max: valueMax, step: valueStep },
+    { key: "fee", label: "Fee charged by a commission platform (%)", min: 1, max: 25, step: 0.5 },
+  ] as const;
+  const [values, setValues] = useState({ bookings: 320, value, fee: 6 });
   const tracked = useRef(false);
   const perYear = Math.round((values.bookings * values.value * values.fee * 12) / 100);
 
@@ -25,7 +41,7 @@ export function CommissionSavings() {
         <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-ink-2">Estimate</span>
       </div>
       <div className="mt-5 space-y-4">
-        {SLIDERS.map((s) => (
+        {sliders.map((s) => (
           <div key={s.key}>
             <div className="flex justify-between gap-3 text-[13px] text-ink-2">
               <label htmlFor={`savings-${s.key}`}>{s.label}</label>
@@ -44,7 +60,7 @@ export function CommissionSavings() {
                 setValues((v) => ({ ...v, [s.key]: Number(e.target.value) }));
                 if (!tracked.current) {
                   tracked.current = true;
-                  event("calculator_completed", { calculator: "home_commission_savings" });
+                  event("calculator_completed", { calculator: `${source}_commission_savings` });
                 }
               }}
               className="h-11 w-full accent-[var(--accent)]"
@@ -55,7 +71,8 @@ export function CommissionSavings() {
       <div className="mt-4 rounded-xl border border-ok/25 bg-ok/10 p-5">
         <p className="text-[13px] text-ink-2">Not paid in commission, per year</p>
         <p className="num mt-1 text-[34px] font-bold" aria-live="polite">
-          ฿{perYear.toLocaleString("en-US")}
+          {symbol}
+          {perYear.toLocaleString("en-US")}
         </p>
       </div>
       <p className="mt-4 text-xs text-ink-3">
