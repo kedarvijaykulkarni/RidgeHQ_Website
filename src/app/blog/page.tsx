@@ -1,4 +1,4 @@
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { visibleBlogPosts, type BlogPillar } from "@/lib/config/blog";
@@ -15,41 +15,37 @@ const PILLARS: BlogPillar[] = ["Business Economics", "Operations", "Technology"]
 
 export default function BlogIndexPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-12 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Blog", href: "/blog" }]} />
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">RidgeHQ Academy</h1>
-            <p className="text-xl text-ink-secondary">
-              Guides organized around three pillars: the business economics of running an activity
-              operation, the operational workflows behind it, and the technology that connects them.
-            </p>
-          </div>
-        </Container>
-      </Section>
+    <div className="flex w-full flex-col">
+      <PageHero
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Blog", href: "/blog" }]} />}
+        title="RidgeHQ Academy"
+        lead={
+          <p>
+            Guides organized around three pillars: the business economics of running an activity
+            operation, the operational workflows behind it, and the technology that connects them.
+          </p>
+        }
+      />
 
-      <Section className="pt-0 min-h-[50vh]">
-        <Container>
-          <div className="space-y-16">
-            {PILLARS.map((pillar) => {
-              const posts = visibleBlogPosts.filter((post) => post.pillar === pillar);
-              if (posts.length === 0) return null;
+      <div className="flex min-h-[50vh] flex-col">
+        {PILLARS.map((pillar, idx) => {
+          const posts = visibleBlogPosts.filter((post) => post.pillar === pillar);
+          if (posts.length === 0) return null;
 
-              return (
-                <div key={pillar}>
-                  <h2 className="text-2xl font-bold text-ink mb-6">{pillar}</h2>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {posts.map((post) => (
-                      <BlogCard key={post.slug} post={post} />
-                    ))}
-                  </div>
+          return (
+            <section key={pillar} className={idx % 2 === 1 ? "bg-soft py-14 md:py-20" : "py-14 md:py-20"}>
+              <div className="container-rh">
+                <h2 className="section-title">{pillar}</h2>
+                <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {posts.map((post) => (
+                    <BlogCard key={post.slug} post={post} />
+                  ))}
                 </div>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
+              </div>
+            </section>
+          );
+        })}
+      </div>
 
       <CTASection
         headline="See how this looks running on RidgeHQ"

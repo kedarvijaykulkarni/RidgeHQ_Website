@@ -1,4 +1,4 @@
-import { Container, Section } from "@/components/ui/Layout";
+import { PageHero } from "@/components/marketing/PageHero";
 import { visibleBlogPosts } from "@/lib/config/blog";
 import { notFound } from "next/navigation";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
@@ -73,53 +73,54 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         }}
       />
       {post.video && <StructuredData data={videoObjectJsonLd(post.video)} />}
-      <Section className="pb-8 pt-24 border-b border-border">
-        <Container className="max-w-3xl">
-          <PageBreadcrumbs trail={[{ label: "Blog", href: "/blog" }, { label: post.title, href: `/blog/${post.slug}` }]} />
-          <h1 className="mt-6 text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6">
-            {post.title}
-          </h1>
-          
-          <div className="flex items-center gap-4 text-sm text-ink-secondary">
-            <span className="font-medium text-ink-secondary">{post.author}</span>
-            <span>•</span>
-            <span>
-              {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                month: "long",
-                day: "numeric",
-                year: "numeric"
-              })}
-            </span>
-            <span>•</span>
-            <span>{post.readingTime}</span>
-          </div>
-        </Container>
-      </Section>
-      
-      <Section className="py-12">
-        <Container className="max-w-3xl">
-          {post.video && (
-            <div className="mb-10">
-              <YouTubeEmbed video={post.video} />
+      <PageHero
+        size="md"
+        breadcrumbs={<PageBreadcrumbs trail={[{ label: "Blog", href: "/blog" }, { label: post.title, href: `/blog/${post.slug}` }]} />}
+        title={post.title}
+      >
+        <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-2">
+          <span className="font-medium">{post.author}</span>
+          <span aria-hidden="true">•</span>
+          <span>
+            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric"
+            })}
+          </span>
+          <span aria-hidden="true">•</span>
+          <span>{post.readingTime}</span>
+        </p>
+      </PageHero>
+
+      <section className="border-t border-line py-12 md:py-16">
+        <div className="container-rh">
+          <div className="max-w-3xl">
+            {post.video && (
+              <div className="mb-10">
+                <YouTubeEmbed video={post.video} />
+              </div>
+            )}
+            <div className="prose prose-lg max-w-none prose-headings:text-[var(--ink)] prose-headings:break-words max-sm:prose-h1:text-3xl prose-a:text-[var(--accent)] prose-a:hover:text-[var(--accent-2)] prose-p:text-[var(--ink-secondary)] prose-li:text-[var(--ink-secondary)] prose-strong:text-[var(--ink)]">
+              <ReactMarkdown>{post.content}</ReactMarkdown>
             </div>
-          )}
-          <div className="prose prose-lg max-w-none prose-headings:text-[var(--ink)] prose-headings:break-words max-sm:prose-h1:text-3xl prose-a:text-[var(--accent)] prose-a:hover:text-[var(--accent-2)] prose-p:text-[var(--ink-secondary)] prose-li:text-[var(--ink-secondary)] prose-strong:text-[var(--ink)]">
-            <ReactMarkdown>{post.content}</ReactMarkdown>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {relatedPosts.length > 0 && (
-        <Section className="pt-0">
-          <Container>
-            <h2 className="text-2xl font-bold text-ink mb-6">Related reading</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className="bg-soft py-16 md:py-24" aria-labelledby="related-title">
+          <div className="container-rh">
+            <h2 id="related-title" className="section-title">
+              Related reading
+            </h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {relatedPosts.map((related) => (
                 <BlogCard key={related.slug} post={related} />
               ))}
             </div>
-          </Container>
-        </Section>
+          </div>
+        </section>
       )}
 
       <CTASection
