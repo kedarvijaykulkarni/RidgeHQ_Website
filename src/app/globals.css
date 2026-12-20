@@ -324,7 +324,7 @@
   @apply border-st-info/20 bg-st-info/10 text-st-info-text;
 }
 @utility app-badge-neutral {
-  @apply border-st-neutral/20 bg-st-neutral/10 text-app-muted;
+  @apply border-st-neutral/20 bg-st-neutral/10 text-app-text;
 }
 @utility app-badge-ai {
   @apply border-purple-200 bg-purple-50 text-purple-700;

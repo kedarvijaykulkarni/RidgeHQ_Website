@@ -129,7 +129,7 @@ export const automation: PageContent = {
     },
     {
       question: "What exactly can be undone?",
-      answer: "Reversible AI actions, such as rescheduling a session, assigning or unassigning a participant, or moving a rental or room block, can be undone within an hour. Refunds, new bookings and cancellations can't be undone from a snapshot; they're logged and need a high-risk confirm."
+      answer: "Reversible AI actions, such as rescheduling a session, assigning or unassigning a participant, or moving a rental or room block, can be undone within an hour. Refunds, new bookings and cancelled bookings can't be undone from a snapshot; they're logged and need a high-risk confirm."
     },
     {
       question: "Do the automatic jobs cost extra?",
