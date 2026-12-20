@@ -87,7 +87,14 @@ export function isBot(input: Iterable<[string, unknown]>): boolean {
 /** Zoho's own confirmation page, shown when it doesn't redirect to `returnURL`. */
 const ZOHO_THANKS = /thank you for submitting your response/i;
 
-const REDIRECT = /\blocation(?:\.href)?\s*(?:=|\.(?:replace|assign)\s*\()\s*["'](https?:\/\/[^\s"'<>]+)/g;
+/** location = …, location.href = … or location.replace(…): a quoted URL, or the name of a variable. */
+const REDIRECT = /\blocation(?:\.href)?\s*(?:=(?!=)|\.(?:replace|assign)\s*\()\s*(?:["'](https?:\/\/[^\s"'<>]+)|([\w$]+))/g;
+
+/** Where a page's scripts send the visitor. */
+function scriptTargets(script: string): string[] {
+  const strings = new Map([...script.matchAll(/([\w$]+)\s*=\s*["'](https?:\/\/[^\s"'<>]+)/g)].map((m) => [m[1], m[2]]));
+  return [...script.matchAll(REDIRECT)].map((m) => m[1] ?? strings.get(m[2]) ?? "");
+}
 
 /** A script tag that holds data (JSON, a template) and never runs. */
 const DATA_SCRIPT = /^<script\b[^>]*\btype\s*=\s*["']?(?!module\b|(?:text|application)\/(?:java|ecma)script\b)[^"'\s>]/i;
@@ -107,9 +114,9 @@ export function zohoResult(res: { status: number; location: string | null; body:
     if (ZOHO_THANKS.test(res.body)) return "accepted";
     const scripts = (res.body.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? []).filter((t) => /\blocation\b/.test(t) && !DATA_SCRIPT.test(t));
     const refresh = (res.body.match(/<meta\b[^>]*>/gi) ?? []).filter((t) => /http-equiv\s*=\s*["']?refresh/i.test(t));
-    // Only where the page actually goes: location = "…", location.href = "…" or location.replace("…").
+    // Only where the page actually goes, not every URL it mentions.
     const urls = [
-      ...[...scripts.join("\n").replace(/\\\//g, "/").matchAll(REDIRECT)].map((m) => m[1]),
+      ...scriptTargets(scripts.join("\n").replace(/\\\//g, "/")),
       ...(refresh.join("\n").match(/https?:\/\/[^\s"'<>]+/g) ?? []),
     ];
     return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL)) ? "accepted" : "unconfirmed";
