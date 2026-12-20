@@ -19,9 +19,10 @@ export type CardGroup = keyof typeof CARDS;
 
 const dataUrl = async (path: string, type: string) => `data:${type};base64,${(await readFile(join(process.cwd(), path))).toString("base64")}`;
 
+// The photos have 160 colours at their exact size, which keeps the PNG cards light enough for messaging apps.
 /** The shared design of every social card: words on the left, a photo on the right. */
 export async function socialCard({ label, title, group }: { label: string; title: string; group: CardGroup }) {
-  const [logo, photo] = await Promise.all([dataUrl("public/images/logo/ridgehq-logo-256x256.png", "image/png"), dataUrl(`src/assets/og/${group}.jpg`, "image/jpeg")]);
+  const [logo, photo] = await Promise.all([dataUrl("public/images/logo/ridgehq-logo-256x256.png", "image/png"), dataUrl(`src/assets/og/${group}.png`, "image/png")]);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#08090b", color: "#ffffff" }}>
