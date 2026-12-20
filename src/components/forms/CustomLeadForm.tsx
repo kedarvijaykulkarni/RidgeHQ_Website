@@ -8,15 +8,15 @@ import { phone } from "@/lib/config/site";
 import { SOURCE_FIELD, type LeadSource } from "@/lib/zoho/leadSource";
 
 const SEND_FAILED =
-  "We couldn't send your details just now. Please try again in a few minutes, or email hello@ridgehq.app.";
+  "We couldn't send your details just now. Please try again in a few minutes, or email contact@ridgehq.app.";
 
 // Zoho may have saved the lead, so don't invite a second copy straight away.
-const UNCONFIRMED = `We couldn't confirm that your details reached us. Before sending them again, please email hello@ridgehq.app or call ${phone.display} to check.`;
+const UNCONFIRMED = `We couldn't confirm that your details reached us. Before sending them again, please email contact@ridgehq.app or call ${phone.display} to check.`;
 
 const ERROR_TEXT: Record<string, string> = {
   unconfirmed: UNCONFIRMED,
   too_large: "Your message is too long to send. Please shorten it and try again.",
-  too_many: "Too many messages were sent from your connection. Please wait ten minutes, or email hello@ridgehq.app.",
+  too_many: "Too many messages were sent from your connection. Please wait ten minutes, or email contact@ridgehq.app.",
 };
 
 /** Longer than the server's own ten-second wait for Zoho. */
