@@ -28,7 +28,7 @@ describe("clickEventParams", () => {
 
   it("does not flag mailto/tel links as outbound", () => {
     const params = clickEventParams(
-      { kind: "link", text: "Email us", href: "mailto:hello@ridgehq.app", location: "content" },
+      { kind: "link", text: "Email us", href: "mailto:contact@ridgehq.app", location: "content" },
       ORIGIN
     );
     expect(params.outbound).toBe(false);
