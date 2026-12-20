@@ -195,7 +195,7 @@ export const aiCopilotPage: PageContent = {
     { question: "Can it see things my staff shouldn't?", answer: "No. It works with the role of the person asking, and money figures follow the same visibility setting as your reports." },
     { question: "Which AI models can I use?", answer: "Anthropic by default. A manager can switch to OpenAI or to an Ollama model you host yourself, with your own API key." },
     { question: "Which plans include it?", answer: "Grow and Scale. Starter doesn't include the Copilot or the connection to outside assistants. [Compare the plans](/pricing)." },
-    { question: "Can I use it from Claude or ChatGPT?", answer: "Yes, over MCP, with access you can revoke. Booking, cancellation and refund tools are not available that way. The [MCP guide](/docs) has the steps." },
+    { question: "Can I use it from Claude or ChatGPT?", answer: "Yes, over MCP, with access you can revoke. It can't create or cancel a booking or refund money that way. The [MCP guide](/docs) has the steps." },
   ],
   cta: { title: "Ask it about your own kind of day.", body: "In the demo we load activities like yours, and you ask the questions." },
   related: {
@@ -365,7 +365,7 @@ export const securityPage: PageContent = {
   faqs: [
     { question: "Can an instructor see our revenue?", answer: "Only if you allow it. You choose which roles see money figures, and the rule covers reports, the dashboard and Copilot answers." },
     { question: "Can the Copilot change things without asking?", answer: "Only low-risk steps, such as suggesting a new time, and those are logged. Anything rated medium or high risk shows you the change and waits." },
-    { question: "What can an outside AI assistant do?", answer: "What its role allows, and never more than a Manager. Booking, cancellation and refund tools aren't available over MCP." },
+    { question: "What can an outside AI assistant do?", answer: "What its role allows, and never more than a Manager. It can't create or cancel a booking or refund money over MCP." },
     { question: "Can we see who changed a session?", answer: "Yes. The audit log shows what changed and whether a person or the AI did it." },
     { question: "Can we get our data out?", answer: "Yes. Customers, staff fee statements and the gear maintenance register export as CSV, and invoices print as PDF." },
     { question: "Are you SOC 2 or ISO 27001 certified?", answer: "No. RidgeHQ holds no third-party security certification today." },

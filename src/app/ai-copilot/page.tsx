@@ -13,7 +13,7 @@ export const metadata = pageMeta({ path: aiCopilotPage.path, ...aiCopilotPage.me
 const RISKS = [
   { name: "Read: look something up", cells: ["No", "Nothing to undo", "Yes"] },
   { name: "Low: suggest a new time, check someone in", cells: ["No, it runs and is logged", "No", "Yes"] },
-  { name: "Medium: move a session, assign people, hold gear", cells: ["Yes, always", "Most moves and assignments, for one hour", "Yes, with the same confirm"] },
+  { name: "Medium: move a session, assign people, hold gear", cells: ["Yes, always", "For one hour: session moves and cancellations, assigning people, rental and room moves. Not gear holds", "Yes, with the same confirm"] },
   { name: "High: create, cancel or refund a booking", cells: ["Yes, and senior roles only", "No", "Never"] },
 ];
 
