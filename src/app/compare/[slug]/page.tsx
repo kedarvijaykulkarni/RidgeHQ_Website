@@ -40,7 +40,7 @@ const PRICE: Partial<Record<string, ReactNode>> = {
       ]}
       results={[{ formula: "adminTime", label: "Staff time spent on it per year", prefix: "€" }]}
       how="Hours × cost of an hour × weeks."
-      link={{ label: "Full calculator", href: "/tools/admin-time-cost-calculator" }}
+      link={{ label: "Full calculator (in US dollars)", href: "/tools/admin-time-cost-calculator" }}
       source="compare_spreadsheets"
     />
   ),
@@ -144,7 +144,7 @@ export default async function ComparisonPage({ params }: Props) {
             filter
           />
         ),
-        price: PRICE[slug] ?? <CommissionCalculator defaultFee={c.vendor?.percentFee?.rate} monthlyFee={0} />,
+        price: PRICE[slug] ?? <CommissionCalculator defaultFee={c.vendor?.percentFee?.rate} defaultBookings={c.vendor?.percentFee?.bookings} monthlyFee={0} />,
         ai: <IndustryCopilot demo={DEMO[slug] ?? diveCentersDemo} />,
       }}
     >

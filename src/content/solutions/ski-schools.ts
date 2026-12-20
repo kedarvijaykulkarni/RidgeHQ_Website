@@ -38,7 +38,7 @@ export const skiSchools: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Direct bookings",
@@ -279,7 +279,7 @@ export const skiSchools: PageContent = {
     },
     {
       question: "How are instructor fees handled?",
-      answer: "Fee groups hold per-session, per-hour, or commission rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate."
+      answer: "Fee groups hold per-session and per-hour rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate."
     },
     {
       question: "Does it sell lift passes?",

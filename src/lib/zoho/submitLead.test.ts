@@ -1,4 +1,4 @@
-import { checkLead, isBot, submitLeadToZoho, zohoAccepted, ZOHO_WEB_TO_LEAD_URL } from "./submitLead";
+import { checkLead, isBot, submitLeadToZoho, withSource, zohoResult, ZOHO_WEB_TO_LEAD_URL } from "./submitLead";
 
 const RETURN = "https://www.ridgehq.app/thank-you";
 const valid: [string, string][] = [
@@ -49,26 +49,44 @@ describe("isBot", () => {
   });
 });
 
-describe("zohoAccepted", () => {
+describe("zohoResult", () => {
+  const page = (body: string) => zohoResult({ status: 200, location: null, body }, RETURN);
+  const redirect = (location: string) => zohoResult({ status: 302, location, body: "" }, RETURN);
+
   it("accepts a redirect to the return URL", () => {
-    expect(zohoAccepted({ status: 302, location: `${RETURN}?x=1`, body: "" }, RETURN)).toBe(true);
+    expect(redirect(`${RETURN}?x=1`)).toBe("accepted");
   });
-  it("accepts a page that redirects to the return URL in script", () => {
-    expect(zohoAccepted({ status: 200, location: null, body: `<script>location.href='${RETURN}'</script>` }, RETURN)).toBe(true);
+  it("accepts a page that redirects to the return URL in script or meta", () => {
+    expect(page(`<script>location.href='${RETURN}'</script>`)).toBe("accepted");
+    expect(page(`<script>var u="https:\\/\\/www.ridgehq.app\\/thank-you";window.location.replace(u)</script>`)).toBe("accepted");
+    expect(page(`<meta http-equiv="refresh" content="0;url=${RETURN}">`)).toBe("accepted");
   });
-  it("rejects a redirect elsewhere, an error page and a server error", () => {
-    expect(zohoAccepted({ status: 302, location: "https://crm.zoho.in/error", body: "" }, RETURN)).toBe(false);
-    expect(zohoAccepted({ status: 200, location: null, body: "<p>Invalid form</p>" }, RETURN)).toBe(false);
-    expect(zohoAccepted({ status: 500, location: null, body: RETURN }, RETURN)).toBe(false);
+  it("accepts Zoho's own thank-you page, shown when it ignores the return URL", () => {
+    expect(page("<div>Thank you for submitting your response.</div>")).toBe("accepted");
+  });
+  it("does not count a return URL that is only printed in the page", () => {
+    expect(page(`<p>Error</p><input type="hidden" name="returnURL" value="${RETURN}">`)).toBe("unconfirmed");
+    expect(page(`<a href="${RETURN}">Back</a>`)).toBe("unconfirmed");
+  });
+  it("says unconfirmed for a page it doesn't know, and rejected for an error or a redirect elsewhere", () => {
+    expect(page("<p>Something</p>")).toBe("unconfirmed");
+    expect(redirect("https://crm.zoho.in/error")).toBe("rejected");
+    expect(zohoResult({ status: 500, location: null, body: RETURN }, RETURN)).toBe("rejected");
   });
   it("treats a relative Location as a Zoho page, not our return URL", () => {
-    expect(zohoAccepted({ status: 302, location: "/thank-you", body: "" }, RETURN)).toBe(false);
+    expect(redirect("/thank-you")).toBe("rejected");
   });
   it("rejects look-alike targets that only share a prefix or host", () => {
-    expect(zohoAccepted({ status: 302, location: `${RETURN}-unrelated`, body: "" }, RETURN)).toBe(false);
-    expect(zohoAccepted({ status: 302, location: `${RETURN}/`, body: "" }, RETURN)).toBe(false);
-    expect(zohoAccepted({ status: 302, location: "https://www.ridgehq.app.evil.example/thank-you", body: "" }, RETURN)).toBe(false);
-    expect(zohoAccepted({ status: 200, location: null, body: `<a href="${RETURN}-x">` }, RETURN)).toBe(false);
+    for (const url of [`${RETURN}-unrelated`, `${RETURN}/`, "https://www.ridgehq.app.evil.example/thank-you"]) expect(redirect(url)).toBe("rejected");
+    expect(page(`<script>location.href='${RETURN}-x'</script>`)).toBe("unconfirmed");
+  });
+});
+
+describe("withSource", () => {
+  it("names the form above the message, and ignores a source it doesn't know", () => {
+    expect(withSource({ Description: "Hello" }, "pricing").Description).toBe("[Website: Pricing enquiry]\nHello");
+    expect(withSource({}, "pilot").Description).toBe("[Website: Design partner application]");
+    for (const bad of [null, "toString", "<b>"]) expect(withSource({ Description: "Hello" }, bad)).toEqual({ Description: "Hello" });
   });
 });
 
@@ -132,11 +150,11 @@ describe("submitLeadToZoho", () => {
   });
 
   it("reports a rejection and an unreachable Zoho", async () => {
-    await expect(submitLeadToZoho(fields, RETURN, fakeFetch({ status: 200, body: "error" }))).resolves.toBe("rejected");
+    await expect(submitLeadToZoho(fields, RETURN, fakeFetch({ status: 400, body: "error" }))).resolves.toBe("rejected");
     await expect(submitLeadToZoho(fields, RETURN, fakeFetch(new Error("offline")))).resolves.toBe("unreachable");
   });
 
-  it("gives Zoho 10 seconds, then reports it unreachable", async () => {
+  it("gives Zoho 10 seconds, then says the lead is unconfirmed", async () => {
     const controller = new AbortController();
     const timeout = jest.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
     const f = jest.fn<Promise<Response>, Parameters<typeof fetch>>(
@@ -149,13 +167,13 @@ describe("submitLeadToZoho", () => {
     expect(timeout).toHaveBeenCalledWith(10_000);
     expect(f.mock.calls[0][1]?.signal).toBe(controller.signal);
     controller.abort();
-    await expect(pending).resolves.toBe("unreachable");
+    await expect(pending).resolves.toBe("unconfirmed");
     timeout.mockRestore();
   });
 
-  it("reports unreachable when a 2xx answer is cut off", async () => {
+  it("reports unconfirmed when a 2xx answer is cut off", async () => {
     const broken = { status: 200, headers: new Headers(), text: () => Promise.reject(new Error("timeout")) } as unknown as Response;
     const f = jest.fn<Promise<Response>, Parameters<typeof fetch>>(async () => broken);
-    await expect(submitLeadToZoho(fields, RETURN, f)).resolves.toBe("unreachable");
+    await expect(submitLeadToZoho(fields, RETURN, f)).resolves.toBe("unconfirmed");
   });
 });

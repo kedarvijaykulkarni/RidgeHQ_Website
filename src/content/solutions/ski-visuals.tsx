@@ -58,9 +58,9 @@ export const skiVisuals: Record<string, Visuals> = {
         meta="Sat 19 Dec · 09:30"
         columns={["Group", "Booked", "Instructor"]}
         rows={[
-          { id: "k2", cells: ["Kids Group · Level 2", "7/8", "Léa D. · FR, EN"] },
+          { id: "k2", cells: ["Kids Group · Level 2", "8/8", "Léa D. · FR, EN"] },
           { id: "a1", cells: ["Adult Ski Group · Level 1", "6/8", "Sofia B. · IT, EN"] },
-          { id: "sb", cells: ["Adult Snowboard Beginners", "2/8", "Jonas K. · DE, EN"] },
+          { id: "sb", cells: ["Adult Snowboard Beginners", "4/8", "Jonas K. · DE, EN"] },
           { id: "pr", cells: ["Private · 3 h", "2/2", warn("No instructor")] },
         ]}
       />
@@ -72,7 +72,7 @@ export const skiVisuals: Record<string, Visuals> = {
         meta="Europe/Zurich"
         steps={[
           { label: "22:14 Fri", title: "Booking after close", badge: { tone: "success", text: "Confirmed" }, rows: [["Order", "#2191 · Martin family"], ["Product", "Private · 3 h · 2 pupils"], ["Origin", "Website"], ["Note", "“Any time Saturday. French-speaking instructor please.”"], ["Paid", "CHF 285.00 deposit"]], note: "The desk is shut. The booking lands on Saturday's plan straight away." },
-          { label: "07:30", title: "Board check", badge: { tone: "warning", text: "1 open" }, rows: [["Kids Group · Level 2", "7/8 · Léa D."], ["Adult Ski Group · Level 1", "6/8 · Sofia B."], ["Private · 3 h", "2/2 · no instructor"]], note: "Marc, the desk manager, opens the day. One session has no instructor yet." },
+          { label: "07:30", title: "Board check", badge: { tone: "warning", text: "1 open" }, rows: [["Kids Group · Level 2", "6/8 · Léa D."], ["Adult Ski Group · Level 1", "5/8 · Sofia B."], ["Private · 3 h", "2/2 · no instructor"]], note: "Marc, the desk manager, opens the day. One session has no instructor yet." },
           { label: "08:10", title: "Copilot fix", badge: { tone: "info", text: "Waiting for Marc" }, rows: [["Proposal", "Move the private to 12:30"], ["Why", "Léa D. speaks French and is free then"]], note: "Try it in the AI section further down: the move waits for a confirm." },
           { label: "08:45", title: "Desk rush", rows: [["Desk sale", "2 × Snowboard Beginners, CHF 480"], ["Rental", "2 × helmet, CHF 60"], ["Website shows", "4 seats left, was 6"]], note: "Walk-ins buy places against the same sessions the website sells." },
           { label: "16:30", title: "Close", badge: { tone: "success", text: "Register closed" }, rows: [["Website", "14 orders · CHF 3,420"], ["Desk", "11 orders · CHF 2,140"], ["Partner hotels", "3 orders · CHF 570"], ["Total", "28 orders · CHF 6,130"]], note: "Revenue by origin. Instructor fees come from the sessions taught." },
@@ -107,8 +107,8 @@ export const skiVisuals: Record<string, Visuals> = {
         <McpTranscript
           lines={[
             { who: "You", text: "Who's at the Médran meeting point at 09:30?" },
-            { who: "Tool", text: 'list_today_sessions(date="2026-12-19")' },
-            { who: "Assistant", text: "Kids Group · Level 2 with Léa D.: 7 of 8 places booked, 1 left." },
+            { who: "Tool", text: 'list_sessions(date="2026-12-19")' },
+            { who: "Assistant", text: "Kids Group · Level 2 with Léa D.: all 8 places booked." },
           ]}
           note="Staff role, revocable, on the Grow and Scale plans."
         />
@@ -245,9 +245,9 @@ export const skiVisuals: Record<string, Visuals> = {
         title="Planner · by instructor · Sat 19 Dec"
         meta="Europe/Zurich"
         steps={[
-          morning("07:30", "Board check", "Three groups are assigned. The Martin private, booked online at 22:14, has no instructor.", 7, 5, 2),
-          morning("08:00", "First walk-ins", "A family registers with the QR code while queuing; the desk sells them a place in Adult Ski Group · Level 1.", 7, 6, 2),
-          morning("08:45", "Desk rush", "Kids Group · Level 2 sells its last place. The website shows it full at the same moment.", 8, 6, 4),
+          morning("07:30", "Board check", "Three groups are assigned. The Martin private, booked online at 22:14, has no instructor.", 6, 5, 2),
+          morning("08:00", "First walk-ins", "A family registers with the QR code while queuing; the desk sells them a place in Adult Ski Group · Level 1.", 6, 6, 2),
+          morning("08:45", "Desk rush", "Kids Group · Level 2 sells its last two places. The website shows it full at the same moment.", 8, 6, 4),
           morning("09:00", "Rosters out", "Instructors open their rosters on their phones. Two waivers in Kids Group · Level 2 still need a signature.", 8, 6, 4),
           morning("09:30", "Groups leave", "Three groups leave with their instructor. The private still needs one: find out who, on the assignment board below.", 8, 6, 4),
         ]}
@@ -366,7 +366,7 @@ export const skiVisuals: Record<string, Visuals> = {
         id="empty-places"
         title="Empty-place cost"
         inputs={[
-          { key: "bookings", label: "Lesson bookings per week", min: 10, max: 2000, step: 5, value: 120 },
+          { key: "bookings", label: "Booked lesson places per week", min: 10, max: 2000, step: 5, value: 120 },
           { key: "value", label: "Average price per place (CHF)", min: 20, max: 600, step: 5, value: 95 },
           { key: "rate", label: "No-show rate (%)", min: 0, max: 25, step: 0.5, value: 6 },
           { key: "weeks", label: "Season length (weeks)", min: 4, max: 52, step: 1, value: 30 },
@@ -377,7 +377,7 @@ export const skiVisuals: Record<string, Visuals> = {
           { formula: "noShow", label: "Revenue those places represent", prefix: "CHF " },
           { formula: "resold", label: "Back if you resell that share", prefix: "CHF " },
         ]}
-        how="Places = bookings × weeks × rate. Revenue = places × price. Back = revenue × resell share."
+        how="Empty places = booked places × weeks × rate. Revenue = places × price. Back = revenue × resell share."
         source="ski-no-shows"
       />
     ),
@@ -439,7 +439,7 @@ export const skiVisuals: Record<string, Visuals> = {
         <McpTranscript
           lines={[
             { who: "You", text: "Any places on Sunday's Level 2 group?" },
-            { who: "Tool", text: 'check_availability(session="Kids Group · Level 2")' },
+            { who: "Tool", text: 'list_sessions(date="2026-12-20")' },
             { who: "Assistant", text: "Sold out for Sunday. I can't cancel bookings from here; ask in RidgeHQ." },
           ]}
           note="Staff role, revocable, on the Grow and Scale plans."
@@ -487,7 +487,7 @@ export const skiVisuals: Record<string, Visuals> = {
           { title: "1 — Your facts are public and consistent", items: ["Levels, ages, meeting points and lesson times are written out on your own site, not only in a PDF", "Languages and prices match everywhere you're listed"] },
           { title: "2 — A guest can book where the answer sends them", hint: "RidgeHQ: booking widget", items: ["Live places are bookable on your own website, at any hour", "The booking form asks for the child's level where the class needs it"] },
           { title: "3 — One record of the day", hint: "RidgeHQ: one operational core", items: ["Bookings, instructors, rosters and payments live in one system, not five spreadsheets"] },
-          { title: "4 — AI proposes, a person confirms", hint: "RidgeHQ: confirm cards and logs", items: ["Any AI change to your schedule waits for a staff confirm", "Every AI action is logged with who confirmed it"] },
+          { title: "4 — AI proposes, a person confirms", hint: "RidgeHQ: confirm cards and logs", items: ["Any medium- or high-risk AI change waits for a staff confirm", "Every AI action is logged, with who confirmed it where one was needed"] },
           { title: "5 — Your own assistant can read your day", hint: "RidgeHQ: MCP, on Grow and Scale", items: ["You can ask Claude or ChatGPT about today's sessions with a scoped, revocable token"] },
         ]}
       />
@@ -522,8 +522,7 @@ export const skiVisuals: Record<string, Visuals> = {
       <McpTranscript
         lines={[
           { who: "You", text: "How many on tomorrow's Kids Group · Level 2, and who still has to sign a waiver?" },
-          { who: "Tool", text: 'list_today_sessions(date="2026-12-20")' },
-          { who: "Tool", text: 'check_availability(session="Kids Group · Level 2")' },
+          { who: "Tool", text: 'list_sessions(date="2026-12-20")' },
           { who: "Assistant", text: "All 8 places booked for day 2 of the course. 2 waivers not signed yet: Luca B. and Chloé R." },
         ]}
         note="Token “Ops-Claude” · Staff role · revocable"

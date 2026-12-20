@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { allowOrigins, capture, chain, headStatus, parseSitemap, pool, relOrigin, SITE_ORIGINS } from './lib.mjs';
-import { isRebuilt, missingTypes } from './schema.mjs';
+import { API_FIELDS, apiProblems, isRebuilt, missingTypes, priceProblems } from './schema.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) => (v.startsWith('--') ? [...a, [v.slice(2), arr[i + 1]]] : a), []));
 const base = (args.base || '').replace(/\/$/, '');
@@ -51,8 +51,9 @@ if (args.manifest) {
 else {
   const baseRef = `origin/${process.env.GITHUB_BASE_REF || 'develop'}`;
   const ref = args['manifest-ref'] || baseRef;
-  if ((process.env.CI || process.env.GITHUB_ACTIONS) && ref !== baseRef) {
-    console.error(`✗ In CI the contract is read only from the base branch (${baseRef}), not ${ref}.`);
+  // origin/develop is allowed as well: main has no contract before its first release.
+  if ((process.env.CI || process.env.GITHUB_ACTIONS) && ref !== baseRef && ref !== 'origin/develop') {
+    console.error(`✗ In CI the contract is read only from the base branch (${baseRef}) or origin/develop, not ${ref}.`);
     process.exit(2);
   }
   manifestText = execFileSync('git', ['show', `${ref}:seo-contract/production-manifest.json`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -112,13 +113,6 @@ for (const p of paths) {
   }
 }
 
-// OG/Twitter images must still serve.
-const imgs = [...new Set(Object.values(cand).flatMap((u) => [u.ogImage, u.twitterImage]).filter(Boolean))];
-await pool(imgs, 6, async (u) => {
-  const s = await headStatus(u.replace('{origin}', base), headers, base);
-  if (s !== 200) fail(u, 'image status', 200, s);
-});
-
 // Sitemap membership and new URLs.
 const sm = await trustedChain(base + '/sitemap.xml');
 const candSitemap = parseSitemap(await sm.final.text()).map((u) => ({ ...u, loc: relOrigin(u.loc, base) }));
@@ -141,6 +135,23 @@ for (const [loc, u] of now) {
   else report(p, 'new URL', 'in sitemap, 200, self-canonical');
   cand[p] = c;
 }
+
+// OG/Twitter images must still serve, those of new sitemap pages included.
+const imgs = [...new Set(Object.values(cand).flatMap((u) => [u.ogImage, u.twitterImage]).filter(Boolean))];
+await pool(imgs, 6, async (u) => {
+  const s = await headStatus(u.replace('{origin}', base), headers, base);
+  if (s !== 200) fail(u, 'image status', 200, s);
+});
+
+// The public API is documented in llms.txt and openapi.json: each answer must
+// still carry its fields, and its prices must be the ones on /pricing.
+const api = {};
+await pool(Object.keys(API_FIELDS), 4, async (p) => {
+  const { final } = await trustedChain(base + p);
+  try { api[p] = await final.json(); } catch { api[p] = null; }
+  for (const problem of apiProblems(p, api[p])) fail(p, 'public API', 'documented fields', problem);
+});
+for (const problem of priceProblems(api['/api/public/pricing'], cand['/pricing']?.jsonld)) fail('/api/public/pricing', 'prices', 'same as /pricing', problem);
 
 // Internal links: every link from every candidate page resolves; no trailing slashes.
 const known = new Set(Object.keys(cand));

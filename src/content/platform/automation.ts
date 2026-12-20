@@ -100,7 +100,7 @@ export const automation: PageContent = {
         },
         {
           title: "No-show risk reminders",
-          body: "Every confirmed order gets the 24-hour reminder; there is no extra nudge for likely no-shows yet."
+          body: "A session booked more than a day ahead gets one reminder about 24 hours before; there is no extra nudge for likely no-shows yet."
         },
         {
           title: "OTA and marketplace sync",

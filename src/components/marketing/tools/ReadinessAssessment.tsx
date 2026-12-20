@@ -15,13 +15,10 @@ export function ReadinessAssessment() {
   const band = score !== null ? getReadinessBand(score) : null;
 
   function selectAnswer(questionIndex: number, points: number) {
-    setAnswers((prev) => {
-      const next = [...prev];
-      next[questionIndex] = points;
-      return next;
-    });
+    const next = answers.map((a, i) => (i === questionIndex ? points : a));
+    setAnswers(next);
 
-    if (!hasTrackedCompletion.current) {
+    if (!hasTrackedCompletion.current && next.every((a) => a !== null)) {
       hasTrackedCompletion.current = true;
       event("calculator_completed", { calculator: "readiness_assessment" });
     }

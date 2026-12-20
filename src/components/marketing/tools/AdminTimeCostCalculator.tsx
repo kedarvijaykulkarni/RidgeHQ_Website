@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateAdminTimeCost } from "@/lib/calculators/adminTimeCost";
 
 function formatCurrency(n: number) {
@@ -45,7 +46,7 @@ export function AdminTimeCostCalculator() {
               min={0}
               className={inputClass}
               value={hoursPerWeek}
-              onChange={(e) => { setHoursPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setHoursPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -58,7 +59,7 @@ export function AdminTimeCostCalculator() {
               min={0}
               className={inputClass}
               value={hourlyCost}
-              onChange={(e) => { setHourlyCost(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setHourlyCost(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -72,7 +73,7 @@ export function AdminTimeCostCalculator() {
               max={52}
               className={inputClass}
               value={weeksPerYear}
-              onChange={(e) => { setWeeksPerYear(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setWeeksPerYear(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>

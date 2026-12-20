@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkLead, isBot, submitLeadToZoho, type SubmitResult } from "@/lib/zoho/submitLead";
+import { checkLead, isBot, submitLeadToZoho, withSource, type SubmitResult } from "@/lib/zoho/submitLead";
+import { SOURCE_FIELD } from "@/lib/zoho/leadSource";
+import { allowLead } from "@/lib/zoho/leadLimit";
 import { siteUrl } from "@/lib/config/site";
 
-const MAX_BODY_BYTES = 32 * 1024;
+// Every field at its limit in a three-byte script, percent-encoded, is about 55 KB.
+const MAX_BODY_BYTES = 64 * 1024;
 
 /**
  * Lead form submission. The form posts here; this route forwards the lead to
@@ -11,7 +14,7 @@ const MAX_BODY_BYTES = 32 * 1024;
  *
  * fetch() callers (Accept: application/json) get JSON. A plain form post
  * (no JavaScript) gets a 303 to /thank-you, or back to the form page at
- * `?lead=failed#lead-failed`, where CSS :target shows the failure notice.
+ * `?lead=failed#lead-failed` (or `unconfirmed`), where CSS :target shows the notice.
  */
 export async function POST(request: NextRequest) {
   const wantsJson = (request.headers.get("accept") ?? "").includes("application/json");
@@ -33,13 +36,15 @@ export async function POST(request: NextRequest) {
   const check = checkLead(entries);
   if (!check.ok) return reply(request, wantsJson, 400, { ok: false, error: "invalid", fields: check.invalid });
 
+  if (!allowLead(clientIp(request))) return reply(request, wantsJson, 429, { ok: false, error: "too_many" });
+
   const returnUrl = new URL("/thank-you", siteOrigin(request)).toString();
-  const result: SubmitResult = await submitLeadToZoho(check.fields, returnUrl);
+  const result: SubmitResult = await submitLeadToZoho(withSource(check.fields, form.get(SOURCE_FIELD)), returnUrl);
   if (result === "accepted") return reply(request, wantsJson, 200, { ok: true });
 
   // No personal data in the log: only what happened.
   console.warn(`[lead] Zoho submission ${result}`);
-  return reply(request, wantsJson, result === "unreachable" ? 504 : 502, { ok: false, error: result });
+  return reply(request, wantsJson, result === "rejected" ? 502 : 504, { ok: false, error: result });
 }
 
 type Payload = { ok: true } | { ok: false; error: string; fields?: string[] };
@@ -47,8 +52,13 @@ type Payload = { ok: true } | { ok: false; error: string; fields?: string[] };
 function reply(request: NextRequest, wantsJson: boolean, status: number, payload: Payload) {
   if (wantsJson) return NextResponse.json(payload, { status, headers: { "cache-control": "no-store" } });
   // Relative Location: the browser resolves it against the page's own host.
-  const location = payload.ok ? "/thank-you" : backToForm(request.headers.get("referer"), siteOrigin(request));
+  const location = payload.ok ? "/thank-you" : backToForm(request.headers.get("referer"), siteOrigin(request), payload.error === "unconfirmed" ? "unconfirmed" : "failed");
   return new NextResponse(null, { status: 303, headers: { location, "cache-control": "no-store" } });
+}
+
+/** The visitor's address as Vercel reports it, or null when nothing is in front of the app. */
+function clientIp(request: NextRequest): string | null {
+  return request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? null;
 }
 
 /**
@@ -108,8 +118,8 @@ async function readCapped(request: NextRequest, max: number): Promise<string | n
   return new TextDecoder().decode(Buffer.concat(chunks));
 }
 
-/** The path the form was on (same origin only), marked as failed. */
-function backToForm(referer: string | null, origin: string): string {
+/** The path the form was on (same origin only), marked with what happened. */
+function backToForm(referer: string | null, origin: string, outcome: "failed" | "unconfirmed"): string {
   let path = "/contact";
   if (referer) {
     try {
@@ -120,5 +130,5 @@ function backToForm(referer: string | null, origin: string): string {
       // keep /contact
     }
   }
-  return `${path}?lead=failed#lead-failed`;
+  return `${path}?lead=${outcome}#lead-${outcome}`;
 }

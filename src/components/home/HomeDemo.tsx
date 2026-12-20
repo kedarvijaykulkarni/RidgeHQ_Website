@@ -27,6 +27,7 @@ function useHomeState() {
   const [sunsetDay, setSunsetDay] = useState(SATURDAY);
   const [gearBlocked, setGearBlocked] = useState(false);
   const [paid, setPaid] = useState(false);
+  const [undone, setUndone] = useState<Record<string, number>>({});
   const [log, setLog] = useState<(Omit<LogEntry, "onUndo"> & { undoable?: boolean })[]>([
     { id: "mcp", time: "08:12", who: "MCP", text: "“Ops-Claude” ran list_today_sessions" },
     { id: "open", time: "07:55", who: "Staff", text: "Nok (Manager) opened the register" },
@@ -36,15 +37,18 @@ function useHomeState() {
       sunsetDay,
       gearBlocked,
       paid,
+      undone,
       booked: paid ? 8 : 6,
       log: log.map((e): LogEntry => ({
         ...e,
         onUndo: e.undoable
           ? () => {
               setSunsetDay(SATURDAY);
+              setUndone((u) => ({ ...u, [e.id]: (u[e.id] ?? 0) + 1 }));
               setLog((l) => [
-                { id: "undo", time: "10:42", who: "Staff", text: "Undo · reschedule_session reversed · Sunset Fun Dive back on Sat 19 Dec" },
-                ...l.map((x) => ({ ...x, undoable: false })),
+                { id: `undo-${l.length}`, time: "10:42", who: "Staff", text: "Undo · reschedule_session reversed · Sunset Fun Dive back on Sat 19 Dec" },
+                // The move can be confirmed again, so the old entry gives up its id.
+                ...l.map((x) => ({ ...x, id: x.id === e.id ? `${x.id}-${l.length}` : x.id, undoable: false })),
               ]);
               announce("Undone. Sunset Fun Dive is back on Saturday 16:00.");
             }
@@ -67,7 +71,7 @@ function useHomeState() {
         }
       },
     }),
-    [sunsetDay, gearBlocked, paid, log],
+    [sunsetDay, gearBlocked, paid, undone, log],
   );
 }
 
@@ -180,7 +184,7 @@ const ACTIONS: CopilotAction[] = [
 ];
 
 export function HomeCopilot({ className }: { className?: string }) {
-  const { confirm } = useHome();
+  const { confirm, undone } = useHome();
   return (
     <CopilotPanel
       id="copilot"
@@ -190,6 +194,7 @@ export function HomeCopilot({ className }: { className?: string }) {
       answer="Two things. Reg #R-188 passed its service date on 14 Dec but still shows as available. And the 16:00 Sunset Fun Dive is forecast at 16 kn, over your 15 kn boat limit. Sunday 16:00 looks calmer at 11 kn."
       actions={ACTIONS}
       onConfirm={confirm}
+      undone={undone}
     />
   );
 }

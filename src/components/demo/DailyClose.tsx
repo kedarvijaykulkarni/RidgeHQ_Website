@@ -47,6 +47,7 @@ export function DailyClose({
 
   const onClose = () => {
     const diff = cashVariance(counted, expected);
+    if (diff === null) return;
     setClosed({ diff });
     setStatus(`Day closed. Cash difference ${formatMoney(diff, data.currency)}.`);
   };

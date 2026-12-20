@@ -51,7 +51,7 @@ describe("CustomLeadForm", () => {
       ["Website", "Website", "Website", false, 255],
       ["Address_-_City", "Address - City", "City", true, 255],
       ["Address_-_Country_/_Region", "Address - Country / Region", "Country / Region", true, null],
-      ["Description", "Description", "Tell us about your operation and challenges", false, null],
+      ["Description", "Description", "Tell us about your operation and challenges", false, 5000],
     ];
     for (const [id, name, label, required, max] of expected) {
       const el = document.getElementById(id) as HTMLInputElement;
@@ -101,6 +101,42 @@ describe("CustomLeadForm", () => {
     expect(global.fetch).toHaveBeenCalledTimes(1);
     await act(async () => resolve({ ok: true, status: 200, json: async () => ({ ok: true }) }));
     expect(push).toHaveBeenCalledTimes(1);
+  });
+
+  it("doesn't invite a second copy when the answer is missing or unclear", async () => {
+    for (const body of [{ ok: false, error: "unconfirmed" }, {}]) {
+      answer(504, body);
+      const { unmount } = render(<CustomLeadForm />);
+      fill();
+      await submit();
+      expect(liveError()?.textContent).toContain("couldn't confirm");
+      unmount();
+    }
+  });
+
+  it("gives up after twenty seconds instead of sending forever", async () => {
+    jest.useFakeTimers();
+    global.fetch = jest.fn(
+      (_url, init) => new Promise((_r, reject) => init.signal.addEventListener("abort", () => reject(new Error("aborted")))),
+    ) as unknown as typeof fetch;
+    render(<CustomLeadForm />);
+    fill();
+    await submit();
+    await act(async () => void jest.advanceTimersByTime(20_000));
+    expect(liveError()?.textContent).toContain("couldn't confirm");
+    jest.useRealTimers();
+  });
+
+  it("doesn't pull a visitor to /thank-you after they have left the page", async () => {
+    let resolve!: (v: unknown) => void;
+    global.fetch = jest.fn(() => new Promise((r) => (resolve = r))) as unknown as typeof fetch;
+    const { unmount } = render(<CustomLeadForm source="demo" />);
+    fill();
+    await submit();
+    expect(String((global.fetch as jest.Mock).mock.calls[0][1].body)).toContain("lead_source=demo");
+    unmount();
+    await act(async () => resolve({ ok: true, status: 200, json: async () => ({ ok: true }) }));
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("names the fields the server refused", async () => {

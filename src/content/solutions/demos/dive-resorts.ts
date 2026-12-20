@@ -61,7 +61,7 @@ export const diveResortsDemo: IndustryDemo = {
     },
     {
       who: "Tool",
-      text: "check_availability(session=\"Morning 2-tank · Cape Kri & Sardine Reef\", date=\"2026-12-24\")"
+      text: "list_sessions(date=\"2026-12-24\")"
     },
     {
       who: "Assistant",

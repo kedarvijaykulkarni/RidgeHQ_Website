@@ -34,7 +34,7 @@ export const activityPlatform: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Industries",

@@ -21,7 +21,7 @@ In a spreadsheet or a basic booking tool, the easy way to handle a change is to 
 
 ## How Credit-Note-on-Change Works
 
-RidgeHQ takes the approach accountants already expect: a settled order is never rewritten. When a paid order changes, the platform records a credit note against it instead of silently editing the amounts. The original order stays exactly as it was issued, and the credit note shows the adjustment.
+RidgeHQ takes the approach accountants already expect: a settled order is never rewritten. When a paid order changes, the platform records a credit note against it instead of silently editing the amounts. Moving a guest to another session at the same price changes no money, so it goes into the audit log without a credit note. The original order stays exactly as it was issued, and the credit note shows the adjustment.
 
 The result is an append-only history for each booking. Anyone reviewing the order later can see what was originally sold and every adjustment made since, rather than only the latest state.
 

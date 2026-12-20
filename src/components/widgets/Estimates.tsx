@@ -14,21 +14,31 @@ export interface EstimateInput {
 }
 type Values = Record<string, number>;
 
-/** The sums behind each calculator. Inputs are read by key. */
+/** The sums behind each calculator. Inputs are read by key; null means there is nothing to divide by. */
 export const FORMULAS = {
   adminTime: (v: Values) => Math.round(v.hours * v.rate * v.weeks),
   noShow: (v: Values) => Math.round((v.bookings * v.value * v.rate * v.weeks) / 100),
-  emptyPlaces: (v: Values) => Math.round((v.bookings * v.rate * v.weeks) / 100),
+  emptyPlaces: (v: Values) => (v.bookings * v.rate * v.weeks) / 100,
   resold: (v: Values) => Math.round((v.bookings * v.value * v.rate * v.weeks * v.resell) / 10000),
-  utilisation: (v: Values) => (v.staff * v.hours ? Math.round((v.taught / (v.staff * v.hours)) * 100) : 0),
+  utilisation: (v: Values) => (v.staff * v.hours ? Math.round((v.taught / (v.staff * v.hours)) * 100) : null),
   freeHours: (v: Values) => Math.max(0, v.staff * v.hours - v.taught),
-  fleetUse: (v: Values) => (v.units * v.hours ? Math.round((v.rented / (v.units * v.hours)) * 100) : 0),
+  fleetUse: (v: Values) => (v.units * v.hours ? Math.round((v.rented / (v.units * v.hours)) * 100) : null),
   fleetIdle: (v: Values) => Math.max(0, v.units * v.hours - v.rented) * v.price,
   groupPlaces: (v: Values) => Math.round(v.staff * (1 - v.privates / 100)) * v.pupils,
   groupRevenue: (v: Values) => Math.round(v.staff * (1 - v.privates / 100)) * v.pupils * v.price,
   commission: (v: Values) => Math.round((v.bookings * v.value * v.fee * 12) / 100),
-  breakEven: (v: Values) => Math.ceil(v.fixed / (v.value * (1 - v.variable / 100))),
+  // Multiplied out first, so 100 at 80% leaves exactly 20 and not 19.999…
+  breakEven: (v: Values) => (v.fixed <= 0 ? 0 : v.value * (100 - v.variable) > 0 ? Math.ceil((v.fixed * 100) / (v.value * (100 - v.variable))) : null),
 } as const;
+
+/** What a result box shows. A small amount is "<1", never a misleading 0. */
+export function formatEstimate(n: number | null, prefix = "", suffix = ""): string {
+  if (n === null) return "N/A";
+  if (n > 0 && n < 1) return `<${prefix}1${suffix}`;
+  return `${prefix}${Math.round(n).toLocaleString("en-US")}${suffix}`;
+}
+
+const overbooked = (formula: string, n: number | null) => (formula === "utilisation" || formula === "fleetUse") && n !== null && n > 100;
 
 export interface EstimateResult {
   formula: keyof typeof FORMULAS;
@@ -101,10 +111,9 @@ export function EstimateCard({
           <div key={r.formula}>
             <dt className="text-[13px] text-ink-2">{r.label}</dt>
             <dd className="num mt-1 text-[30px] leading-tight font-bold">
-              {r.prefix}
-              {FORMULAS[r.formula](values).toLocaleString("en-US")}
-              {r.suffix}
+              {formatEstimate(FORMULAS[r.formula](values), r.prefix, r.suffix)}
             </dd>
+            {overbooked(r.formula, FORMULAS[r.formula](values)) ? <dd className="text-[13px] font-medium">More booked than available. Check the numbers.</dd> : null}
           </div>
         ))}
       </dl>

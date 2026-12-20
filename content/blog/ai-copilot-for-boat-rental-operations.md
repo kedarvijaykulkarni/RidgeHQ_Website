@@ -40,7 +40,7 @@ Medium- and high-risk actions need an explicit confirmation before anything chan
 
 ## The Records Underneath
 
-The Copilot is only as reliable as the records it reads. Each client has one profile with certifications, waivers and booking history. Waivers are built in: each participant signs with a typed e-signature, with conditional questions where you need them. Paid orders are never edited in place; a change is recorded as a credit note, so the money trail stays intact whether a person or the Copilot made the scheduling change. Card payments go directly to your own Stripe account, with 0% platform commission on direct bookings.
+The Copilot is only as reliable as the records it reads. Each client has one profile with certifications, waivers and booking history. Waivers are built in: each participant signs with a typed e-signature, with conditional questions on Grow and Scale. Paid orders are never edited in place; a change is recorded as a credit note, so the money trail stays intact whether a person or the Copilot made the scheduling change. Online card payments go to your own account with a payment provider (ask us which one is live in your country), with 0% platform commission on direct bookings.
 
 ## Key takeaways
 

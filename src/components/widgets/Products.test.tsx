@@ -22,6 +22,23 @@ describe("rental counter", () => {
     expect((await axe(container)).violations).toEqual([]);
     fireEvent.click(button("New hire"));
     expect(button(/Simulate card payment/).disabled).toBe(false);
+    // The bike just handed over is gone until it is back.
+    fireEvent.click(screen.getByRole("radio", { name: "56" }));
+    expect((screen.getByRole("radio", { name: /#R-56-02/ }) as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it("takes the hired unit off the gear board on the same page", () => {
+    const v = productVisuals["rental-app"];
+    render(
+      <StoryScope>
+        {v.hero}
+        {v.s1}
+      </StoryScope>,
+    );
+    const row = () => screen.getByRole("row", { name: /#R-56-02/ }).textContent;
+    expect(row()).toContain("Available");
+    fireEvent.click(button(/Simulate card payment/));
+    expect(row()).toContain("Reserved");
   });
 });
 
@@ -47,7 +64,18 @@ describe("waiver form and roster", () => {
     answer(2, "Yes");
     fireEvent.click(button("Simulate signing"));
     expect(container.textContent).toContain("4/4 waivers valid");
+    expect(container.textContent).toContain("Ready to start");
     expect((await axe(container)).violations).toEqual([]);
+    // A heart condition without a doctor's clearance is signed, but not ready.
+    fireEvent.click(button("Reset"));
+    answer(0, "Yes");
+    answer(1, "Yes");
+    answer(2, "No");
+    answer(3, "Yes");
+    fireEvent.change(screen.getByLabelText("Type the full name to sign"), { target: { value: "Arjun M." } });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(button("Simulate signing"));
+    expect(container.textContent).toContain("Not ready: 1 medical to check");
   });
 });
 

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/marketing/Header";
@@ -113,9 +112,7 @@ export default function RootLayout({
             ]
           }}
         />
-        <Suspense fallback={null}>
-          <GoogleAnalyticsPageView />
-        </Suspense>
+        <GoogleAnalyticsPageView />
         <CTAEventTracker />
         <ClickTracker />
         <AIReferralTracker />

@@ -55,16 +55,17 @@ jobs:
       # SEO/URL contract gate (MIGRATION-PLAN PR 1): serve this build and
       # compare it with the production contract on the base branch, never the
       # branch under test. Only 127.0.0.1 is fetched. The report goes to the
-      # job summary. A base branch without a contract yet (main before the
-      # first release that carries it) is skipped with a notice.
+      # job summary. main has no contract before the first release that carries
+      # one; develop's copy of the same production capture is used until then.
       - name: SEO contract gate
-        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/develop'
         run: |
-          base="${GITHUB_BASE_REF:-develop}"
+          base="${GITHUB_BASE_REF:-$GITHUB_REF_NAME}"
           git fetch --no-tags --depth=1 origin "+refs/heads/$base:refs/remotes/origin/$base"
           if ! git cat-file -e "origin/$base:seo-contract/production-manifest.json" 2>/dev/null; then
-            echo "::notice::No SEO contract on $base yet; gate skipped."
-            exit 0
+            echo "::notice::No SEO contract on $base yet; using develop's."
+            base=develop
+            git fetch --no-tags --depth=1 origin "+refs/heads/$base:refs/remotes/origin/$base"
+            git cat-file -e "origin/$base:seo-contract/production-manifest.json"
           fi
           pnpm exec next start -p 3100 -H 127.0.0.1 > next-start.log 2>&1 &
           ok=0

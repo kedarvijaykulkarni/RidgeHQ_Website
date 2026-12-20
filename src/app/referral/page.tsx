@@ -17,6 +17,7 @@ export default function ReferralPage() {
         visuals={{
           hero: (
             <CustomLeadForm
+              source="referral"
               title="Hear when it opens"
               description="Leave your details and we'll write when the terms are set."
               buttonText="Keep me posted"

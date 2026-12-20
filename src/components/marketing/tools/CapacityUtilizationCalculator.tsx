@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateCapacityUtilization } from "@/lib/calculators/capacityUtilization";
 
 function formatPercent(n: number) {
@@ -44,7 +45,7 @@ export function CapacityUtilizationCalculator() {
               min={0}
               className={inputClass}
               value={unitsAvailable}
-              onChange={(e) => { setUnitsAvailable(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setUnitsAvailable(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -57,7 +58,7 @@ export function CapacityUtilizationCalculator() {
               min={0}
               className={inputClass}
               value={availableHoursPerUnitPerWeek}
-              onChange={(e) => { setAvailableHoursPerUnitPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvailableHoursPerUnitPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -70,7 +71,7 @@ export function CapacityUtilizationCalculator() {
               min={0}
               className={inputClass}
               value={bookedHoursPerWeek}
-              onChange={(e) => { setBookedHoursPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setBookedHoursPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>
@@ -85,7 +86,10 @@ export function CapacityUtilizationCalculator() {
           </div>
           <div>
             <p className="text-sm text-ink-secondary mb-1">Capacity utilization</p>
-            <p className="text-4xl font-bold text-accent">{formatPercent(utilizationPercent)}</p>
+            <p className="text-4xl font-bold text-accent">{utilizationPercent === null ? "N/A" : formatPercent(utilizationPercent)}</p>
+            {utilizationPercent !== null && utilizationPercent > 100 ? (
+              <p className="mt-2 text-sm font-medium text-ink">More hours booked than available. Check the numbers.</p>
+            ) : null}
           </div>
           <p className="text-xs text-ink-tertiary leading-relaxed">
             Formula: booked hours &divide; (units &times; available hours per unit) &times; 100. This is

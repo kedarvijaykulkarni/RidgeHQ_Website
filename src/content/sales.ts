@@ -258,13 +258,13 @@ export const caseStudiesPage: PageContent = {
     eyebrow: "Customer stories",
     title: "Customer stories, published only when they're real.",
     accent: "only when they're real.",
-    lead: "RidgeHQ is onboarding its first Design Partner pilot operators. There are no published stories yet, and we won't invent one. Here is what each story will contain, how its numbers are measured, and how yours could be the first.",
+    lead: "RidgeHQ is recruiting the first operators for its Design Partner pilot. There are no published stories yet, and we won't invent one. Here is what each story will contain, how its numbers are measured, and how yours could be the first.",
     secondary: { label: "Be our first story", href: "/design-partners" },
     chips: ["0% commission on direct bookings", "AI asks before risky changes", "Works with Claude and ChatGPT over MCP"],
   },
   facts: [
     ["Published stories", "0 so far"],
-    ["Design Partner pilot", "Now onboarding"],
+    ["Design Partner pilot", "Open to apply"],
     ["Industries", "12 activity verticals"],
     ["Integrations", `${integrations.filter((i) => i.state === "implemented").length} live today`],
   ],
@@ -276,9 +276,9 @@ export const caseStudiesPage: PageContent = {
       title: "Three numbers, measured the same way for every partner.",
       body: "Each value stays empty until the partner has checked it and agreed to publish it. Nothing below is a result.",
       cards: [
-        { label: "Admin time · awaiting partner approval", title: "Hours of admin per week", body: "How it's measured: the partner logs re-keying, rota and reconciliation time for a week before and a week after the switch." },
-        { label: "No-shows · awaiting partner approval", title: "No-show rate", body: "How it's measured: booked participants against attendance on the session roster, over the same weeks of the season." },
-        { label: "Direct share · awaiting partner approval", title: "Share of revenue booked direct", body: "How it's measured: revenue by order origin in RidgeHQ's own reports, split by website, desk and partner." },
+        { label: "Admin time · no result yet", title: "Hours of admin per week", body: "How it's measured: the partner logs re-keying, rota and reconciliation time for a week before and a week after the switch." },
+        { label: "No-shows · no result yet", title: "No-show rate", body: "How it's measured: booked participants against attendance on the session roster, over the same weeks of the season." },
+        { label: "Direct share · no result yet", title: "Share of revenue booked direct", body: "How it's measured: revenue by order origin in RidgeHQ's own reports, split by website, desk and partner." },
       ],
     },
     {
@@ -329,7 +329,7 @@ export const caseStudiesPage: PageContent = {
   ],
   faqTitle: "Questions about customer stories",
   faqs: [
-    { question: "Why are there no stories yet?", answer: "Because the first pilot operators are still being onboarded. We'd rather show an empty page than a made-up customer." },
+    { question: "Why are there no stories yet?", answer: "Because the pilot is still recruiting its first operators. We'd rather show an empty page than a made-up customer." },
     { question: "Do design partners have to publish a story?", answer: "No. A story is optional, needs your written consent, and doesn't affect your pilot either way." },
     { question: "Are the demos on this site real customers?", answer: "No. Every business, person and number in a demo is fictional, and each demo is labelled as demo data." },
   ],

@@ -9,7 +9,7 @@ function CardCover({ cover }: { cover: Cover }) {
   if (cover.kind === "photo")
     return (
       <div className={`${base} bg-soft`}>
-        <Image src={`/images/photos/${cover.src}`} alt="" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
+        <Image src={`/images/photos/${cover.src}`} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 768px) calc(50vw - 36px), 100vw" className="object-cover" />
       </div>
     );
   if (cover.kind === "copilot")

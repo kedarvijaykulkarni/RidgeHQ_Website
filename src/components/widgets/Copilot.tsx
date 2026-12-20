@@ -35,13 +35,13 @@ function ConfirmCard({ action, onConfirm }: { action: CopilotAction; onConfirm?:
 
   if (state === "cancelled")
     return (
-      <p ref={result} tabIndex={-1} className="rounded-md border border-app-border bg-app-bg px-3 py-2 text-xs text-app-muted">
+      <p ref={result} id={`confirm-${action.id}`} tabIndex={-1} className="scroll-mt-24 rounded-md border border-app-border bg-app-bg px-3 py-2 text-xs text-app-muted">
         Cancelled <code>{action.tool}</code>. Nothing changed.
       </p>
     );
   if (state === "done")
     return (
-      <p ref={result} tabIndex={-1} className="rounded-md bg-st-success/10 px-3 py-2 text-xs text-st-success-text">
+      <p ref={result} id={`confirm-${action.id}`} tabIndex={-1} className="scroll-mt-24 rounded-md bg-st-success/10 px-3 py-2 text-xs text-st-success-text">
         ✓ <code>{action.tool}</code> done. {action.done}
       </p>
     );
@@ -114,6 +114,7 @@ export function CopilotPanel({
   answer,
   actions,
   onConfirm,
+  undone = {},
   className = "",
 }: {
   id: string;
@@ -122,6 +123,8 @@ export function CopilotPanel({
   answer: string;
   actions: CopilotAction[];
   onConfirm?: (id: string) => void;
+  /** How often each action was undone. Undoing one puts its proposal back. */
+  undone?: Record<string, number>;
   className?: string;
 }) {
   return (
@@ -171,7 +174,7 @@ export function CopilotPanel({
         </div>
         <div className="space-y-3 sm:pl-7">
           {actions.map((a) => (
-            <ConfirmCard key={a.id} action={a} onConfirm={onConfirm} />
+            <ConfirmCard key={`${a.id}-${undone[a.id] ?? 0}`} action={a} onConfirm={onConfirm} />
           ))}
         </div>
       </div>

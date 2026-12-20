@@ -1,0 +1,12 @@
+import { safeUrl } from "./google-analytics";
+
+describe("safeUrl", () => {
+  it("keeps campaign parameters and drops everything else", () => {
+    expect(safeUrl("https://www.ridgehq.app/pricing?utm_source=x&email=a%40b.co&gclid=1#form")).toBe("https://www.ridgehq.app/pricing?utm_source=x&gclid=1");
+    expect(safeUrl("https://www.ridgehq.app/contact?lead=failed")).toBe("https://www.ridgehq.app/contact");
+  });
+  it("drops a campaign value that holds an email address, and sign-in details", () => {
+    expect(safeUrl("https://user:pw@example.com/a?utm_content=a@b.co")).toBe("https://example.com/a");
+  });
+  it("returns nothing for something that isn't a URL", () => expect(safeUrl("")).toBe(""));
+});

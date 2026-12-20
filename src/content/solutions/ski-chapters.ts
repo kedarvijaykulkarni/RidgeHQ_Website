@@ -36,7 +36,7 @@ const FAQ = {
   fees: {
     question: "How are instructor fees handled?",
     answer:
-      "Fee groups hold per-session, per-hour or commission rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate.",
+      "Fee groups hold per-session and per-hour rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate.",
   },
   passes: {
     question: "Does it sell lift passes?",
@@ -50,7 +50,7 @@ const FAQ = {
   money: {
     question: "What happens to the money when a paid booking changes?",
     answer:
-      "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile.",
+      "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile.",
   },
 } satisfies Record<string, Faq>;
 
@@ -526,7 +526,7 @@ export const noShows: PageContent = {
   faqs: [
     {
       question: "Does RidgeHQ send reminders before a lesson?",
-      answer: "Yes, by email. Confirmed orders get a reminder about 24 hours before their session. SMS reminders are not available today.",
+      answer: "Yes, by email. A lesson booked more than a day ahead gets a reminder about 24 hours before it starts. SMS reminders are not available today.",
     },
     {
       question: "Can we take payment or a deposit at booking?",
@@ -680,7 +680,7 @@ export const aiReady: PageContent = {
       answer:
         "Only if you allow it. A per-business setting decides which roles may see money figures, and it applies to reports, dashboards and Copilot answers alike.",
     },
-    { question: "Which AI models does the Copilot use?", answer: "The Copilot runs on Anthropic, OpenAI or Ollama models." },
+    { question: "Which AI models does the Copilot use?", answer: "Anthropic by default. On the Scale plan you can switch to OpenAI or to an Ollama model you host yourself." },
   ],
   cta: {
     title: "See the Copilot on a ski school day.",

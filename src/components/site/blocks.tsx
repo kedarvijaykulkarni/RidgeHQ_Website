@@ -164,7 +164,7 @@ export function FinalCta({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="py-16 md:py-24" aria-labelledby="cta-title">
+    <section id="book-demo" className="scroll-mt-20 py-16 md:py-24" aria-labelledby="cta-title">
       <div className="container-rh">
         <div className="relative grid items-center gap-10 overflow-hidden rounded-2xl bg-obsidian p-8 text-white md:p-12 lg:grid-cols-12">
           <div className="pointer-events-none absolute -top-20 -right-20 h-80 w-80 rounded-full bg-accent/30 blur-[100px]" aria-hidden="true" />
@@ -174,10 +174,10 @@ export function FinalCta({
             </h2>
             <p className="mt-4 text-white/70">{body}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={primary.href} className="btn-cta tap">
+              <Link href={primary.href} data-ga-event="cta_primary_click" className="btn-cta tap">
                 {primary.label}
               </Link>
-              <Link href={secondary.href} className="btn-ghost-dark tap">
+              <Link href={secondary.href} data-ga-event="cta_secondary_click" className="btn-ghost-dark tap">
                 {secondary.label}
               </Link>
             </div>

@@ -7,15 +7,23 @@ import { commissionVsPlan } from "@/lib/calculators/commissionVsPlan";
 import { formatEur, plans, type PlanId } from "@/lib/config/plans";
 
 const SLIDERS = [
-  { key: "bookings", label: "Direct bookings a month", min: 10, max: 2000, step: 10 },
+  { key: "bookings", label: "Direct bookings a month", min: 0, max: 2000, step: 1 },
   { key: "value", label: "Average booking value (€)", min: 10, max: 600, step: 5 },
-  { key: "fee", label: "Fee charged by a commission platform (%)", min: 1, max: 25, step: 0.5 },
+  { key: "fee", label: "Fee charged by a commission platform (%)", min: 0, max: 25, step: 0.5 },
 ] as const;
 const MONTHLY = { key: "monthly", label: "Its monthly fee (€)", min: 0, max: 500, step: 5 } as const;
 
 /** `monthlyFee` adds a slider for the other tool's fixed fee, starting at that amount. */
-export function CommissionCalculator({ defaultFee = 6, monthlyFee }: { defaultFee?: number; monthlyFee?: number }) {
-  const [values, setValues] = React.useState({ bookings: 320, value: 50, fee: defaultFee, monthly: monthlyFee ?? 0 });
+export function CommissionCalculator({
+  defaultFee = 6,
+  defaultBookings = 320,
+  monthlyFee,
+}: {
+  defaultFee?: number;
+  defaultBookings?: number;
+  monthlyFee?: number;
+}) {
+  const [values, setValues] = React.useState({ bookings: defaultBookings, value: 50, fee: defaultFee, monthly: monthlyFee ?? 0 });
   const [planId, setPlanId] = React.useState<PlanId>("grow");
   const tracked = React.useRef(false);
 
@@ -26,7 +34,7 @@ export function CommissionCalculator({ defaultFee = 6, monthlyFee }: { defaultFe
   }
 
   const other = monthlyFee !== undefined;
-  const sliders = other ? [SLIDERS[0], SLIDERS[1], { ...SLIDERS[2], label: "Percentage your tool takes (%)", min: 0 }, MONTHLY] : SLIDERS;
+  const sliders = other ? [SLIDERS[0], SLIDERS[1], { ...SLIDERS[2], label: "Percentage your tool takes (%)" }, MONTHLY] : SLIDERS;
   const plan = plans.find((p) => p.id === planId)!;
   const { commissionPerYear, planPerYear, kept } = commissionVsPlan({
     bookingsPerMonth: values.bookings,

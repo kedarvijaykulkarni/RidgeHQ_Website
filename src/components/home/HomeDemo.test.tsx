@@ -54,6 +54,15 @@ it("confirming the move updates planner, conditions and log, and Undo reverses i
   expect(widget("conditions-demo").getByText("Outside limits")).toBeTruthy();
   expect(screen.getByText(/reschedule_session reversed/)).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  // The proposal comes back, so "See the proposed fix" still leads somewhere.
+  confirm("move");
+  expect(widget("conditions-demo").getByText("Resolved")).toBeTruthy();
+});
+
+it("keeps the proposal's anchor after Cancel", () => {
+  setup();
+  fireEvent.click(widget("confirm-move").getByRole("button", { name: "Cancel" }));
+  expect(document.getElementById("confirm-move")?.textContent).toContain("Nothing changed");
 });
 
 it("confirming the gear block moves the unit to maintenance and focuses the result", () => {

@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
-import { isGoogleAnalyticsEnabled, pageview } from "@/lib/analytics/google-analytics";
+import { usePathname } from "next/navigation";
+import { pageview } from "@/lib/analytics/google-analytics";
 
-// Fires a GA pageview on every App Router client-side navigation. The
-// landing page view is already sent by the `config` call in GoogleAnalytics'
-// init script, so the first run is skipped — otherwise every visit would
-// count its landing page twice. A no-op in development, on localhost, or
-// when GA isn't configured — see lib/analytics/google-analytics.ts.
+// Fires a GA pageview on every App Router client-side navigation. The landing
+// page view is already sent by the `config` call in GoogleAnalytics, so the
+// first run is skipped; otherwise every visit would count its landing page
+// twice. A no-op in development, on localhost, or when GA isn't configured.
 export function GoogleAnalyticsPageView() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const isLanding = useRef(true);
 
   useEffect(() => {
@@ -19,14 +17,8 @@ export function GoogleAnalyticsPageView() {
       isLanding.current = false;
       return;
     }
-    if (!isGoogleAnalyticsEnabled()) return;
-    if (!pathname) return;
-
-    const query = searchParams?.toString();
-    const url = query ? `${pathname}?${query}` : pathname;
-
-    pageview(url);
-  }, [pathname, searchParams]);
+    pageview();
+  }, [pathname]);
 
   return null;
 }

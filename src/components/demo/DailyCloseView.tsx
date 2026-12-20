@@ -166,6 +166,7 @@ export function DailyCloseView({
                 id={`${id}-counted`}
                 type="number"
                 inputMode="decimal"
+                min="0"
                 step="0.01"
                 {...(onCounted
                   ? { value: counted, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onCounted(e.target.value) }
@@ -177,7 +178,9 @@ export function DailyCloseView({
                 Expected <span className="font-mono">{m(t.expected)}</span> (float {m(data.float)} + cash)
               </span>
               <span id={`${id}-var`}>
-                {diff === 0 ? (
+                {diff === null ? (
+                  <span className="app-badge app-badge-warning">Enter the counted amount</span>
+                ) : diff === 0 ? (
                   <span className="app-badge app-badge-success">Matches</span>
                 ) : (
                   <span className="app-badge app-badge-warning">
@@ -190,7 +193,8 @@ export function DailyCloseView({
               type="button"
               id={`${id}-close`}
               onClick={onClose}
-              className="app-btn app-btn-primary mt-3 min-h-11 w-full text-sm"
+              disabled={diff === null}
+              className="app-btn app-btn-primary mt-3 min-h-11 w-full text-sm disabled:opacity-60"
             >
               Simulate close day
             </button>

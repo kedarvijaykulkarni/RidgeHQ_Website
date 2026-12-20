@@ -12,6 +12,7 @@ export default function DesignPartnersPage() {
       visuals={{
         hero: (
           <CustomLeadForm
+            source="pilot"
             title="Apply for the pilot"
             description="The founder replies personally. If RidgeHQ isn't a fit yet, we'll say so."
             buttonText="Apply to the pilot"

@@ -120,7 +120,7 @@ export default function PricingPage() {
             Not sure which plan fits?
           </h2>
           <div className="mt-10">
-            <CustomLeadForm title="Pricing enquiry" description="Tell us about your operation and we'll say which plan fits." buttonText="Ask about pricing" />
+            <CustomLeadForm source="pricing" title="Pricing enquiry" description="Tell us about your operation and we'll say which plan fits." buttonText="Ask about pricing" />
           </div>
         </div>
       </section>

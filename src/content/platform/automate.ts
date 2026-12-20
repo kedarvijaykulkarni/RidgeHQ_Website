@@ -89,7 +89,7 @@ export const automate: PageContent = {
       body: "At the hour you choose, RidgeHQ checks the day and lists what needs a decision. Confirmations, reminders and released checkout holds have already gone out overnight.",
       bullets: [
         "Confirmation email when an order confirms",
-        "Reminder email about 24 hours before each session",
+        "Reminder email about 24 hours before a booked session",
         "Overdue gear and fleet service flagged daily"
       ],
       links: [
@@ -122,7 +122,7 @@ export const automate: PageContent = {
       body: "Online bookings collect each participant's waiver at checkout. Walk-ins sign at the hut. The booking shows who is done, so the instructor isn't chasing paper on the beach.",
       bullets: [
         "One waiver per participant, not per booking",
-        "Questions that adapt to the activity",
+        "Conditional questions on Grow and Scale",
         "Included in the platform, not metered"
       ],
       links: [
@@ -141,10 +141,10 @@ export const automate: PageContent = {
       id: "ask-from-the-assistant",
       step: "04 — Connect your AI",
       title: "Ask from the assistant you already use.",
-      body: "Connect Claude or ChatGPT to your account over MCP. The token carries a staff role, the same tools and the same confirm rules as the built-in Copilot, and you can revoke it at any time.",
+      body: "Connect Claude or ChatGPT to your account over MCP. The token carries a staff role and follows the same confirm rules as the built-in Copilot, and you can revoke it at any time. It can't create or cancel a booking or refund money.",
       bullets: [
         "Revocable token with a staff role",
-        "Same tool registry as the Copilot",
+        "The Copilot's scheduling and lookup tools, without the money ones",
         "Grow and Scale plans"
       ],
       links: [

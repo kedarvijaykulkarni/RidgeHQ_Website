@@ -33,7 +33,7 @@ export const products: Product[] = [
     href: "/products/waiver-app",
     status: "available",
     lastUpdated: "2026-12-20",
-    description: "A digital waiver for every participant, with a typed e-signature and questions that adapt. Included, not a metered add-on.",
+    description: "A digital waiver for every participant, with a typed e-signature. Included, not a metered add-on. Conditional questions come with Grow and Scale.",
   },
   {
     title: "Channel Manager",

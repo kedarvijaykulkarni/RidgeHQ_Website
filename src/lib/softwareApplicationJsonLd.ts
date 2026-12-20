@@ -49,7 +49,7 @@ export function softwareApplicationJsonLd() {
     name: "RidgeHQ",
     alternateName: ["RidgeHQ App", "RidgeHQ Software"],
     description:
-      "Booking, scheduling and operations software for activity businesses. Sessions, staff, gear, boats, customers and payments share one plan, with an AI copilot that asks before it changes anything.",
+      "Booking, scheduling and operations software for activity businesses. Sessions, staff, gear, boats, customers and payments share one plan, with an AI copilot that asks before any medium- or high-risk change.",
     url: siteUrl,
     image: abs("/opengraph-image"),
     screenshot: abs("/images/product/dash-responsive-desktop.webp"),
@@ -100,12 +100,7 @@ export function productSoftwareJsonLd(product: Product, screenshotPath: string) 
     screenshot: abs(screenshotPath),
     isPartOf: { "@id": SOFTWARE_ID },
     publisher: { "@id": ORG_ID },
-    offers: {
-      ...ridgeHqOffer(),
-      availability:
-        product.status === "early-access"
-          ? "https://schema.org/PreOrder"
-          : ridgeHqOffer().availability,
-    },
+    // Nothing to order yet for a module still in early access.
+    ...(product.status === "early-access" ? {} : { offers: ridgeHqOffer() }),
   };
 }

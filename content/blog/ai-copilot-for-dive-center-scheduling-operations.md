@@ -31,7 +31,7 @@ Many products add AI as a separate chat widget that talks to the system through 
 
 RidgeHQ takes the opposite approach. Every change the copilot can make is a tool that calls the exact same service function the matching admin screen calls, with the same permission checks. When the copilot reschedules a session, it goes through the same code path as a manager rescheduling that session in the Event Planner. The planner's own rules still apply—an instructor assignment that overlaps another session is refused, whether a person or the copilot made it.
 
-The copilot also isn't tied to one AI vendor. A business can run it on Anthropic, OpenAI, or a local Ollama instance, configured in Settings.
+The copilot also isn't tied to one AI vendor. On the Scale plan, a business can run it on Anthropic, OpenAI, or a local Ollama instance, configured in Settings.
 
 ## What the Copilot Reads for You
 

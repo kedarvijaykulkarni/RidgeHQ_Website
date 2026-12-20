@@ -27,4 +27,11 @@ describe("calculateBreakEven", () => {
     });
     expect(negativeMargin.breakEvenBookingsPerMonth).toBe(Infinity);
   });
+
+  it("counts in whole cents, and needs no bookings without fixed costs", () => {
+    const at = (fixedCostsPerMonth: number, avgBookingValue: number, variableCostPerBooking: number) =>
+      calculateBreakEven({ fixedCostsPerMonth, avgBookingValue, variableCostPerBooking }).breakEvenBookingsPerMonth;
+    expect(at(1000, 19.99, 9.99)).toBe(100);
+    expect(at(0, 10, 20)).toBe(0);
+  });
 });

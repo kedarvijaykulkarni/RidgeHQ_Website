@@ -4,9 +4,8 @@ import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { DailyClose } from "@/components/demo/DailyClose";
 import type { Visuals } from "@/components/site/DesignPage";
 import { FlowDemo, ListBoard, StatBoard } from "@/components/widgets/Boards";
-import { GearInventory } from "@/components/widgets/GearInventory";
 import { IndustryCopilot } from "@/components/widgets/IndustryCopilot";
-import { LivePlanner } from "@/components/widgets/live";
+import { LiveGear, LivePlanner } from "@/components/widgets/live";
 import { RentalCounter, WaiverForm, WaiverRoster } from "@/components/widgets/Products";
 import { SeatSync } from "@/components/widgets/Sales";
 import { ConditionsBoard } from "@/components/widgets/Stories";
@@ -62,7 +61,7 @@ export const productVisuals: Record<string, Visuals> = {
         views={[
           {
             label: "Today",
-            tiles: [["Today's sessions", "5"], ["Participants", "34"], ["Revenue today", "฿48,600"], ["Outstanding balance", "฿7,200"]],
+            tiles: [["Today's sessions", "6"], ["Booked places", "44"], ["Revenue today", "฿48,600"], ["Outstanding balance", "฿7,200"]],
             barsTitle: "Revenue by origin",
             bars: [
               { label: "Online", value: "฿22,600", share: 100 },
@@ -111,7 +110,7 @@ export const productVisuals: Record<string, Visuals> = {
       />
     ),
     s1: (
-      <GearInventory
+      <LiveGear
         id="gear"
         title="Gear · Bikes"
         units={[
@@ -190,7 +189,7 @@ export const productVisuals: Record<string, Visuals> = {
         person="Arjun M."
         questions={[
           { id: "swim", text: "Can you swim 50 m?", followUp: { when: "No", id: "vest", text: "Are you comfortable in water wearing a life vest?" } },
-          { id: "heart", text: "Heart condition, epilepsy or recent surgery?", followUp: { when: "Yes", id: "doctor", text: "Has a doctor cleared you for rafting?" } },
+          { id: "heart", text: "Heart condition, epilepsy or recent surgery?", followUp: { when: "Yes", id: "doctor", text: "Has a doctor cleared you for rafting?", flag: "No" } },
           { id: "grade", text: "Rafted grade III or higher before?" },
         ]}
       />
@@ -204,10 +203,11 @@ export const productVisuals: Record<string, Visuals> = {
         rows={[
           { id: "priya", cells: ["Priya N.", good("Valid"), "Not yet"] },
           { id: "rohan", cells: ["Rohan N.", good("Valid"), "Not yet"] },
+          { id: "arjun", cells: ["Arjun M.", warn("Not signed"), "Not yet"] },
         ]}
         actions={[
           { label: "Priya checks in", patch: { priya: ["Priya N.", good("Valid"), good("Checked in")] }, result: "Priya N. is checked in from her own phone." },
-          { label: "Rohan checks in", patch: { rohan: ["Rohan N.", good("Valid"), good("Checked in")] }, result: "Rohan N. is checked in. 2 of 2 on this order." },
+          { label: "Rohan checks in", patch: { rohan: ["Rohan N.", good("Valid"), good("Checked in")] }, result: "Rohan N. is checked in. 2 of 3 on this order; Arjun still has to sign." },
         ]}
       />
     ),
@@ -280,6 +280,7 @@ export const productVisuals: Record<string, Visuals> = {
     ),
     "early-access": (
       <CustomLeadForm
+        source="channels"
         title="Early-access request"
         description="Tell us which channels you sell on today and roughly how much comes through them."
         buttonText="Request early access"

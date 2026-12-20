@@ -35,15 +35,22 @@ describe("daily close model", () => {
     expect(t.expected).toBe(100);
   });
 
-  it("computes the variance in cents and treats bad input as 0", () => {
+  it("computes the variance in cents and refuses a blank, negative or malformed amount", () => {
     expect(cashVariance("137", 157)).toBe(-20);
     expect(cashVariance("157.10", 157)).toBe(0.1);
-    expect(cashVariance("", 157)).toBe(-157);
+    for (const bad of ["", "-5", "1e2", "157.005"]) expect(cashVariance(bad, 157)).toBeNull();
     expect(formatMoney(-20, "EUR")).toBe("−€20.00");
   });
 });
 
 describe("DailyClose widget", () => {
+  it("won't close the day without a counted amount", () => {
+    const { container } = render(<DailyClose data={dailyCloseDemo} idPrefix={id} />);
+    fireEvent.change(container.querySelector("input")!, { target: { value: "" } });
+    expect(container.textContent).toContain("Enter the counted amount");
+    expect((screen.getByRole("button", { name: "Simulate close day" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it("shows Matches, then Short when counted cash is below expected, and closes the day", async () => {
     render(<DailyClose data={dailyCloseDemo} idPrefix={id} />);
     expect(screen.getByText("Matches")).toBeTruthy();

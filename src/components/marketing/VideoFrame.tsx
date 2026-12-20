@@ -11,8 +11,8 @@ interface VideoFrameProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Same browser-chrome shell as <ScreenshotFrame />, but plays a short,
- * muted, looping clip instead of a still. Replaces heavyweight animated
+ * Same browser-chrome shell as <ScreenshotFrame />, but holds a short,
+ * muted clip the visitor starts, with the browser's own controls. Replaces heavyweight animated
  * GIFs — a WebM/MP4 pair is an order of magnitude smaller.
  */
 export function VideoFrame({ src, poster, label, className, ...props }: VideoFrameProps) {
@@ -29,9 +29,8 @@ export function VideoFrame({ src, poster, label, className, ...props }: VideoFra
         <video
           className="w-full h-full object-cover object-left-top"
           poster={poster}
-          autoPlay
+          controls
           muted
-          loop
           playsInline
           preload="none"
           aria-label={label}

@@ -40,7 +40,7 @@ Phone: +1 (786) 463-0863. An AI assistant answers questions and arranges a demo 
 
 - [Activity Platform](https://www.ridgehq.app/products/activity-platform): Activity booking platform for the whole day: website, desk and agent bookings share one live availability, with staff, gear, payments and waivers attached.
 - [Rental App](https://www.ridgehq.app/products/rental-app): Rental software that tracks gear by unit and size, keeps the website and front desk in step, and holds back anything in for repair. 0% on direct rentals.
-- [Waiver App](https://www.ridgehq.app/products/waiver-app): Digital waiver app built into the booking: each participant signs their own form, questions adapt to the answers, and there is no per-signature fee.
+- [Waiver App](https://www.ridgehq.app/products/waiver-app): Digital waiver app built into the booking: each participant signs their own form, with no per-signature fee. Conditional questions on Grow and Scale.
 - [Channel Manager](https://www.ridgehq.app/products/channel-manager): A channel manager for activity businesses, in development. One availability, booking origin and partner commission work today; connectors come next.
 
 ## Industries
@@ -88,7 +88,7 @@ Facts about a named product come from its own public pages, listed on each page 
 - [Revenue leakage](https://www.ridgehq.app/tools/revenue-leakage-calculator): Free revenue leakage calculator: estimate what missed charges, forgotten add-ons and wrong prices cost your activity business each year.
 - [Break-even](https://www.ridgehq.app/tools/break-even-calculator): Free break-even calculator for activity businesses: see how many bookings a month cover your fixed costs at your price and cost per booking.
 - [Return on investment](https://www.ridgehq.app/tools/roi-calculator): Free ROI calculator for activity businesses: compare the monthly cost of a new tool with what you think it saves or earns, and see the return.
-- [Customer value (CAC:LTV)](https://www.ridgehq.app/tools/cac-ltv-calculator): Free CAC:LTV calculator for activity businesses: compare what a guest is worth over the years with what you spend on ads and fees to win one.
+- [Customer value (LTV:CAC)](https://www.ridgehq.app/tools/cac-ltv-calculator): Free LTV:CAC calculator for activity businesses: compare what a guest is worth over the years with what you spend on ads and fees to win one.
 - [Instructor utilization](https://www.ridgehq.app/tools/instructor-utilization-calculator): Free instructor utilization calculator for schools: see what share of your instructors' or guides' available hours is booked each week.
 - [Capacity utilization](https://www.ridgehq.app/tools/capacity-utilization-calculator): Free capacity utilization calculator for rental fleets: see what share of your boats, bikes, boards or rooms is booked each week.
 - [Spreadsheet check](https://www.ridgehq.app/tools/spreadsheet-readiness-assessment): Free spreadsheet readiness assessment: five questions on bookings, staff and gear that show whether your current tools still keep up.
@@ -106,7 +106,7 @@ Where an article and a platform or product page differ, the platform or product 
 - [Ski School Waivers: Kids' Lessons, Multi-Day Courses and the Meeting Point](https://www.ridgehq.app/blog/managing-waivers-in-ski-school-software) (Operations, 2026-11-15)
 - [An AI Copilot Inside Kayak Rental Booking Software, Not Beside It](https://www.ridgehq.app/blog/operational-ai-core-kayak-booking-software) (Technology, 2026-11-15)
 - [Rafting Waivers: Every Participant Signed Before the Put-In](https://www.ridgehq.app/blog/rafting-booking-software-waivers) (Operations, 2026-11-15)
-- [Direct Card Payments for Sailing Schools: Revenue to Your Own Stripe Account](https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments) (Business Economics, 2026-11-15)
+- [Direct Card Payments for Sailing Schools: Revenue to Your Own Account](https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments) (Business Economics, 2026-11-15)
 - [Controlled AI for Windsurf Schools: Role Checks, Confirmations, and Undo](https://www.ridgehq.app/blog/ai-permission-gating-safe-operations) (Technology, 2026-10-21)
 - [One Schedule for Dive Trips, Gear, and Divers](https://www.ridgehq.app/blog/core-scheduling-for-activity-businesses) (Operations, 2026-10-21)
 - [Surf Camp Waivers: One Signature Trail from Booking to Check-Out](https://www.ridgehq.app/blog/integrated-waiver-systems-for-surf-camps) (Operations, 2026-10-21)

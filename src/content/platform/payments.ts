@@ -90,7 +90,7 @@ export const payments: PageContent = {
       id: "a-paid-order-is",
       step: "03 — Changes",
       title: "A paid order is never rewritten.",
-      body: "Once an order is confirmed, a change produces a credit note against it. The original stays exactly as issued, so anyone checking later sees what was sold and every adjustment since.",
+      body: "Once an order is paid, a cancellation or a change to the price produces a credit note against it. Moving a guest to another session at the same price is logged without one. The original stays exactly as issued, so anyone checking later sees what was sold and every adjustment since.",
       bullets: [
         "Append-only history per booking",
         "Credit notes in their own Bookings view",
@@ -132,7 +132,7 @@ export const payments: PageContent = {
         }
       ],
       tone: "dark",
-      note: "Same rules over MCP: a refund asked for from Claude or ChatGPT still needs a confirm, and the token carries a staff role you can revoke."
+      note: "Refunds stay in RidgeHQ. An outside assistant such as Claude or ChatGPT can read your bookings over MCP, but it has no refund tool."
     },
     {
       id: "payment-and-finance-connections",
@@ -171,7 +171,7 @@ export const payments: PageContent = {
     },
     {
       question: "Why can't we just edit a paid order?",
-      answer: "Because the original amount is what your close, your commissions and your reports were built on. RidgeHQ keeps the paid order immutable and records the change as a credit note, so every number can be traced back."
+      answer: "Because the original amount is what your close, your commissions and your reports were built on. RidgeHQ keeps the paid order immutable and records a change to the money as a credit note, so every number can be traced back."
     },
     {
       question: "Can we export to our accounting software?",

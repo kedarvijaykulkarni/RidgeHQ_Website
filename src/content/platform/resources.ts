@@ -40,7 +40,7 @@ export const resources: PageContent = {
       bullets: [
         "Owner, Manager, Head Instructor, Instructor, Assistant, Divemaster, Pilot",
         "Revenue figures only for the roles you allow",
-        "Per-session, per-hour or commission rates, with bonuses"
+        "Per-session or per-hour rates, with bonuses"
       ],
       links: [
         {

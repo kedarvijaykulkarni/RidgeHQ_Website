@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateRoi } from "@/lib/calculators/roi";
 
 function formatCurrency(n: number) {
@@ -44,12 +45,12 @@ export function RoiCalculator() {
               min={0}
               className={inputClass}
               value={monthlyCost}
-              onChange={(e) => { setMonthlyCost(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setMonthlyCost(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
             <label htmlFor="roi-monthly-gains" className="block text-sm font-medium text-ink-secondary mb-2">
-              Your own estimate of monthly savings or gains (USD) &mdash; e.g. from the calculators above
+              Your own estimate of monthly savings or gains (USD) (divide a yearly figure by 12)
             </label>
             <input
               id="roi-monthly-gains"
@@ -57,7 +58,7 @@ export function RoiCalculator() {
               min={0}
               className={inputClass}
               value={monthlySavingsOrGains}
-              onChange={(e) => { setMonthlySavingsOrGains(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setMonthlySavingsOrGains(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>
@@ -72,12 +73,12 @@ export function RoiCalculator() {
           </div>
           <div>
             <p className="text-sm text-ink-secondary mb-1">Annual ROI</p>
-            <p className="text-4xl font-bold text-accent">{formatPercent(annualRoiPercent)}</p>
+            <p className="text-4xl font-bold text-accent">{annualRoiPercent === null ? "N/A" : formatPercent(annualRoiPercent)}</p>
           </div>
           <p className="text-xs text-ink-tertiary leading-relaxed">
             Formula: ROI% = (annual gains &minus; annual cost) &divide; annual cost &times; 100. The
-            monthly-gains figure is your own estimate — plug in a number from the No-Show, Admin Time,
-            Cancellation, or Revenue Leakage calculators above, not a RidgeHQ-guaranteed saving.
+            monthly-gains figure is your own estimate — not a RidgeHQ-guaranteed saving. The No-Show, Admin Time, Cancellation and Revenue Leakage
+            calculators give a yearly figure, so divide it by 12 first. Without a cost there is no ROI to show.
           </p>
         </div>
       </div>

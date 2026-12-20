@@ -4,7 +4,7 @@ export const waiverApp: PageContent = {
   path: "/products/waiver-app",
   meta: {
     title: "Waiver App With Per-Participant E-Signatures",
-    description: "Digital waiver app built into the booking: each participant signs their own form, questions adapt to the answers, and there is no per-signature fee."
+    description: "Digital waiver app built into the booking: each participant signs their own form, with no per-signature fee. Conditional questions on Grow and Scale."
   },
   crumbs: [
     {
@@ -19,7 +19,7 @@ export const waiverApp: PageContent = {
   hero: {
     eyebrow: "Waiver App",
     title: "A waiver for every participant, built into the booking.",
-    lead: "A digital waiver app inside your booking system. Each person on a booking signs their own form with a typed e-signature, and the questions adapt to their answers. The guide sees who is ready before the raft goes in.",
+    lead: "A digital waiver app inside your booking system. Each person on a booking signs their own form with a typed e-signature, and on Grow and Scale the questions adapt to their answers. The guide sees who is ready before the raft goes in.",
     accent: "built into the booking.",
     chips: [
       "Included, no per-signature fee",
@@ -41,7 +41,7 @@ export const waiverApp: PageContent = {
     ],
     [
       "Questions",
-      "Conditional, any depth"
+      "Conditional on Grow and Scale"
     ],
     [
       "Records",
@@ -55,7 +55,7 @@ export const waiverApp: PageContent = {
       title: "Questions that only appear when they matter.",
       body: "A medical question answered \"yes\" opens the follow-up; a \"no\" skips it. Each product has its own template, so a rafting trip asks what a kayak rental doesn't. Sign as Arjun on the phone and watch the roster above turn green.",
       bullets: [
-        "Show or hide questions on earlier answers",
+        "Show or hide questions on earlier answers (Grow and Scale)",
         "Separate medical questionnaire",
         "Typed e-signature, stored with every answer"
       ]

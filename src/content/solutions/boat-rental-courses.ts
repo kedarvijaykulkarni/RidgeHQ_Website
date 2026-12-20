@@ -38,7 +38,7 @@ export const boatRentalCourses: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Direct bookings",
@@ -222,7 +222,7 @@ export const boatRentalCourses: PageContent = {
     },
     {
       question: "What happens to the money when a paid booking changes?",
-      answer: "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile."
+      answer: "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile."
     },
     {
       question: "Do you charge commission on our bookings?",

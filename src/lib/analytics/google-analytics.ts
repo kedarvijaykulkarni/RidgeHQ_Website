@@ -20,16 +20,47 @@ export function isGoogleAnalyticsEnabled(): boolean {
   return true;
 }
 
-export function pageview(url: string): void {
+// Campaign parameters Google Analytics needs. Everything else in a query string
+// is dropped, because a visitor or a link can put personal data there.
+const CAMPAIGN = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid|srsltid)$/;
+
+/** A URL without its hash, sign-in part and any query parameter that isn't a campaign one. */
+export function safeUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    for (const key of [...u.searchParams.keys()]) {
+      const value = u.searchParams.get(key) ?? "";
+      if (!CAMPAIGN.test(key) || value.includes("@")) u.searchParams.delete(key);
+    }
+    return u.origin + u.pathname + u.search;
+  } catch {
+    return "";
+  }
+}
+
+let previousPage: string | null = null;
+
+/**
+ * Sets the page fields for every event that follows, the landing page view
+ * included: cleaned URLs, and the previous page as the referrer.
+ */
+export function setPage(): void {
+  const page = safeUrl(window.location.href);
+  window.gtag?.("set", {
+    page_path: window.location.pathname,
+    page_location: page,
+    page_referrer: previousPage ?? safeUrl(document.referrer),
+  });
+  previousPage = page;
+}
+
+export function pageview(): void {
   if (!isGoogleAnalyticsEnabled()) return;
   if (typeof window === "undefined") return;
   if (typeof window.gtag !== "function") return;
 
-  window.gtag("event", "page_view", {
-    page_path: url,
-    page_location: window.location.href,
-    page_title: document.title,
-  });
+  setPage();
+  window.gtag("event", "page_view", { page_title: document.title });
 }
 
 export function event(action: string, params?: Record<string, string | number | boolean>): void {

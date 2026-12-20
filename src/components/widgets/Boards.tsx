@@ -28,6 +28,8 @@ export interface BoardAction {
   label: string;
   /** Replaces cells of existing rows, by row id. */
   patch?: Record<string, Cell[]>;
+  /** New filter tags, by row id, when the step moves a row to another filter. */
+  tags?: Record<string, string[]>;
   /** Rows added to the top. */
   add?: BoardRow[];
   /** What happened, shown under the table and read out. */
@@ -72,7 +74,7 @@ export function ListBoard({
       announce("Demo started again.");
       return;
     }
-    setRows((rs) => [...(action.add ?? []), ...rs.map((r) => (action.patch?.[r.id] ? { ...r, cells: action.patch[r.id] } : r))]);
+    setRows((rs) => [...(action.add ?? []), ...rs.map((r) => ({ ...r, cells: action.patch?.[r.id] ?? r.cells, tags: action.tags?.[r.id] ?? r.tags }))]);
     setStep(step + 1);
     announce(action.result);
   }
