@@ -110,7 +110,7 @@ export const privacyPolicy: LegalDoc = {
   {
     heading: "14. Contact us",
     body: [
-      "Questions about this policy can be sent to privacy@ridgehq.com or through the contact page.",
+      "Questions about this policy can be sent to privacy@ridgehq.app or through the contact page.",
     ],
   },
 ],
@@ -231,7 +231,7 @@ export const termsOfService: LegalDoc = {
   {
     heading: "18. Contact",
     body: [
-      "Questions about these Terms can be sent to legal@ridgehq.com or through the contact page.",
+      "Questions about these Terms can be sent to legal@ridgehq.app or through the contact page.",
     ],
   },
 ],
