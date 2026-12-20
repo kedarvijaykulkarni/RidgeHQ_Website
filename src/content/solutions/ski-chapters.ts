@@ -222,7 +222,7 @@ export const multiChannelSales: PageContent = {
     {
       id: "cost",
       title: "What each channel costs you.",
-      body: "RidgeHQ's side is 0% on every live channel. Your payment provider's fee applies to card payments on all of them. The cheapest place you will ever sell a lesson is your own website, so that is the rung worth climbing first.",
+      body: "A direct booking on your own website carries 0% RidgeHQ commission. A partner booking costs the commission you agreed with that partner, and your payment provider's fee applies to card payments. The cheapest place you will ever sell a lesson is your own website, so that is the rung worth climbing first.",
       photo: { src: "SKI-MULTICHANNEL-P2.webp", alt: "A hotel concierge books a ski lesson for guests waiting at reception." },
     },
     {

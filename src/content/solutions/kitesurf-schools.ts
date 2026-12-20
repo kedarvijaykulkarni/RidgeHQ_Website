@@ -89,12 +89,6 @@ export const kitesurfSchools: PageContent = {
         "Move, reschedule, clone or bulk-update sessions",
         "Email everyone booked on a session from the planner"
       ],
-      cards: [
-        {
-          title: "Demo Kite Co.",
-          body: ""
-        }
-      ],
       links: [
         {
           label: "Explore scheduling",

@@ -106,12 +106,6 @@ export const windsurfSchools: PageContent = {
         "Instructor overlaps refused when they’re made",
         "Email everyone booked on a session from the planner"
       ],
-      cards: [
-        {
-          title: "Demo Windsurf Co.",
-          body: ""
-        }
-      ],
       links: [
         {
           label: "Explore scheduling",

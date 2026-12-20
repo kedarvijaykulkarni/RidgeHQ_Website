@@ -89,12 +89,6 @@ export const diveResorts: PageContent = {
         "Resort guests and day guests on one boat count",
         "Manifests with certification and kit sizes"
       ],
-      cards: [
-        {
-          title: "Demo Reef Resort",
-          body: ""
-        }
-      ],
       links: [
         {
           label: "Explore scheduling",

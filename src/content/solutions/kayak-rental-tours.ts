@@ -87,12 +87,6 @@ export const kayakRentalTours: PageContent = {
         "Guides refused if they overlap another tour",
         "Email everyone on a tour from the planner"
       ],
-      cards: [
-        {
-          title: "Event Planner · Sat 19 Dec",
-          body: ""
-        }
-      ],
       links: [
         {
           label: "Explore scheduling",

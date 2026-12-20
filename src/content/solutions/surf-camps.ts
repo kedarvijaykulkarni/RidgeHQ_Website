@@ -106,12 +106,6 @@ export const surfCamps: PageContent = {
         "Overlap checks on instructor assignments",
         "Email everyone booked on a session from the planner"
       ],
-      cards: [
-        {
-          title: "Demo Surf Camp",
-          body: ""
-        }
-      ],
       links: [
         {
           label: "Explore scheduling",

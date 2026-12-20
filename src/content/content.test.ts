@@ -29,6 +29,7 @@ describe("page content", () => {
     expect(p.meta.description.length).toBeLessThanOrEqual(155);
     expect(p.faqs.length).toBeGreaterThanOrEqual(3);
     expect(new Set(p.sections.map((s) => s.id)).size).toBe(p.sections.length);
+    expect(p.sections.flatMap((s) => s.cards ?? []).filter((c) => !c.title || !c.body)).toEqual([]);
     const links = [...text.matchAll(/"href":"([^"]+)"|\]\((\/[^)]+)\)/g)].map((m) => (m[1] ?? m[2]).split("#")[0]);
     for (const href of links) expect({ href, known: known.has(href || "/") }).toEqual({ href, known: true });
     for (const [, src] of text.matchAll(/"src":"([^"]+)"/g)) expect(fs.existsSync(path.join(process.cwd(), "public/images/photos", src))).toBe(true);
