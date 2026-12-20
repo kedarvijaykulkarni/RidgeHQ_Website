@@ -1,19 +1,19 @@
 ---
-title: "Direct Card Payments for Sailing Schools: Revenue to Your Own Stripe Account"
+title: "Direct Card Payments for Sailing Schools: Revenue to Your Own Account"
 seoTitle: "Direct Card Payments for Sailing Schools"
-updatedAt: "2026-12-15"
-description: "Sailing school booking software where card payments are direct charges on your own Stripe account, with 0% platform commission on direct bookings."
+updatedAt: "2026-12-20"
+description: "Sailing school booking software where card payments go to the school's own payment account, with 0% platform commission on direct bookings."
 slug: "retaining-financial-visibility-direct-payments"
 canonical_url: "https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments"
-tags: ["sailing school software", "sailing school booking software", "direct payments", "stripe", "ridgehq"]
-keywords: ["sailing school software", "sailing school booking software", "direct card payments", "Stripe Connect", "RidgeHQ"]
+tags: ["sailing school software", "sailing school booking software", "direct payments", "ridgehq"]
+keywords: ["sailing school software", "sailing school booking software", "direct card payments", "RidgeHQ"]
 date: "2026-11-15"
 pillar: "Business Economics"
 draft: false
 video:
   youtubeId: "IkJOQsf1CTc"
   title: "Direct card payments: keep revenue flowing straight to your account."
-  description: "In RidgeHQ, card payments are direct charges on the sailing school's own Stripe account. It needs an active Stripe Connect account, and Stripe's own processing fees apply."
+  description: "How card payments can go to the sailing school's own account instead of through a booking platform. Ask us whether online checkout is available in your country."
   uploadDate: "2026-11-14T05:21:09-08:00"
   durationSeconds: 60
 ---
@@ -26,13 +26,13 @@ A sailing school takes payments for courses, private lessons and boat time, ofte
 
 Financial visibility starts with a simple question: whose account did this payment go into? For a school running on thin seasonal margins, the answer should be "ours".
 
-## Direct Charges on Your Own Stripe Account
+## Payments on Your Own Provider Account
 
-In RidgeHQ, card payments are direct charges on the school's own Stripe account. The payment is made to the school, not collected by RidgeHQ and passed on.
+In RidgeHQ, online card payments go through the school's own account with a payment provider. The payment is made to the school, not collected by RidgeHQ and passed on.
 
-To take card payments, the school needs an active Stripe Connect account linked to RidgeHQ. Stripe is the payment gateway, and Stripe's own processing fees apply as they would for any Stripe account. Gift vouchers also need Stripe connected.
+Online checkout is still being rolled out, so [ask us](/contact) whether it is available for your country before you plan around it. The provider's own processing fees apply. Where it isn't, the desk can record cash and card payments against the same orders.
 
-Because payments are recorded against the order they settle, a payment in Stripe and a booking in RidgeHQ refer to the same order rather than living in two unconnected systems.
+Because payments are recorded against the order they settle, a payment with the provider and a booking in RidgeHQ refer to the same order rather than living in two unconnected systems.
 
 ## No Platform Commission on Direct Bookings
 
@@ -44,16 +44,16 @@ Bookings that come through a partner, such as a hotel or agent, follow that part
 
 Visibility is not only about where the money goes, but about whether the record of it holds up later.
 
-- **Paid orders are not edited in place.** A change to a paid order is recorded as a credit note, so the original payment and the adjustment both remain on record. See [order immutability and credit notes](/blog/order-immutability-credit-note-on-change).
+- **Paid orders are not edited in place.** A cancellation or a price change on a paid order is recorded as a credit note, so the original payment and the adjustment both remain on record. See [order immutability and credit notes](/blog/order-immutability-credit-note-on-change).
 - **Changes are logged.** The audit log records who made a change.
 - **Revenue visibility is controlled by role.** Revenue reporting is limited to the roles that need it, so instructors can work with bookings without seeing the school's takings.
 
 ## Key takeaways
 
-- Card payments are direct charges on the school's own Stripe account.
-- An active Stripe Connect account is required, and Stripe's processing fees apply.
+- Online card payments go to the school's own account with a payment provider.
+- Online checkout is still being rolled out, so ask whether it is available for your country. The provider's processing fees apply.
 - 0% platform commission on direct bookings on every plan; partner orders follow the partner's commission rule.
-- Paid orders change by credit note, and revenue visibility is controlled by role.
+- Paid orders are corrected by credit note, and revenue visibility is controlled by role.
 
 ## Learn more
 
@@ -64,4 +64,4 @@ Visibility is not only about where the money goes, but about whether the record 
 
 ---
 
-_Book a demo to see a sailing course booking paid straight into your own Stripe account._
+_Book a demo to see a sailing course booking paid into your own account._

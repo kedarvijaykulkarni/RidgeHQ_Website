@@ -16,8 +16,8 @@ describe("calculateRoi", () => {
     expect(result.annualRoiPercent).toBeCloseTo(-50);
   });
 
-  it("returns zero ROI when there is no cost to measure against", () => {
+  it("has no ROI when there is no cost to measure against", () => {
     const result = calculateRoi({ monthlyCost: 0, monthlySavingsOrGains: 500 });
-    expect(result.annualRoiPercent).toBe(0);
+    expect(result.annualRoiPercent).toBeNull();
   });
 });

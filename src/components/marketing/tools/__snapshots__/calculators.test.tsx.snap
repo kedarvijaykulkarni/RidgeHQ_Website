@@ -1,0 +1,128 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`AdminTimeCostCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Hours per week spent re-keying bookings, chasing waivers, or reconciling gear/staff across separate toolsFully-loaded cost of that time (USD/hour)Operating weeks per yearEstimated admin cost per week$280Estimated admin cost per year$14,000Formula: hours/week × hourly cost × operating weeks/year. This is an estimate from the numbers you enter, not a measured result or a guaranteed RidgeHQ saving — edit the inputs above to match your own operation.",
+  "values": [
+    "hours-per-week=8",
+    "hourly-cost=35",
+    "admin-weeks-per-year=50",
+  ],
+}
+`;
+
+exports[`BreakEvenCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Fixed costs per month (USD) — rent, salaries, software, insuranceAverage booking price (USD)Variable cost per booking (USD) — gateway fees, consumables, per-booking staff timeContribution margin per booking$100Bookings needed per month to break even40Formula: break-even bookings = fixed costs ÷ (price − variable cost per booking). Standard contribution-margin break-even math, not a RidgeHQ-specific figure.",
+  "values": [
+    "be-fixed-costs=4000",
+    "be-avg-booking-value=120",
+    "be-variable-cost=20",
+  ],
+}
+`;
+
+exports[`CacLtvCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Customer acquisition cost (USD)Average order/booking value (USD)Orders/bookings per customer per yearAverage customer lifespan (years)Gross margin (%)Estimated customer lifetime value$432LTV : CAC ratio5.4:1Formula: LTV = average order value × orders/year × lifespan × gross margin. A commonly cited healthy benchmark is 3:1 or higher — a generic subscription-business heuristic, not a RidgeHQ claim.",
+  "values": [
+    "cl-cac=80",
+    "cl-avg-order=120",
+    "cl-orders-per-year=3",
+    "cl-lifespan=2",
+    "cl-margin=60",
+  ],
+}
+`;
+
+exports[`CancellationCostCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Bookings per weekAverage booking value (USD)Cancellation rate (%)Of those, % you typically rebook (backfill rate)Operating weeks per yearEstimated unrecovered revenue per week$450Estimated unrecovered revenue per year$21,600Formula: (bookings/week × cancellation rate × (1 − backfill rate)) × average booking value × operating weeks/year. This is an estimate from the numbers you enter, not a measured result or a guaranteed RidgeHQ saving.",
+  "values": [
+    "cc-bookings-per-week=50",
+    "cc-avg-booking-value=100",
+    "cc-cancellation-rate=15",
+    "cc-backfill-rate=40",
+    "cc-weeks-per-year=48",
+  ],
+}
+`;
+
+exports[`CapacityUtilizationCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Units available (boats, bikes, rooms, gear sets)Available hours per unit per weekTotal booked hours per week, across all unitsTotal available hours per week80Capacity utilization50%Formula: booked hours ÷ (units × available hours per unit) × 100. This is a standalone educational calculator — check the current product pages for what RidgeHQ reports today rather than assuming this figure is a built-in report.",
+  "values": [
+    "cu-units-available=10",
+    "cu-available-hours=8",
+    "cu-booked-hours=40",
+  ],
+}
+`;
+
+exports[`InstructorUtilizationCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Number of instructors/guidesAvailable hours per instructor per weekTotal booked hours per week, across all instructorsTotal available hours per week150Instructor utilization60%Formula: booked hours ÷ (instructor count × available hours per instructor) × 100. This is a standalone educational calculator — RidgeHQ does not currently publish an automated instructor-utilization report.",
+  "values": [
+    "iu-instructor-count=5",
+    "iu-available-hours=30",
+    "iu-booked-hours=90",
+  ],
+}
+`;
+
+exports[`NoShowCostCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Bookings per weekAverage booking value (USD)No-show rate (%)Operating weeks per yearEstimated revenue lost per week$384Estimated revenue lost per year$18,432Formula: bookings/week × average booking value × no-show rate × operating weeks/year. This is an estimate from the numbers you enter, not a measured result or a guaranteed RidgeHQ saving — edit the inputs above to match your own operation.",
+  "values": [
+    "bookings-per-week=40",
+    "avg-booking-value=120",
+    "no-show-rate=8",
+    "weeks-per-year=48",
+  ],
+}
+`;
+
+exports[`ReadinessAssessment renders the same default inputs and computed results 1`] = `
+{
+  "text": "Where do most of your bookings get recorded first?A single connected systemA booking widget, then re-typed elsewhereA spreadsheet or paper diaryHow is the staff/instructor schedule kept in sync with bookings?It updates automatically from bookingsSomeone updates it manually from the booking listIt's a separate whiteboard or group chatHow do you know what gear/equipment is available right now?The system shows live availabilitySomeone checks a spreadsheet or physical rackWe generally find out at handoverHow much time per week goes into reconciling bookings, schedules, and gear across tools?Little to none — one system, no reconcilingA few hours a weekIt's a daily task for someoneAre you planning to add staff, locations, or booking volume in the next year?No significant change expectedSome growth expectedYes, meaningful growth expectedAnswer every question above to see your result.",
+  "values": [
+    "booking-source-0=on:false",
+    "booking-source-2=on:false",
+    "booking-source-3=on:false",
+    "staff-schedule-0=on:false",
+    "staff-schedule-2=on:false",
+    "staff-schedule-3=on:false",
+    "gear-tracking-0=on:false",
+    "gear-tracking-2=on:false",
+    "gear-tracking-3=on:false",
+    "reconciliation-0=on:false",
+    "reconciliation-2=on:false",
+    "reconciliation-3=on:false",
+    "growth-plan-0=on:false",
+    "growth-plan-1=on:false",
+    "growth-plan-2=on:false",
+  ],
+}
+`;
+
+exports[`RevenueLeakageCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Bookings per weekAverage booking value (USD)Estimated leakage rate (%) — missed charges, unbilled add-ons, pricing errorsOperating weeks per yearEstimated revenue leaked per week$450Estimated revenue leaked per year$21,600Formula: bookings/week × average booking value × leakage rate × operating weeks/year. The leakage rate is your own estimate — this is not a measured result or a guaranteed RidgeHQ saving.",
+  "values": [
+    "rl-bookings-per-week=60",
+    "rl-avg-booking-value=150",
+    "rl-leakage-rate=5",
+    "rl-weeks-per-year=48",
+  ],
+}
+`;
+
+exports[`RoiCalculator renders the same default inputs and computed results 1`] = `
+{
+  "text": "Monthly cost of the system/process being evaluated (USD)Your own estimate of monthly savings or gains (USD) (divide a yearly figure by 12)Net value per month$300Annual ROI100%Formula: ROI% = (annual gains − annual cost) ÷ annual cost × 100. The monthly-gains figure is your own estimate — not a RidgeHQ-guaranteed saving. The No-Show, Admin Time, Cancellation and Revenue Leakage calculators give a yearly figure, so divide it by 12 first. Without a cost there is no ROI to show.",
+  "values": [
+    "roi-monthly-cost=300",
+    "roi-monthly-gains=600",
+  ],
+}
+`;

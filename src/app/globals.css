@@ -25,22 +25,65 @@
   --color-cta-hover: var(--cta-hover);
   --color-cta-text: var(--cta-text);
   --color-warning: var(--warning);
+
+  /* Redesign tokens (prototype src/site.css). Fixed colours, not themed:
+     obsidian AI panels and the app-styled product widgets look the same in
+     both themes (D3: widgets stay light "screens"). */
+  --color-obsidian: #0A0B0F;
+  --color-obsidian-card: #12141A;
+  --color-obsidian-line: rgb(255 255 255 / 0.08);
+  --color-ok: oklch(58% 0.14 155);
+  /* Small green text that must pass 4.5:1 in both themes. */
+  --color-ok-text: var(--ok-text);
+  --color-warn: oklch(62% 0.16 65);
+  --color-danger: oklch(55% 0.2 25);
+  /* RidgeHQAPP admin tokens (apps/web globals.css): product widgets only. */
+  --color-app-primary: #007a70;
+  --color-app-teal: #00a99d;
+  --color-app-aqua: #00bfb2;
+  --color-app-sky: #e0f7f4;
+  --color-app-bg: #f4f6f8;
+  --color-app-border: #c8d0da;
+  --color-app-text: #0f141a;
+  --color-app-muted: #5e6e80;
+  --color-app-teal-700: #00736a;
+  --color-app-teal-800: #005750;
+  --color-st-success: #22c55e;
+  --color-st-warning: #f59e0b;
+  --color-st-danger: #ff6b5b;
+  --color-st-info: #2a9fd8;
+  --color-st-neutral: #5e6e80;
+  --color-st-success-text: #166534;
+  --color-st-warning-text: #92400e;
+  --color-st-danger-text: #b91c1c;
+  --color-st-warning-fill: #92400e;
+  --color-st-danger-fill: #b91c1c;
+  /* Prototype token names (html/src/site.css), aliased to the site's theme
+     variables so ported markup keeps working in both themes. */
+  --color-ink-2: var(--ink-secondary);
+  --color-ink-3: var(--ink-tertiary);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-soft: var(--bg-alt);
+  --color-st-info-text: #0369a1;
 }
 
 @layer base {
   :root,
   [data-theme="light"] {
-    --bg: oklch(98% 0.004 250);
-    --bg-alt: oklch(95% 0.006 250);
-    --bg-elevated: oklch(92% 0.008 250);
-    --border: oklch(85% 0.012 250);
+    /* Redesign (Wave 1): white canvas, soft grey bands, near-black ink
+       (prototype canvas #FFFFFF, soft #F7F8FA, ink #0B0D12 / #3A3F4B / #5B6170). */
+    --bg: #ffffff;
+    --bg-alt: #f7f8fa;
+    --bg-elevated: #f0f2f5;
+    --border: #e4e6eb;
     /* Meets WCAG 1.4.11 (3:1) against --bg — use for form-input and
        outline-button boundaries, where the border is the sole affordance.
        --border stays softer for decorative dividers/card outlines. */
     --border-strong: oklch(65% 0.012 250);
-    --ink: oklch(15% 0.015 250);
-    --ink-secondary: oklch(35% 0.02 250);
-    --ink-tertiary: oklch(48% 0.018 250);
+    --ink: #0b0d12;
+    --ink-secondary: #3a3f4b;
+    --ink-tertiary: #5b6170;
     --accent: oklch(50% 0.17 235);
     --accent-2: oklch(48% 0.2 300);
     --accent-soft: oklch(50% 0.17 235 / 0.12);
@@ -56,6 +99,7 @@
     /* Caution text/icons (beta notes, "may not be the right fit" callouts) —
        AA against --bg and against a bg-amber-500/10 panel. */
     --warning: oklch(48% 0.13 60);
+    --ok-text: oklch(45% 0.13 155);
     --card-shadow-hover: 0 18px 40px -16px oklch(25% 0.03 250 / 0.28), 0 0 20px -6px var(--accent-soft);
     color-scheme: light;
   }
@@ -83,6 +127,7 @@
     --glass-grid: oklch(100% 0 0 / 0.015);
     --glass-border: oklch(100% 0 0 / 0.04);
     --warning: oklch(88% 0.15 90);
+    --ok-text: oklch(80% 0.15 155);
     --card-shadow-hover: 0 20px 50px -12px oklch(0% 0 0 / 0.9), 0 0 20px -5px var(--accent-soft);
     color-scheme: dark;
   }
@@ -92,10 +137,14 @@
     --foreground: var(--ink);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "rlig" 1, "calt" 1, "cv11" 1, "ss01" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -121,6 +170,23 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Anchor targets (incl. the skip link's #main) clear the 64px sticky header. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 /*
@@ -128,6 +194,35 @@
  * follows the active theme without `prose-invert` (which is dark-only).
  * Unlayered so it beats the plugin's layered `.prose` defaults.
  */
+/* Theme colours are resolved where they are declared (:root). Declare them
+   again on nested themes, so a dark hero on a light page gets dark colours. */
+@layer base {
+  body [data-theme] {
+    --color-bg: var(--bg);
+    --color-bg-alt: var(--bg-alt);
+    --color-bg-elevated: var(--bg-elevated);
+    --color-border: var(--border);
+    --color-border-strong: var(--border-strong);
+    --color-ink: var(--ink);
+    --color-ink-secondary: var(--ink-secondary);
+    --color-ink-tertiary: var(--ink-tertiary);
+    --color-accent: var(--accent);
+    --color-accent-2: var(--accent-2);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-border: var(--accent-border);
+    --color-cta: var(--cta);
+    --color-cta-hover: var(--cta-hover);
+    --color-cta-text: var(--cta-text);
+    --color-warning: var(--warning);
+    --color-ok-text: var(--ok-text);
+    --color-ink-2: var(--ink-secondary);
+    --color-ink-3: var(--ink-tertiary);
+    --color-line: var(--border);
+    --color-line-strong: var(--border-strong);
+    --color-soft: var(--bg-alt);
+  }
+}
+
 [data-theme] .prose {
   --tw-prose-body: var(--ink-secondary);
   --tw-prose-headings: var(--ink);
@@ -206,6 +301,69 @@
   }
 }
 
+/* Skip link: hidden until focused, then pinned top-left above the header. */
+@utility skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg)];
+}
+
+/* Product-widget primitives (prototype kit): they mirror web.ridgehq.app's
+   Badge/Button and stay light "screens" in both themes (D3). */
+@utility demo-badge {
+  @apply rounded-md border border-app-border bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-app-muted uppercase;
+}
+@utility app-badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap;
+}
+@utility app-badge-success {
+  @apply border-st-success/20 bg-st-success/10 text-st-success-text;
+}
+@utility app-badge-warning {
+  @apply border-st-warning/20 bg-st-warning/10 text-st-warning-text;
+}
+@utility app-badge-info {
+  @apply border-st-info/20 bg-st-info/10 text-st-info-text;
+}
+@utility app-badge-neutral {
+  @apply border-st-neutral/20 bg-st-neutral/10 text-app-text;
+}
+@utility app-badge-ai {
+  @apply border-purple-200 bg-purple-50 text-purple-700;
+}
+@utility app-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors;
+}
+@utility app-btn-primary {
+  @apply bg-app-teal-700 text-white shadow-sm hover:bg-app-teal-800;
+}
+
+/* Section rhythm (prototype): one size for every section title. */
+@utility section-title {
+  @apply text-[32px] leading-tight font-bold md:text-[40px];
+}
+@utility section-lead {
+  @apply mt-4 text-[17px] leading-7 text-[var(--ink-secondary)];
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-alt)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)];
+}
+/* Ghost button on obsidian panels (fixed colours: the panels are dark in both themes). */
+@utility btn-ghost-dark {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10;
+}
+/* Faint grid behind heroes, fading out downwards. */
+@utility grid-texture {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+/* 44px minimum touch target. */
+@utility tap {
+  @apply min-h-11 min-w-11;
+}
+
 @layer utilities {
   /*
    * The one card hover treatment, used by every card on the site (clickable
@@ -231,13 +389,17 @@
   /* Links. `link-inline`: accent text links in body copy ("Learn more",
      cross-references). `link-muted`: secondary links in footers, breadcrumbs
      and lists (keeps the surrounding text colour, accent on hover). `chip-link`: pill-shaped related-page links. */
+  /* Underlined at rest (WCAG 1.4.1: links in text must not rely on colour). */
   .link-inline {
     color: var(--accent);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
     text-underline-offset: 4px;
-    transition: color 150ms;
+    transition: color 150ms, text-decoration-color 150ms;
     &:hover {
       color: var(--accent-2);
-      text-decoration-line: underline;
+      text-decoration-color: currentColor;
     }
   }
 
@@ -283,4 +445,54 @@
   .animate-accordion-up {
     animation: accordion-up 0.2s ease-out;
   }
+}
+
+/* ---- Prototype kit utilities used by the ported long-form pages (Wave 4b).
+   Same names and shapes as html/src/site.css; white surfaces map to the
+   theme's --bg so they follow dark mode. App-* pieces stay app-coloured. */
+@utility container-rh {
+  @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+}
+@utility btn-cta {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 ease-out bg-cta text-cta-text shadow-sm hover:bg-cta-hover;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-200 ease-out border border-line-strong bg-bg text-ink hover:border-ink/30 hover:bg-soft;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-bg;
+}
+@utility card-dark {
+  @apply rounded-xl border border-obsidian-line bg-obsidian-card transition duration-200 hover:border-white/15 hover:shadow-[inset_0_0_40px_-12px_rgb(99_102_241_/_0.35)];
+}
+@utility demo-badge-dark {
+  @apply rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white/50;
+}
+@utility num {
+  @apply font-mono tabular-nums;
+}
+@utility link {
+  @apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
+}
+@utility photo-slot {
+  @apply relative overflow-hidden rounded-xl border border-line;
+}
+@utility text-gradient {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility app-badge-danger {
+  @apply border-st-danger/20 bg-st-danger/10 text-st-danger-text;
+}
+@utility app-btn-secondary {
+  @apply border border-app-border bg-white text-app-text hover:bg-app-sky;
+}
+@utility app-risk {
+  @apply ml-1 inline-block rounded px-1 py-0.5 font-sans text-[10px] font-semibold uppercase;
+}
+/* Modal product previews (components/widgets/Dialog). */
+dialog.rh-dialog::backdrop {
+  background: rgb(11 13 18 / 0.45);
 }

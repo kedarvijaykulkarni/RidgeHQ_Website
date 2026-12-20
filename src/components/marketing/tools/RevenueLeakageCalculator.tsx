@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateRevenueLeakage } from "@/lib/calculators/revenueLeakage";
-import { clampPercent } from "@/lib/calculators/clampPercent";
 
 function formatCurrency(n: number) {
   if (!Number.isFinite(n)) return "$0";
@@ -11,7 +11,7 @@ function formatCurrency(n: number) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-[var(--border-strong)] bg-bg-elevated px-4 py-2.5 text-ink placeholder:text-ink-tertiary focus:outline-none focus:ring-2 focus:ring-accent";
+  "w-full rounded-lg border border-[var(--border-strong)] bg-bg min-h-11 px-4 py-2.5 text-ink placeholder:text-ink-tertiary focus:outline-none focus:ring-2 focus:ring-accent";
 
 export function RevenueLeakageCalculator() {
   const [bookingsPerWeek, setBookingsPerWeek] = React.useState(60);
@@ -34,7 +34,7 @@ export function RevenueLeakageCalculator() {
   });
 
   return (
-    <div className="glass-card rounded-2xl border border-[var(--border)] p-6 md:p-10">
+    <div className="card p-6 shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-10">
       <div className="grid md:grid-cols-2 gap-10">
         <div className="space-y-6">
           <div>
@@ -47,7 +47,7 @@ export function RevenueLeakageCalculator() {
               min={0}
               className={inputClass}
               value={bookingsPerWeek}
-              onChange={(e) => { setBookingsPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setBookingsPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -60,7 +60,7 @@ export function RevenueLeakageCalculator() {
               min={0}
               className={inputClass}
               value={avgBookingValue}
-              onChange={(e) => { setAvgBookingValue(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvgBookingValue(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -74,7 +74,7 @@ export function RevenueLeakageCalculator() {
               max={100}
               className={inputClass}
               value={leakageRate}
-              onChange={(e) => { setLeakageRate(clampPercent(Number(e.target.value))); trackCompletionOnce(); }}
+              onChange={(e) => { setLeakageRate(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -88,7 +88,7 @@ export function RevenueLeakageCalculator() {
               max={52}
               className={inputClass}
               value={weeksPerYear}
-              onChange={(e) => { setWeeksPerYear(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setWeeksPerYear(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>

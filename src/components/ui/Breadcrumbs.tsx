@@ -25,7 +25,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
           return (
             <li key={index} className={cn("flex items-center", isLast && "min-w-0")}>
               {item.href && !isLast ? (
-                <Link href={item.href} className="link-muted">
+                <Link href={item.href} className="link-muted inline-flex min-h-11 items-center">
                   {item.label}
                 </Link>
               ) : (

@@ -1,8 +1,8 @@
 ---
 title: "An AI Copilot Inside Kayak Rental Booking Software, Not Beside It"
 seoTitle: "AI Copilot in Kayak Rental Booking Software"
-updatedAt: "2026-12-15"
-description: "Why an AI copilot built into kayak rental software works on the same tours, boats and roles as your staff, with role checks and confirmation before changes."
+updatedAt: "2026-12-20"
+description: "Why an AI copilot built into kayak rental software works on the same tours, boats and roles as your staff, with role checks and confirmation first."
 slug: "operational-ai-core-kayak-booking-software"
 canonical_url: "https://www.ridgehq.app/blog/operational-ai-core-kayak-booking-software"
 tags: ["kayak rental booking software", "kayak rental software", "ai copilot", "online booking software for kayak and canoe tours", "ridgehq"]
@@ -30,7 +30,7 @@ The Copilot works on top of that. Staff can ask it about the day: which tours ar
 
 Because the Copilot is part of the platform, it follows the platform's rules. Every AI tool declares a minimum role, checked before the tool runs, so the Copilot cannot do anything the signed-in user could not do in the app. RidgeHQ's seven fixed staff roles are enforced on the server.
 
-Medium- and high-risk actions need an explicit confirm step. Undo is real only for reversible actions: rescheduling a session, assigning or unassigning a participant, and moving a rental or accommodation block. Refunds and creating or cancelling a booking move money, so they are audited and have no undo by design. Paid orders are never edited in place; a change is recorded as a credit note. For the detail, see [role checks, confirmations and undo](/blog/ai-permission-gating-safe-operations).
+Medium- and high-risk actions need an explicit confirm step. Undo is real only for reversible actions: rescheduling a session, assigning or unassigning a participant, and moving a rental or accommodation block. Refunds and creating or cancelling a booking move money, so they are audited and have no undo by design. Paid orders are never edited in place; a cancellation or a change to the price is recorded as a credit note. For the detail, see [role checks, confirmations and undo](/blog/ai-permission-gating-safe-operations).
 
 ## Why Built-In Matters
 

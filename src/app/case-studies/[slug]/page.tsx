@@ -1,116 +1,53 @@
 import { notFound } from "next/navigation";
-import { Container, Section } from "@/components/ui/Layout";
 import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
-import { CTASection } from "@/components/marketing/CTASection";
 import { StructuredData } from "@/components/seo/StructuredData";
-import { pageSeo } from "@/lib/config/seo";
+import { Eyebrow, FinalCta } from "@/components/site/blocks";
 import { caseStudies } from "@/lib/config/case-studies";
-import { platformCapabilities } from "@/lib/config/platform";
-import Link from "next/link";
+import { pageMeta } from "@/lib/config/seo";
+import { webPageJsonLd } from "@/lib/webPageJsonLd";
+
+// Ready for the first real customer story; there is none yet, so no page is built.
+const find = (slug: string) => caseStudies.find((c) => c.slug === slug);
 
 export function generateStaticParams() {
-  return caseStudies.map((cs) => ({ slug: cs.slug }));
+  return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const caseStudy = caseStudies.find((cs) => cs.slug === slug);
-  if (!caseStudy) return {};
-
-  return {
-    ...pageSeo(`/case-studies/${caseStudy.slug}`),
-    title: `${caseStudy.businessType} Case Study`,
-    description: caseStudy.problem,
-  };
+  const story = find((await params).slug);
+  return story ? pageMeta({ path: `/case-studies/${story.slug}`, title: `${story.businessType} Case Study`, description: story.problem }) : {};
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const caseStudy = caseStudies.find((cs) => cs.slug === slug);
-
-  if (!caseStudy) {
-    notFound();
-  }
-
-  const capabilities = platformCapabilities.filter((c) =>
-    caseStudy.relevantCapabilities.includes(c.slug),
-  );
-
+  const story = find((await params).slug);
+  if (!story) notFound();
+  const path = `/case-studies/${story.slug}`;
+  const parts = [
+    ["Before", story.previousWorkflow],
+    ["The challenge", story.operationalChallenge],
+    ["Why RidgeHQ", story.whyEvaluated],
+    ["How it went", story.implementation],
+    ["Observed result", story.observedResult],
+  ];
   return (
-    <div className="flex flex-col w-full">
-      <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: `${caseStudy.businessType} case study`,
-          description: caseStudy.problem,
-          datePublished: caseStudy.publishedAt,
-        }}
-      />
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Case Studies", href: "/case-studies" }, { label: caseStudy.businessType, href: `/case-studies/${caseStudy.slug}` }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              {caseStudy.businessType}
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">{caseStudy.problem}</p>
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="pt-0">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-12 text-ink-secondary">
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Previous workflow</h2>
-              <p>{caseStudy.previousWorkflow}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">The operational challenge</h2>
-              <p>{caseStudy.operationalChallenge}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Why RidgeHQ was evaluated</h2>
-              <p>{caseStudy.whyEvaluated}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink">Implementation</h2>
-              <p>{caseStudy.implementation}</p>
-            </div>
-            <div className="space-y-3 glass-card glass-card-hover p-8">
-              <h2 className="text-xl font-bold text-ink">Observed result</h2>
-              <p>{caseStudy.observedResult}</p>
-              {caseStudy.customerQuote && (
-                <blockquote className="border-l-2 border-accent pl-4 italic text-ink-secondary">
-                  &ldquo;{caseStudy.customerQuote}&rdquo;
-                </blockquote>
-              )}
-            </div>
-            {capabilities.length > 0 && (
-              <div className="space-y-3">
-                <h2 className="text-xl font-bold text-ink">Relevant capabilities</h2>
-                <div className="flex flex-wrap gap-3">
-                  {capabilities.map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/platform/${c.slug}`}
-                      className="chip-link"
-                    >
-                      {c.title}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </Container>
-      </Section>
-
-      <CTASection
-        headline="See if RidgeHQ fits your operation the same way"
-        description="Book a demo and we'll walk through your own bookings, staff, and gear."
-      />
-    </div>
+    <>
+      <StructuredData data={webPageJsonLd({ path, name: `${story.businessType} Case Study`, description: story.problem })} />
+      <article className="container-rh pt-6 pb-16 md:pb-24">
+        <PageBreadcrumbs trail={[{ label: "Case studies", href: "/case-studies" }, { label: story.businessType, href: path }]} />
+        <div className="mt-8 max-w-[760px] md:mt-12">
+          <Eyebrow>Case study</Eyebrow>
+          <h1 className="mt-5 text-[36px] leading-[1.07] font-extrabold md:text-[48px]">{story.businessType}</h1>
+          <p className="mt-5 text-[17px] leading-7 text-ink-2">{story.problem}</p>
+          {parts.map(([title, body]) => (
+            <section key={title} className="mt-10">
+              <h2 className="text-xl font-bold">{title}</h2>
+              <p className="mt-3 leading-7 text-ink-2">{body}</p>
+            </section>
+          ))}
+          {story.customerQuote ? <blockquote className="mt-10 border-l-2 border-accent pl-4 text-ink-2">&ldquo;{story.customerQuote}&rdquo;</blockquote> : null}
+        </div>
+      </article>
+      <FinalCta title="See if RidgeHQ fits your operation the same way." body="A live demo, set up with activities, staff and gear like yours." />
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { siteUrl } from "@/lib/config/site";
 import { marketingConfig } from "@/lib/config/marketing";
 import { platformCapabilities } from "@/lib/config/platform";
+import { PLAN_CURRENCY, plans } from "@/lib/config/plans";
 import type { Product } from "@/lib/config/products";
 
 const ORG_ID = `${siteUrl}/#organization`;
@@ -9,23 +10,34 @@ export const SOFTWARE_ID = `${siteUrl}/#software`;
 const abs = (path: string) => `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
- * Shared Offer for the RidgeHQ subscription. No `price` is emitted while
- * pricing is pilot-only — the figure is quoted on request, and inventing
- * one would be false structured data. Add `price` / `priceSpecification`
- * here when public pricing launches.
+ * Offer for a single product module. No `price`: modules aren't sold on their
+ * own, and which plan a module needs varies, so it points to /pricing.
  */
 function ridgeHqOffer() {
   return {
     "@type": "Offer",
     url: `${siteUrl}/pricing`,
-    priceCurrency: "USD",
+    priceCurrency: PLAN_CURRENCY,
     category: "Subscription",
-    availability:
-      marketingConfig.pricingMode === "pilot"
-        ? "https://schema.org/LimitedAvailability"
-        : "https://schema.org/InStock",
+    availability: "https://schema.org/InStock",
     description: `Flat monthly subscription with ${marketingConfig.commissionRateDirectBookings} platform commission on direct bookings. You pay only your payment-gateway fee.`,
   };
+}
+
+/** One Offer per public plan, priced per month in euros (excluding tax). */
+function planOffers() {
+  return plans.map((p) => ({
+    ...ridgeHqOffer(),
+    name: `RidgeHQ ${p.name}`,
+    price: p.monthlyPrice,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: p.monthlyPrice,
+      priceCurrency: PLAN_CURRENCY,
+      unitCode: "MON",
+      valueAddedTaxIncluded: false,
+    },
+  }));
 }
 
 /** Full SoftwareApplication entity for RidgeHQ. Emit once, on the homepage. */
@@ -34,10 +46,10 @@ export function softwareApplicationJsonLd() {
     "@context": "https://schema.org",
     "@type": ["SoftwareApplication", "WebApplication"],
     "@id": SOFTWARE_ID,
-    name: "RidgeHQ App",
-    alternateName: ["RidgeHQ", "RidgeHQ Software", "The Activity Business OS"],
+    name: "RidgeHQ",
+    alternateName: ["RidgeHQ App", "RidgeHQ Software"],
     description:
-      "Run your entire activity business from one HQ. The RidgeHQ app connects bookings, schedules, staff, customers, gear, rentals, trips and payments in one live software platform, with an AI copilot built into the operational core.",
+      "Booking, scheduling and operations software for activity businesses. Sessions, staff, gear, boats, customers and payments share one plan, with an AI copilot that asks before any medium- or high-risk change.",
     url: siteUrl,
     image: abs("/opengraph-image"),
     screenshot: abs("/images/product/dash-responsive-desktop.webp"),
@@ -52,14 +64,14 @@ export function softwareApplicationJsonLd() {
     },
     publisher: { "@id": ORG_ID },
     provider: { "@id": ORG_ID },
-    offers: ridgeHqOffer(),
+    offers: planOffers(),
     // aggregateRating / review: add once genuine customer reviews exist.
   };
 }
 
 /**
  * Lightweight reference to the RidgeHQ SoftwareApplication carrying the
- * Offer. Use on /pricing so the offer sits on the page that is about it.
+ * plan Offers. Use on /pricing so they sit on the page that is about it.
  */
 export function softwareOfferJsonLd() {
   return {
@@ -70,7 +82,7 @@ export function softwareOfferJsonLd() {
     url: siteUrl,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web browser",
-    offers: ridgeHqOffer(),
+    offers: planOffers(),
   };
 }
 
@@ -88,33 +100,7 @@ export function productSoftwareJsonLd(product: Product, screenshotPath: string) 
     screenshot: abs(screenshotPath),
     isPartOf: { "@id": SOFTWARE_ID },
     publisher: { "@id": ORG_ID },
-    offers: {
-      ...ridgeHqOffer(),
-      availability:
-        product.status === "early-access"
-          ? "https://schema.org/PreOrder"
-          : ridgeHqOffer().availability,
-    },
-  };
-}
-
-/** ItemList of the product modules for the /products index. */
-export function productsItemListJsonLd(products: Product[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "RidgeHQ products",
-    itemListElement: products.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "SoftwareApplication",
-        "@id": `${siteUrl}${p.href}#software`,
-        name: `RidgeHQ ${p.title}`,
-        url: `${siteUrl}${p.href}`,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web browser",
-      },
-    })),
+    // Nothing to order yet for a module still in early access.
+    ...(product.status === "early-access" ? {} : { offers: ridgeHqOffer() }),
   };
 }

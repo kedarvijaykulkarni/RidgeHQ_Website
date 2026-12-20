@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateAdminTimeCost } from "@/lib/calculators/adminTimeCost";
 
 function formatCurrency(n: number) {
@@ -10,7 +11,7 @@ function formatCurrency(n: number) {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-[var(--ink)] placeholder:text-ink-tertiary focus:outline-none focus:ring-2 focus:ring-accent";
+  "w-full rounded-lg border border-[var(--border-strong)] bg-bg min-h-11 px-4 py-2.5 text-[var(--ink)] placeholder:text-ink-tertiary focus:outline-none focus:ring-2 focus:ring-accent";
 
 export function AdminTimeCostCalculator() {
   const [hoursPerWeek, setHoursPerWeek] = React.useState(8);
@@ -31,7 +32,7 @@ export function AdminTimeCostCalculator() {
   });
 
   return (
-    <div className="glass-card rounded-2xl border border-[var(--border)] p-6 md:p-10">
+    <div className="card p-6 shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-10">
       <div className="grid md:grid-cols-2 gap-10">
         <div className="space-y-6">
           <div>
@@ -45,7 +46,7 @@ export function AdminTimeCostCalculator() {
               min={0}
               className={inputClass}
               value={hoursPerWeek}
-              onChange={(e) => { setHoursPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setHoursPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -58,7 +59,7 @@ export function AdminTimeCostCalculator() {
               min={0}
               className={inputClass}
               value={hourlyCost}
-              onChange={(e) => { setHourlyCost(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setHourlyCost(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -72,7 +73,7 @@ export function AdminTimeCostCalculator() {
               max={52}
               className={inputClass}
               value={weeksPerYear}
-              onChange={(e) => { setWeeksPerYear(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setWeeksPerYear(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>

@@ -8,7 +8,8 @@ const createJestConfig = nextJest({ dir: './' })
 /** @type {import('jest').Config} */
 const customJestConfig = {
   testEnvironment: 'node',
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],
+  // scripts/seo-contract uses node:test (ESM, no deps): run with pnpm seo:test.
+  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/', '<rootDir>/scripts/seo-contract/'],
 }
 
 module.exports = createJestConfig(customJestConfig)

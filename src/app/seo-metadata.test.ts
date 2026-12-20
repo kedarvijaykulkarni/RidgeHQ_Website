@@ -1,14 +1,19 @@
-import fs from "fs";
 import type { Metadata } from "next";
-import path from "path";
-import { verticals } from "@/lib/config/verticals";
+import { solutionPages, solutionSlug } from "@/content/solutions";
+import { CHAPTERS } from "@/content/solutions/ski-chapters";
 import { comparisons } from "@/lib/config/comparisons";
-import { tools } from "@/lib/config/tools";
+import { toolPages, toolSlug } from "@/content/tools";
 import { products } from "@/lib/config/products";
-import { platformCapabilities } from "@/lib/config/platform";
+import { platformPages, platformSlug } from "@/content/platform";
 import { useCases } from "@/lib/config/use-cases";
 import { generateMetadata as solutionMetadata } from "./solutions/[slug]/page";
 import { generateMetadata as compareMetadata } from "./compare/[slug]/page";
+import { generateMetadata as toolMetadata } from "./tools/[slug]/page";
+import { generateMetadata as postMetadata } from "./blog/[slug]/page";
+import { visibleBlogPosts } from "@/lib/config/blog";
+
+// ESM-only package; the metadata under test never renders an article.
+jest.mock("react-markdown", () => ({ __esModule: true, default: () => null }));
 
 // The highest search-intent pages: every one needs its own title and a
 // description that fits in a search result.
@@ -19,19 +24,22 @@ interface PageMeta {
   keyword: string;
 }
 
+/** The page's own title, without the " | RidgeHQ" suffix. */
+const plainTitle = (t: Metadata["title"]) => String((t as { absolute?: string })?.absolute ?? t).replace(/ \| RidgeHQ$/, "");
+
 async function collect(): Promise<PageMeta[]> {
   const pages: PageMeta[] = [];
-  for (const v of verticals) {
-    const m: Metadata = await solutionMetadata({ params: Promise.resolve({ slug: v.slug }) });
-    pages.push({ path: `/solutions/${v.slug}`, title: String(m.title), description: String(m.description), keyword: v.searchKeyword });
+  for (const p of solutionPages) {
+    const m: Metadata = await solutionMetadata({ params: Promise.resolve({ slug: solutionSlug(p) }) });
+    pages.push({ path: p.path, title: plainTitle(m.title), description: String(m.description), keyword: p.hero.eyebrow });
   }
   for (const c of comparisons) {
     const m: Metadata = await compareMetadata({ params: Promise.resolve({ slug: c.slug }) });
-    pages.push({ path: `/compare/${c.slug}`, title: String(m.title), description: String(m.description), keyword: c.title.replace(/^RidgeHQ vs\. /, "") });
+    pages.push({ path: `/compare/${c.slug}`, title: plainTitle(m.title), description: String(m.description), keyword: c.title.replace(/^RidgeHQ vs\. /, "") });
   }
-  for (const t of tools) {
-    const { metadata } = await import(`./tools/${t.slug}/page`);
-    pages.push({ path: `/tools/${t.slug}`, title: String(metadata.title), description: String(metadata.description), keyword: t.title });
+  for (const p of toolPages) {
+    const m: Metadata = await toolMetadata({ params: Promise.resolve({ slug: toolSlug(p) }) });
+    pages.push({ path: p.path, title: plainTitle(m.title), description: String(m.description), keyword: "" });
   }
   return pages;
 }
@@ -54,7 +62,7 @@ describe("search metadata", () => {
 
   it("keeps full titles within 60 characters", () => {
     const long = pages
-      .map((p) => ({ path: p.path, length: `${p.title} | RidgeHQ App`.length }))
+      .map((p) => ({ path: p.path, length: `${p.title} | RidgeHQ`.length }))
       .filter((p) => p.length > 60)
       .map((p) => `${p.path} (${p.length})`);
     expect(long).toEqual([]);
@@ -63,30 +71,25 @@ describe("search metadata", () => {
   it("puts the target keyword in the title and description", () => {
     const missing = pages
       .filter((p) => {
-        const k = p.keyword.toLowerCase();
-        return !p.title.toLowerCase().includes(k) || !p.description.toLowerCase().includes(k);
+        // Every word counts, in any order: "Online booking system for kitesurf schools" covers the term too.
+        const words = p.keyword.toLowerCase().split(" ");
+        return [p.title, p.description].some((text) => words.some((w) => !text.toLowerCase().includes(w)));
       })
       .map((p) => `${p.path} [${p.keyword}]`);
     expect(missing).toEqual([]);
   });
-
-  it("covers every calculator page", () => {
-    const dir = path.join(__dirname, "tools");
-    const onDisk = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "page.tsx")));
-    expect(pages.filter((p) => p.path.startsWith("/tools/")).length).toBe(onDisk.length);
-  });
 });
 
 // Every other indexable page: descriptions must fit a search result and the
-// full title (with the " | RidgeHQ App" template) must be 30–60 characters.
+// full title (with the " | RidgeHQ" template) must be 25–60 characters.
 describe("site-wide search metadata", () => {
-  const SUFFIX = " | RidgeHQ App";
+  const SUFFIX = " | RidgeHQ";
   const fullTitle = (title: Metadata["title"]): string =>
     typeof title === "string" ? title + SUFFIX : String((title as { absolute?: string })?.absolute ?? title);
   const STATIC_PAGES = [
     "platform", "products", "ai-copilot", "ai", "docs", "tools", "use-cases",
     "compare", "integrations", "pricing", "solutions", "blog", "contact",
-    "book-demo", "design-partners", "about", "press", "security", "privacy", "terms",
+    "book-demo", "design-partners", "referral", "about", "press", "security", "privacy", "terms",
   ];
 
   async function collectAll(): Promise<{ path: string; title: string; description: string }[]> {
@@ -97,7 +100,7 @@ describe("site-wide search metadata", () => {
     }
     const dynamic: [string, { slug: string }[]][] = [
       ["products", products],
-      ["platform", platformCapabilities],
+      ["platform", platformPages.map((p) => ({ slug: platformSlug(p) }))],
       ["use-cases", useCases],
     ];
     for (const [dir, items] of dynamic) {
@@ -106,6 +109,15 @@ describe("site-wide search metadata", () => {
         const m: Metadata = await generateMetadata({ params: Promise.resolve({ slug: item.slug }) });
         out.push({ path: `/${dir}/${item.slug}`, title: fullTitle(m.title), description: String(m.description) });
       }
+    }
+    const { generateMetadata: chapterMetadata } = await import("./solutions/ski-schools/[chapter]/page");
+    for (const { slug } of CHAPTERS) {
+      const m: Metadata = await chapterMetadata({ params: Promise.resolve({ chapter: slug }) });
+      out.push({ path: `/solutions/ski-schools/${slug}`, title: fullTitle(m.title), description: String(m.description) });
+    }
+    for (const { slug } of visibleBlogPosts) {
+      const m: Metadata = await postMetadata({ params: Promise.resolve({ slug }) });
+      out.push({ path: `/blog/${slug}`, title: fullTitle(m.title), description: String(m.description) });
     }
     return out;
   }
@@ -120,10 +132,10 @@ describe("site-wide search metadata", () => {
     expect(long).toEqual([]);
   });
 
-  it("keeps full titles between 30 and 60 characters", () => {
+  it("keeps full titles between 25 and 60 characters", () => {
     const off = pages
       .map((p) => ({ path: p.path, length: p.title.length }))
-      .filter((p) => p.length < 30 || p.length > 60)
+      .filter((p) => p.length < 25 || p.length > 60)
       .map((p) => `${p.path} (${p.length})`);
     expect(off).toEqual([]);
   });

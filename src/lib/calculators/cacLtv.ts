@@ -8,8 +8,8 @@ export interface CacLtvInputs {
 
 export interface CacLtvResult {
   lifetimeValue: number;
-  /** LTV : CAC, e.g. 3 means 3:1. null when acquisition cost is 0 and lifetime
-   *  value is positive — the ratio is unbounded, not zero, in that case. */
+  /** LTV : CAC, e.g. 3 means 3:1. null when acquisition cost is 0: the ratio is
+   *  unbounded if the lifetime value is positive, and undefined if that is 0 too. */
   ratio: number | null;
 }
 
@@ -27,7 +27,7 @@ export function calculateCacLtv(inputs: CacLtvInputs): CacLtvResult {
     (inputs.grossMarginPercent / 100);
 
   if (inputs.customerAcquisitionCost <= 0) {
-    return { lifetimeValue, ratio: lifetimeValue > 0 ? null : 0 };
+    return { lifetimeValue, ratio: null };
   }
 
   return { lifetimeValue, ratio: lifetimeValue / inputs.customerAcquisitionCost };

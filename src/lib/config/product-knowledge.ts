@@ -16,31 +16,32 @@ import { platformCapabilities } from "./platform";
 import { integrations } from "./integrations";
 import { marketingConfig } from "./marketing";
 import { generalFaqs } from "./faq";
-import { siteUrl } from "./site";
+import { PLAN_CURRENCY, planPriceSummary, plans } from "./plans";
+import { phone, siteUrl } from "./site";
 
 export const productKnowledge = {
-  lastUpdated: "2026-09-12",
+  lastUpdated: "2026-12-20",
 
   product: {
-    name: "RidgeHQ App",
+    name: "RidgeHQ",
     category: "Activity Business Operating System (booking, scheduling, staff, resource, and payments software app)",
     positioning:
       "One connected operational system for activity businesses, replacing the spreadsheet/whiteboard/booking-widget stack most operators run today.",
     description:
-      "The RidgeHQ software app connects online bookings, front-desk POS, scheduling, staff, gear/rental inventory, customer and participant profiles, waivers, and payments into one live system, so a change in one place (a new booking, a cancellation, a gear swap) updates everywhere else automatically.",
+      "RidgeHQ is software for activity businesses. It keeps online bookings, the front desk, the schedule, staff, rental gear, customers, waivers and payments in one live system, so a change in one place shows up everywhere else.",
     url: siteUrl,
   },
 
-  /** Verified from marketing.ts — do not restate as a fixed public price. */
+  /** Derived from marketing.ts and plans.ts. */
   pricing: {
     mode: marketingConfig.pricingMode, // 'pilot' | 'public'
     phase: marketingConfig.phase,
     commissionOnDirectBookings: marketingConfig.commissionRateDirectBookings,
     selfServiceSignup: marketingConfig.allowSelfServiceSignup,
     note:
-      marketingConfig.pricingMode === "pilot"
-        ? "RidgeHQ is currently in a private, paid Founding Operator Pilot. There is no published public price list — see /pricing for current terms."
-        : "See /pricing for current terms.",
+      `${planPriceSummary}, billed monthly in euros, excluding applicable taxes. Every plan is sold through a demo: there is no self-service signup and no free plan. A separate paid Design Partner pilot is open to a small group of operators.`,
+    currency: PLAN_CURRENCY,
+    plans: plans.map((p) => ({ name: p.name, monthlyPrice: p.monthlyPrice, audience: p.audience, highlights: p.highlights })),
     url: `${siteUrl}/pricing`,
   },
 
@@ -87,6 +88,7 @@ export const productKnowledge = {
     headquarters: "Thane, Mumbai, India",
     founderLinkedIn: "https://www.linkedin.com/in/kedarvijaykulkarni/",
     pressKitUrl: `${siteUrl}/press`,
+    phone: `${phone.display} (answered by an AI assistant that can arrange a demo or a callback)`,
   },
 
   security: {

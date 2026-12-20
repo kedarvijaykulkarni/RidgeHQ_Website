@@ -1,8 +1,8 @@
 ---
 title: "Controlled AI for Windsurf Schools: Role Checks, Confirmations, and Undo"
 seoTitle: "Controlled AI for Windsurf Schools"
-updatedAt: "2026-12-15"
-description: "How an AI copilot can help a busy windsurf, wingfoil and SUP centre: role checks before every tool, confirmation for risky changes, and undo where it is real."
+updatedAt: "2026-12-20"
+description: "How an AI copilot can help a windsurf, wingfoil and SUP centre: role checks before every tool, confirmation for risky changes, and undo where it's real."
 slug: "ai-permission-gating-safe-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-permission-gating-safe-operations"
 tags: ["windsurf school booking software", "ai copilot", "staff permissions", "ridgehq"]
@@ -32,7 +32,7 @@ Actions that change the schedule, such as assigning or unassigning a participant
 
 For five kinds of action that are reversible by nature (rescheduling a session, assigning or unassigning a participant, and moving a rental or accommodation block) RidgeHQ takes a snapshot of the data before the change and has a real revert path.
 
-Money is different. Refunds and creating or cancelling bookings have no auto-undo, because a captured card payment or a confirmed order cannot be silently reversed from a snapshot. Those actions are audited and always need confirmation, and they are not available to outside assistants over MCP. Paid orders themselves are never edited in place: a change is recorded as a credit note.
+Money is different. Refunds and creating or cancelling bookings have no auto-undo, because a captured card payment or a confirmed order cannot be silently reversed from a snapshot. Those actions are audited and always need confirmation, and they are not available to outside assistants over MCP. Paid orders themselves are never edited in place: a cancellation or a change to the price is recorded as a credit note.
 
 ## What This Means on the Water
 

@@ -38,7 +38,7 @@ export function ThemeToggle() {
       aria-label="Dark theme"
       aria-pressed={theme === null ? undefined : theme === "dark"}
       onClick={toggle}
-      className="inline-flex items-center justify-center rounded-lg p-2 text-[var(--ink)] hover:text-[var(--accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[var(--ink-secondary)] hover:bg-[var(--bg-alt)] hover:text-[var(--ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
     >
       {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
     </button>

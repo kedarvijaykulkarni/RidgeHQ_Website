@@ -1,91 +1,67 @@
-import { Container, Section } from "@/components/ui/Layout";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
-import { PageFaq } from "@/components/marketing/PageFaq";
-import { pageSeo } from "@/lib/config/seo";
+import { DesignPage } from "@/components/site/DesignPage";
+import { FounderCard } from "@/components/site/FounderCard";
+import { FlowDemo } from "@/components/widgets/Boards";
+import { IndustryCopilot } from "@/components/widgets/IndustryCopilot";
+import { bookDemoPage } from "@/content/sales";
+import { diveCentersDemo } from "@/content/solutions/demos/dive-centers";
+import { pageMeta } from "@/lib/config/seo";
 
-export const metadata = {
-  ...pageSeo("/book-demo"),
-  title: "Book a RidgeHQ Demo for Your Operation",
-  description: "Book a walkthrough of RidgeHQ mapped to how your activity business runs: bookings, the weekly planner, staff, gear, waivers and payments, before you commit.",
-};
-
-const covers = [
-  { title: "Your booking flow", detail: "How a booking made on your website, at the desk, or by an agent lands on one order and one session, with deposits, promo codes, and waivers attached." },
-  { title: "The day plan", detail: "The weekly planner by activity, staff, and trip, with overlap checks on instructor assignments and weather and tide for your spots." },
-  { title: "Gear and customers", detail: "Gear tracked by unit and size, maintenance that takes kit out of service, and customer profiles with certifications and sizes." },
-  { title: "Money and reporting", detail: "Payments against orders, the daily close, revenue by origin, partner commissions, and staff fees." },
-  { title: "The AI Copilot", detail: "Asking about today in plain language, and making a scheduling change that waits for your confirmation." },
-  { title: "What it doesn't do yet", detail: "An honest look at the gaps that matter for your operation, so there are no surprises later." },
-];
-
-const faqs = [
-  {
-    question: "What should I have ready for the demo?",
-    answer:
-      "A rough picture of a typical week: the activities you run, how many staff and boats or vehicles you schedule, the gear you rent, and the tools you use today. That lets us show the parts of RidgeHQ that matter to you.",
-  },
-  {
-    question: "Who runs the demo?",
-    answer:
-      "The founder. RidgeHQ is founder-led, so you talk to the person who builds the product and can answer detailed questions about how it works.",
-  },
-  {
-    question: "Will you show it with our own data?",
-    answer:
-      "The demo uses example data shaped like your kind of operation. Bringing in your own data — such as your customer list from CSV — is part of onboarding if you go ahead.",
-  },
-  {
-    question: "Is there a free trial?",
-    answer:
-      "RidgeHQ is currently onboarding operators through a paid Founding Operator Pilot rather than open self-service sign-up. The pricing page has the current terms.",
-  },
-];
+export const metadata = pageMeta({ path: bookDemoPage.path, ...bookDemoPage.meta });
 
 export default function BookDemoPage() {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="min-h-[80vh] flex items-center">
-        <Container>
-          <PageBreadcrumbs className="mb-8 justify-center" trail={[{ label: "Book a Demo", href: "/book-demo" }]} />
-          <div className="max-w-2xl mx-auto text-center mb-12 space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight">Book a Demo</h1>
-            <p className="text-lg text-ink-secondary">
-              See how RidgeHQ can connect your bookings, schedule, gear, and team. Let us know a bit about your operation so we can tailor the conversation.
-            </p>
-          </div>
-
-          <CustomLeadForm
-            title="Book a Demo"
-            description="See RidgeHQ in action and discover how it fits your operation."
-            buttonText="Request Demo"
+    <DesignPage
+      content={bookDemoPage}
+      visuals={{
+        hero: <CustomLeadForm source="demo" title="Request your demo" description="Tell us how your operation runs and we'll reply to arrange a time." buttonText="Request Demo" />,
+        day: (
+          <FlowDemo
+            id="day-demo"
+            title="Demo Dive Co. · Koh Tao"
+            meta="Fri 18 and Sat 19 Dec 2026"
+            steps={[
+              {
+                label: "22:14",
+                title: "A couple books Saturday's boat from the website",
+                badge: { tone: "success", text: "Confirmed" },
+                rows: [["Order", "#1051 · Lena Fischer · 2 divers"], ["Session", "2-Tank Morning, Sat 08:00"], ["Paid online", "฿6,400"], ["Platform commission", "฿0"]],
+                note: "The order confirms after payment, and the two places leave every channel at once.",
+              },
+              {
+                label: "07:30",
+                title: "The board check before the boat",
+                badge: { tone: "info", text: "10 / 12 booked" },
+                rows: [["Session", "2-Tank Morning · Chumphon Pinnacle"], ["Instructor", "Mai Suzuki"], ["Waivers", "9 of 10 signed"]],
+                note: "One look shows who is on the boat and whose form is missing.",
+              },
+              {
+                label: "08:10",
+                title: "The Copilot finds a regulator past its service date",
+                badge: { tone: "warning", text: "Waiting for a confirm" },
+                rows: [["Unit", "Reg Apeks #R-188"], ["Proposed", "Out of service until 22 Dec"], ["Decision", "Nok, the manager"]],
+                note: "Nothing changes until Nok confirms. The action is logged with a name.",
+              },
+              {
+                label: "12:00",
+                title: "Two walk-ins at the desk",
+                badge: { tone: "success", text: "Paid by card" },
+                rows: [["2 × Sunset Fun Dive, Sat 16:00", "฿3,600"], ["Torch rental", "฿200"], ["Total", "฿3,800"]],
+                note: "The register sells from the same places as the website, so the count stays right everywhere.",
+              },
+              {
+                label: "18:30",
+                title: "The day closes from the same orders",
+                badge: { tone: "success", text: "Closed" },
+                rows: [["Online", "฿6,400"], ["Front desk", "฿3,800"], ["Taken in these two orders", "฿10,200"], ["Commission on direct sales", "฿0"]],
+                note: "Revenue by origin, what is still owed, and no second spreadsheet.",
+              },
+            ]}
           />
-        </Container>
-      </Section>
-
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-5xl mx-auto space-y-10">
-            <div className="max-w-3xl mx-auto text-center space-y-4">
-              <h2 className="text-3xl font-bold">What the demo covers</h2>
-              <p className="text-lg text-ink-secondary leading-relaxed">
-                A demo is a working session, not a slide deck. We walk through RidgeHQ against the way your
-                business actually runs a day, and focus on the parts where you lose the most time today.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {covers.map((c) => (
-                <div key={c.title} className="glass-card glass-card-hover p-6 space-y-2">
-                  <h3 className="text-lg font-bold">{c.title}</h3>
-                  <p className="text-sm text-ink-secondary leading-relaxed">{c.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <PageFaq faqs={faqs} className="bg-bg-elevated/50 border-t border-border" />
-    </div>
+        ),
+        ai: <IndustryCopilot demo={diveCentersDemo} />,
+        founder: <FounderCard />,
+      }}
+    />
   );
 }

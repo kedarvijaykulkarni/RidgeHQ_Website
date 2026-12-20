@@ -1,17 +1,15 @@
-import { verticals } from "./verticals";
+import { platformPages } from "../../content/platform";
+import { solutionPages } from "../../content/solutions";
 import { platformCapabilities } from "./platform";
+import { verticals } from "./verticals";
 
-describe("verticals config", () => {
-  it("only relates verticals to platform capabilities that exist", () => {
-    const slugs = platformCapabilities.map((c) => c.slug);
-    for (const v of verticals) {
-      for (const slug of v.relatedPlatformSlugs) expect(slugs).toContain(slug);
-    }
+describe("facts for /ai and the public API", () => {
+  it("names exactly the industries that have a page", () => {
+    expect(verticals.map((v) => `/solutions/${v.slug}`).sort()).toEqual(solutionPages.map((p) => p.path).sort());
   });
 
-  it("gives every vertical at least two related platform capabilities", () => {
-    for (const v of verticals) {
-      expect([v.slug, v.relatedPlatformSlugs.length >= 2]).toEqual([v.slug, true]);
-    }
+  it("names only capabilities that have a page", () => {
+    const paths = platformPages.map((p) => p.path);
+    for (const c of platformCapabilities) expect(paths).toContain(c.href);
   });
 });

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/marketing/Header";
 import { Footer } from "@/components/marketing/Footer";
+import { FloatingCall } from "@/components/site/CallLinks";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { defaultSeo } from "@/lib/config/seo";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { GoogleAnalyticsPageView } from "@/components/analytics/GoogleAnalyticsPageView";
+import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
 import { CTAEventTracker } from "@/components/analytics/CTAEventTracker";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { AIReferralTracker } from "@/components/analytics/AIReferralTracker";
 
-import { siteUrl } from "@/lib/config/site";
+import { phone, siteUrl } from "@/lib/config/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -34,10 +35,11 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col`}>
         <Header />
-        <main className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <Footer />
+        <FloatingCall />
         <StructuredData
           data={{
             "@context": "https://schema.org",
@@ -45,8 +47,8 @@ export default function RootLayout({
               {
                 "@type": "Organization",
                 "@id": `${siteUrl}/#organization`,
-                "name": "RidgeHQ App",
-                "alternateName": ["RidgeHQ", "RidgeHQ Software"],
+                "name": "RidgeHQ",
+                "alternateName": ["RidgeHQ App", "RidgeHQ Software"],
                 "url": siteUrl,
                 "description": defaultSeo.description,
                 "logo": {
@@ -65,6 +67,7 @@ export default function RootLayout({
                   {
                     "@type": "ContactPoint",
                     "contactType": "sales",
+                    "telephone": phone.e164,
                     "url": `${siteUrl}/book-demo`,
                     "availableLanguage": "English"
                   },
@@ -94,14 +97,14 @@ export default function RootLayout({
                 "jobTitle": "Founder",
                 "worksFor": { "@id": `${siteUrl}/#organization` },
                 "url": "https://www.linkedin.com/in/kedarvijaykulkarni/",
-                "sameAs": ["https://www.linkedin.com/in/kedarvijaykulkarni/"]
+                "sameAs": ["https://www.linkedin.com/in/kedarvijaykulkarni/", "https://github.com/kedarvijaykulkarni"]
               },
               {
                 "@type": "WebSite",
                 "@id": `${siteUrl}/#website`,
                 "url": siteUrl,
-                "name": "RidgeHQ App",
-                "alternateName": ["RidgeHQ", "RidgeHQ Software Platform"],
+                "name": "RidgeHQ",
+                "alternateName": ["RidgeHQ App"],
                 "publisher": {
                   "@id": `${siteUrl}/#organization`
                 }
@@ -109,12 +112,11 @@ export default function RootLayout({
             ]
           }}
         />
-        <Suspense fallback={null}>
-          <GoogleAnalyticsPageView />
-        </Suspense>
+        <GoogleAnalyticsPageView />
         <CTAEventTracker />
         <ClickTracker />
         <AIReferralTracker />
+        <WebVitalsReporter />
         <GoogleAnalytics />
       </body>
     </html>

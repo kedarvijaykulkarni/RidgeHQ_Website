@@ -1,0 +1,5 @@
+# The production SEO/URL contract is owner-approved only (MIGRATION-PLAN Step -1).
+/seo-contract/ @kedarvijaykulkarni
+/scripts/seo-contract/ @kedarvijaykulkarni
+# CI decides whether the contract gate runs at all.
+/.github/workflows/ @kedarvijaykulkarni

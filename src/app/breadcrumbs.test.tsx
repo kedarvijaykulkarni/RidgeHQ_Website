@@ -23,7 +23,7 @@ describe("breadcrumb coverage", () => {
 
   it.each(pages)("%s renders PageBreadcrumbs (visual + JSON-LD from one trail)", (rel) => {
     const source = fs.readFileSync(path.join(APP_DIR, rel), "utf8");
-    expect(source).toMatch(/<PageBreadcrumbs|<CalculatorPageShell/);
+    expect(source).toMatch(/<PageBreadcrumbs|<LegalPage|<DesignPage/);
     // Hand-built trails are how the visual crumb and JSON-LD drifted apart.
     expect(source).not.toMatch(/<Breadcrumbs\b|breadcrumbJsonLd\(|"BreadcrumbList"/);
   });

@@ -1,7 +1,8 @@
 import { MetadataRoute } from 'next'
-import { verticals } from '@/lib/config/verticals'
+import { solutionPages } from '@/content/solutions'
+import { skiChapters } from '@/content/solutions/ski-chapters'
 import { products } from '@/lib/config/products'
-import { platformCapabilities } from '@/lib/config/platform'
+import { platformPages } from '@/content/platform'
 import { visibleBlogPosts } from '@/lib/config/blog'
 import { useCases } from '@/lib/config/use-cases'
 import { comparisons } from '@/lib/config/comparisons'
@@ -30,35 +31,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = (
     [
-      ['', '2026-12-15'],
-      ['/platform', '2026-12-15'],
-      ['/products', '2026-10-06'],
-      ['/ai-copilot', '2026-12-15'],
-      ['/ai', '2026-12-15'],
-      ['/docs', '2026-12-15'],
-      ['/tools', '2026-10-05'],
-      ['/tools/no-show-cost-calculator', '2026-12-15'],
-      ['/tools/admin-time-cost-calculator', '2026-12-15'],
-      ['/tools/cancellation-cost-calculator', '2026-12-15'],
-      ['/tools/revenue-leakage-calculator', '2026-12-15'],
-      ['/tools/break-even-calculator', '2026-10-05'],
-      ['/tools/roi-calculator', '2026-10-05'],
-      ['/tools/cac-ltv-calculator', '2026-10-05'],
-      ['/tools/instructor-utilization-calculator', '2026-10-05'],
-      ['/tools/capacity-utilization-calculator', '2026-12-15'],
-      ['/tools/spreadsheet-readiness-assessment', '2026-10-05'],
-      ['/use-cases', '2026-12-15'],
-      ['/compare', '2026-12-15'],
-      ['/integrations', '2026-12-15'],
-      ['/pricing', '2026-10-06'],
-      ['/solutions', '2026-10-06'],
-      ['/blog', '2026-12-15'],
-      ['/contact', '2026-12-15'],
-      ['/book-demo', '2026-12-15'],
-      ['/design-partners', '2026-12-15'],
-      ['/about', '2026-10-06'],
-      ['/press', '2026-12-15'],
-      ['/security', '2026-12-15'],
+      ['', '2026-12-20'],
+      ['/platform', '2026-12-20'],
+      ['/products', '2026-12-20'],
+      ['/ai-copilot', '2026-12-20'],
+      ['/ai', '2026-12-20'],
+      ['/docs', '2026-12-20'],
+      ['/tools', '2026-12-20'],
+      ['/tools/no-show-cost-calculator', '2026-12-20'],
+      ['/tools/admin-time-cost-calculator', '2026-12-20'],
+      ['/tools/cancellation-cost-calculator', '2026-12-20'],
+      ['/tools/revenue-leakage-calculator', '2026-12-20'],
+      ['/tools/break-even-calculator', '2026-12-20'],
+      ['/tools/roi-calculator', '2026-12-20'],
+      ['/tools/cac-ltv-calculator', '2026-12-20'],
+      ['/tools/instructor-utilization-calculator', '2026-12-20'],
+      ['/tools/capacity-utilization-calculator', '2026-12-20'],
+      ['/tools/spreadsheet-readiness-assessment', '2026-12-20'],
+      ['/use-cases', '2026-12-20'],
+      ['/compare', '2026-12-20'],
+      ['/integrations', '2026-12-20'],
+      ['/pricing', '2026-12-20'],
+      ['/solutions', '2026-12-20'],
+      ['/blog', '2026-12-20'],
+      ['/contact', '2026-12-20'],
+      ['/book-demo', '2026-12-20'],
+      ['/design-partners', '2026-12-20'],
+      ['/referral', '2026-12-20'],
+      ['/about', '2026-12-20'],
+      ['/press', '2026-12-20'],
+      ['/security', '2026-12-20'],
       ['/privacy', '2026-12-15'],
       ['/terms', '2026-10-06'],
     ] as const
@@ -76,11 +78,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : {}),
   }))
 
-  const solutionRoutes = verticals.map((v) => ({
-    url: `${baseUrl}/solutions/${v.slug}`,
-    lastModified: v.lastUpdated,
+  const solutionRoutes = solutionPages.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
+  }))
+
+  const skiPlaybookRoutes = skiChapters.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
   }))
 
   const productRoutes = products.map((p) => ({
@@ -90,9 +99,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  const platformRoutes = platformCapabilities.map((c) => ({
-    url: `${baseUrl}/platform/${c.slug}`,
-    lastModified: c.lastUpdated,
+  const platformRoutes = platformPages.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }))
@@ -142,6 +151,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...solutionRoutes,
+    ...skiPlaybookRoutes,
     ...productRoutes,
     ...platformRoutes,
     ...blogRoutes,

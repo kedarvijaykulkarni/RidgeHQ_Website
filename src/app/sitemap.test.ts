@@ -3,10 +3,12 @@ import path from "path";
 import sitemap from "./sitemap";
 import nextConfig from "../../next.config";
 import { BLOG_REDIRECTS } from "@/lib/config/blog-redirects";
+import { skiChapters } from "@/content/solutions/ski-chapters";
 import { verticals } from "@/lib/config/verticals";
 import { products } from "@/lib/config/products";
-import { platformCapabilities } from "@/lib/config/platform";
+import { platformPages } from "@/content/platform";
 import { visibleBlogPosts } from "@/lib/config/blog";
+import { toolPages } from "@/content/tools";
 import { useCases } from "@/lib/config/use-cases";
 import { comparisons } from "@/lib/config/comparisons";
 import { siteUrl } from "@/lib/config/site";
@@ -41,6 +43,7 @@ describe("sitemap", () => {
     "/contact",
     "/book-demo",
     "/design-partners",
+    "/referral",
     "/about",
     "/security",
     "/privacy",
@@ -65,9 +68,9 @@ describe("sitemap", () => {
     }
   });
 
-  it("includes one entry per platform capability", () => {
-    for (const c of platformCapabilities) {
-      expect(urls).toContain(`${siteUrl}/platform/${c.slug}`);
+  it("includes one entry per platform page", () => {
+    for (const c of platformPages) {
+      expect(urls).toContain(`${siteUrl}${c.path}`);
     }
   });
 
@@ -132,10 +135,12 @@ describe("sitemap", () => {
     // Each [slug] route renders exactly its config's entries (generateStaticParams).
     const dynamicRoutes = [
       ...verticals.map((v) => `/solutions/${v.slug}`),
+      ...skiChapters.map((p) => p.path),
       ...products.map((p) => `/products/${p.slug}`),
-      ...platformCapabilities.map((c) => `/platform/${c.slug}`),
+      ...platformPages.map((p) => p.path),
       ...visibleBlogPosts.map((p) => `/blog/${p.slug}`),
       ...useCases.map((u) => `/use-cases/${u.slug}`),
+      ...toolPages.map((p) => p.path),
       ...comparisons.map((c) => `/compare/${c.slug}`),
       ...caseStudies.map((cs) => `/case-studies/${cs.slug}`),
     ];

@@ -1,16 +1,10 @@
-import fs from "fs";
-import path from "path";
+import { toolPages, toolSlug } from "../../content/tools";
 import { tools } from "./tools";
 import { verticals } from "./verticals";
 
 describe("tools config", () => {
-  it("lists exactly the calculators that exist under /tools", () => {
-    const toolsDir = path.join(__dirname, "../../app/tools");
-    const pages = fs
-      .readdirSync(toolsDir, { withFileTypes: true })
-      .filter((e) => e.isDirectory() && fs.existsSync(path.join(toolsDir, e.name, "page.tsx")))
-      .map((e) => e.name);
-    expect(tools.map((t) => t.slug).sort()).toEqual(pages.sort());
+  it("lists exactly the calculators that have a page", () => {
+    expect(tools.map((t) => t.slug).sort()).toEqual(toolPages.map(toolSlug).sort());
   });
 
   it("only relates tools to verticals that exist", () => {

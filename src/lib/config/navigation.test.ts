@@ -1,19 +1,22 @@
-import { mainNav } from './navigation';
-import { hasNavIcon } from '@/components/marketing/nav-icons';
+import fs from 'fs';
+import path from 'path';
+import { footerNav, mainNav } from './navigation';
 
-describe('mainNav icons', () => {
-  const names = mainNav.flatMap((item) =>
-    [...(item.groups ?? []), ...(item.secondaryGroups ?? [])].flatMap((group) => [
-      group.icon,
-      ...group.items.map((link) => link.icon),
-    ])
-  ).filter((name): name is string => Boolean(name));
+const app = path.join(__dirname, '../../app');
+const exists = (href: string) => {
+  const dir = path.join(app, href);
+  return fs.existsSync(path.join(dir, 'page.tsx')) || ['[slug]', '[chapter]'].some((d) => fs.existsSync(path.join(dir, '..', d, 'page.tsx')));
+};
 
-  it('uses at least one icon', () => {
-    expect(names.length).toBeGreaterThan(0);
+describe('site navigation', () => {
+  const links = [...mainNav, ...footerNav.flatMap((c) => c.links)];
+
+  it.each([...new Set(links.map((l) => l.href))])('%s has a page and no trailing slash', (href) => {
+    expect(exists(href)).toBe(true);
+    expect(href.endsWith('/')).toBe(false);
   });
 
-  it.each(names)('resolves icon "%s" in the shared nav icon map', (name) => {
-    expect(hasNavIcon(name)).toBe(true);
+  it('lists each footer link once per column', () => {
+    for (const col of footerNav) expect(new Set(col.links.map((l) => l.href)).size).toBe(col.links.length);
   });
 });

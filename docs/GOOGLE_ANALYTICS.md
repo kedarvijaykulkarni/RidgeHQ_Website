@@ -38,7 +38,7 @@ This prevents test visits, local QA, and developer navigation from polluting pro
 - `src/lib/analytics/google-analytics.ts` — `GA_MEASUREMENT_ID`, `isLocalhost()`, `isGoogleAnalyticsEnabled()`, `pageview()`, `event()`. Every exported function is a safe no-op when GA is disabled; none of them throw.
 - `src/types/gtag.d.ts` — ambient `window.dataLayer` / `window.gtag` type declarations.
 - `src/components/analytics/GoogleAnalytics.tsx` — loads `gtag.js` and bootstraps `dataLayer`/`gtag` via `next/script` (`afterInteractive`). Renders nothing if the measurement ID is missing or `NODE_ENV !== "production"`.
-- `src/components/analytics/GoogleAnalyticsPageView.tsx` — sends a `page_view` event (`page_path`, `page_location`, `page_title`) on every App Router client-side navigation, including browser back/forward (`usePathname`/`useSearchParams`). It skips its first run, because the init script's `gtag('config', …)` already sends the landing page view; without the skip, every visit counted its landing page twice. Wrapped in `<Suspense>` in `src/app/layout.tsx` since `useSearchParams` requires it.
+- `src/components/analytics/GoogleAnalyticsPageView.tsx` — sends a `page_view` event (`page_title`) on every change of path, including browser back/forward. `setPage()` first sets `page_path`, `page_location` and `page_referrer` for it and every later event; URLs keep only campaign parameters (`utm_*`, `gclid` and similar), because a query string can hold personal data. It skips its first run, because the init script's `gtag('config', …)` already sends the landing page view; without the skip, every visit counted its landing page twice.
 - `src/components/analytics/ClickTracker.tsx` — a single document-level click listener (capture phase) that sends a `ui_click` event for **every** link, button and tab on the site. Params are built by the unit-tested `src/lib/analytics/click-tracking.ts`.
 - `src/components/analytics/CTAEventTracker.tsx` — a single document-level click listener that fires `event()` for any element carrying a `data-ga-event="..."` attribute. This keeps the CTA buttons themselves as plain server components — no page has to become a client component to get click tracking.
 
@@ -74,6 +74,23 @@ In **Admin → Data streams → (web stream) → Enhanced measurement**:
 - **Outbound clicks: optional.** `ui_click` already carries `outbound: true`. If you keep enhanced measurement's own outbound `click` event on, outbound links are recorded under both event names (not double-counted within one event).
 
 To report on the click params, register under **Admin → Custom definitions → Custom dimensions** (event scope): `ui_location`, `ui_element`, `outbound`. `link_text` and `link_url` are built-in dimensions and need nothing.
+
+## Core Web Vitals (`LCP`, `CLS`, `INP`)
+
+`WebVitalsReporter` (mounted in `src/app/layout.tsx`) uses Next's `useReportWebVitals` and sends one GA4 event per metric report, named `LCP`, `CLS` or `INP`, following Google's web-vitals recipe:
+
+| Param | Meaning |
+|---|---|
+| `value` | integer delta (CLS ×1000), so GA sums are meaningful |
+| `metric_value` | the metric's current value (ms; CLS unitless) |
+| `metric_delta` | change since the last report for this page view |
+| `metric_id` | groups the reports of one page view |
+| `metric_rating` | `good` / `needs-improvement` / `poor` |
+| `page_template` | `home`, `solution`, `platform`, `product`, `blog`, their `-index` pages, or `other` |
+
+`page_template` is the template of the page the document **landed on**: Web Vitals are measured per document load and often report only when the tab is hidden, after client-side navigations, so the reporter records the landing path at mount.
+
+In **Admin → Custom definitions**, register `metric_rating` and `page_template` as event-scoped **custom dimensions**, and `metric_value` and `metric_delta` as event-scoped **custom metrics** (standard unit), so they can be segmented and averaged in GA4 reports and Explorations. **Percentiles are not available in GA4 itself** (custom metrics give sums and averages only), so the plan's p75 baseline and INP rule (p75 > 200 ms, or > 50 ms worse than baseline) are read from the **GA4 → BigQuery export**: take the latest report per `metric_id` (max `metric_value`) for each event name, group by `page_template`, and compute `APPROX_QUANTILES(metric_value, 100)[OFFSET(75)]`.
 
 ## Video tracking (YouTube embeds)
 

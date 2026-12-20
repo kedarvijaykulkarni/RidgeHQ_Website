@@ -1,105 +1,154 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Section } from "@/components/ui/Layout";
-import { PageBreadcrumbs } from "@/components/seo/PageBreadcrumbs";
-import { CTASection } from "@/components/marketing/CTASection";
-import { pageSeo } from "@/lib/config/seo";
-import { comparisons } from "@/lib/config/comparisons";
-import { ComparisonTable } from "@/components/marketing/comparisons/ComparisonTable";
-import { CheckCircle2, AlertTriangle } from "lucide-react";
+import type { ReactNode } from "react";
+import { CommissionCalculator } from "@/components/marketing/pricing/CommissionCalculator";
+import { DesignPage } from "@/components/site/DesignPage";
+import { StackTable } from "@/components/site/StackTable";
+import { EstimateCard } from "@/components/widgets/Estimates";
+import { IndustryCopilot } from "@/components/widgets/IndustryCopilot";
+import { comparePages } from "@/content/compare";
+import { diveCentersDemo } from "@/content/solutions/demos/dive-centers";
+import { kitesurfSchoolsDemo } from "@/content/solutions/demos/kitesurf-schools";
+import { sailingSchoolsDemo } from "@/content/solutions/demos/sailing-schools";
+import type { IndustryDemo } from "@/content/solutions/demos/types";
+import type { Comparison, ComparisonVendor } from "@/lib/config/comparisons";
+import { pageMeta } from "@/lib/config/seo";
 
-export function generateStaticParams() {
-  return comparisons.map((c) => ({ slug: c.slug }));
+export const dynamicParams = false;
+export const generateStaticParams = () => comparePages.map((p) => ({ slug: p.comparison.slug }));
+
+type Props = { params: Promise<{ slug: string }> };
+const find = (slug: string) => comparePages.find((p) => p.comparison.slug === slug);
+
+export async function generateMetadata({ params }: Props) {
+  const p = find((await params).slug);
+  return p ? pageMeta({ path: p.content.path, ...p.content.meta }) : {};
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const comparison = comparisons.find((c) => c.slug === slug);
-  if (!comparison) return {};
+const DEMO: Partial<Record<string, IndustryDemo>> = { sailia: sailingSchoolsDemo, "viking-bookings": kitesurfSchoolsDemo };
 
-  return {
-    ...pageSeo(`/compare/${comparison.slug}`),
-    title: comparison.title,
-    description: comparison.metaDescription,
-  };
-}
+const PRICE: Partial<Record<string, ReactNode>> = {
+  "commission-based-booking-platforms": <CommissionCalculator />,
+  "spreadsheets-and-manual-tools": (
+    <EstimateCard
+      id="admin-time"
+      title="Cost of re-typing, per year"
+      inputs={[
+        { key: "hours", label: "Hours a week spent copying and checking", min: 0, max: 40, step: 1, value: 8 },
+        { key: "rate", label: "Cost of an hour (€)", min: 5, max: 60, step: 1, value: 18 },
+        { key: "weeks", label: "Operating weeks a year", min: 4, max: 52, step: 1, value: 40 },
+      ]}
+      results={[{ formula: "adminTime", label: "Staff time spent on it per year", prefix: "€" }]}
+      how="Hours × cost of an hour × weeks."
+      link={{ label: "Full calculator (in US dollars)", href: "/tools/admin-time-cost-calculator" }}
+      source="compare_spreadsheets"
+    />
+  ),
+  "dive-shop-360": <CommissionCalculator defaultFee={0} monthlyFee={100} />,
+};
 
-export default async function ComparisonPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const comparison = comparisons.find((c) => c.slug === slug);
-
-  if (!comparison) {
-    notFound();
-  }
-
+function Chips({ items }: { items: string[] }) {
   return (
-    <div className="flex flex-col w-full">
-      <Section className="pb-8 pt-24">
-        <Container>
-          <PageBreadcrumbs className="mb-8" trail={[{ label: "Compare", href: "/compare" }, { label: comparison.title, href: `/compare/${comparison.slug}` }]} />
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-ink">
-              {comparison.heroHeadline}
-            </h1>
-            <p className="text-lg text-ink-secondary leading-relaxed">{comparison.heroTagline}</p>
-            <p className="text-xs text-ink-tertiary">Last updated {comparison.lastUpdated}.</p>
-          </div>
-        </Container>
-      </Section>
+    <ul className="mt-2 flex flex-wrap gap-2">
+      {items.map((i) => (
+        <li key={i} className="rounded-full border border-line px-3 py-1 text-sm text-ink-2">
+          {i}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      <Section className="pt-0">
-        <Container>
-          <ComparisonTable rows={comparison.rows} categoryLabel={comparison.categoryLabel} />
-        </Container>
-      </Section>
-
-      <Section className="border-t border-border">
-        <Container>
-          <div className="max-w-3xl mx-auto space-y-10">
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                What this category does well
-              </h2>
-              <p className="text-ink-secondary leading-relaxed">{comparison.categoryStrengths}</p>
-            </div>
-            <div className="space-y-3">
-              <h2 className="text-xl font-bold text-ink flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-warning shrink-0" />
-                Where RidgeHQ currently falls short
-              </h2>
-              <p className="text-ink-secondary leading-relaxed">{comparison.ridgehqLimitations}</p>
-              {comparison.relatedToolSlug && (
-                <Link
-                  href={`/tools/${comparison.relatedToolSlug}`}
-                  className="link-inline text-sm inline-block"
-                >
-                  Check your own numbers: {comparison.relatedToolTitle} &rarr;
-                </Link>
-              )}
-            </div>
-            <div className="grid sm:grid-cols-2 gap-6">
-              <div className="glass-card glass-card-hover p-6">
-                <h3 className="text-lg font-bold text-ink mb-2">Who should choose this category</h3>
-                <p className="text-sm text-ink-secondary leading-relaxed">
-                  {comparison.whoShouldChooseCategory}
-                </p>
-              </div>
-              <div className="glass-card glass-card-hover p-6 bg-accent/5 border-accent/20">
-                <h3 className="text-lg font-bold text-ink mb-2">Who should choose RidgeHQ</h3>
-                <p className="text-sm text-ink-secondary leading-relaxed">
-                  {comparison.whoShouldChooseRidgeHq}
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      <CTASection
-        headline="See the difference on your own numbers"
-        description="Book a demo and we'll walk through your real booking volume, gateway costs, and current tools — not a hypothetical."
-      />
+/** The comparison in a few lines, taken from the same rows as the table. */
+function Glance({ c }: { c: Comparison }) {
+  const them = c.vendor?.name ?? c.categoryLabel;
+  const first = c.rows[0];
+  const behind = c.rows.filter((r) => r.gap).map((r) => r.dimension);
+  const unmentioned = c.rows.filter((r) => r.category.startsWith("Not mentioned")).map((r) => r.dimension);
+  return (
+    <div className="card p-6 md:p-8">
+      <h2 className="text-lg font-bold">At a glance</h2>
+      <p className="mt-4 text-sm font-semibold">{first.dimension}</p>
+      <dl className="mt-2 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-lg bg-soft p-4">
+          <dt className="text-xs font-semibold text-ink-2">{them}</dt>
+          <dd className="mt-1 text-sm text-ink-2">{first.category}</dd>
+        </div>
+        <div className="rounded-lg border border-accent/40 p-4">
+          <dt className="text-xs font-semibold text-accent">RidgeHQ</dt>
+          <dd className="mt-1 text-sm text-ink-2">{first.ridgehq}</dd>
+        </div>
+      </dl>
+      <p className="mt-5 text-sm font-semibold">Where RidgeHQ is behind today</p>
+      <Chips items={behind} />
+      {unmentioned.length ? (
+        <>
+          <p className="mt-5 text-sm font-semibold">RidgeHQ has it; the {them} pages we read don&apos;t mention it</p>
+          <Chips items={unmentioned} />
+        </>
+      ) : null}
+      <p className="num mt-6 text-xs text-ink-3">Last updated {c.lastUpdated}</p>
     </div>
+  );
+}
+
+function Sources({ vendor }: { vendor: ComparisonVendor }) {
+  return (
+    <section id="sources" className="scroll-mt-20 py-14 md:py-20" aria-labelledby="sources-title">
+      <div className="container-rh">
+        <div className="max-w-3xl">
+          <h2 id="sources-title" className="text-2xl font-bold">
+            Sources and method
+          </h2>
+          <p className="mt-3 text-ink-2">
+            {vendor.name}&rsquo;s public pages, read on {vendor.checkedOn}. The RidgeHQ column follows the current plans and product.
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-ink-2">
+            {vendor.sources.map((s) => (
+              <li key={s.url} className="break-words">
+                <a href={s.url} rel="noopener noreferrer nofollow" target="_blank" className="link-inline">
+                  {s.title}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-ink-2">
+            {vendor.name} is a product of its own company, which isn&rsquo;t connected with RidgeHQ. Spotted something out of date?{" "}
+            <Link href="/contact" className="link-inline">
+              Tell us
+            </Link>{" "}
+            and we&rsquo;ll correct it.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default async function ComparisonPage({ params }: Props) {
+  const { slug } = await params;
+  const found = find(slug);
+  if (!found) notFound();
+  const { comparison: c, content } = found;
+  return (
+    <DesignPage
+      content={content}
+      visuals={{
+        hero: <Glance c={c} />,
+        points: (
+          <StackTable
+            label={c.title}
+            head={["Point", c.categoryLabel, "RidgeHQ"]}
+            groups={[{ rows: c.rows.map((r) => ({ name: r.dimension, cells: [r.category, r.ridgehq], gap: r.gap })) }]}
+            filter
+          />
+        ),
+        price: PRICE[slug] ?? <CommissionCalculator defaultFee={c.vendor?.percentFee?.rate} defaultBookings={c.vendor?.percentFee?.bookings} monthlyFee={0} />,
+        ai: <IndustryCopilot demo={DEMO[slug] ?? diveCentersDemo} />,
+      }}
+    >
+      {c.vendor ? <Sources vendor={c.vendor} /> : null}
+    </DesignPage>
   );
 }

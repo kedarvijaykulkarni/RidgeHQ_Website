@@ -1,7 +1,7 @@
 ---
 title: "AI Copilot for Surf Schools: Role Checks, Confirmations and Real Undo"
 seoTitle: "AI Copilot for Surf Schools: Checks and Undo"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 description: "How RidgeHQ's AI Copilot helps surf schools move lesson groups and instructors when conditions change, with role checks, confirmations and undo where real."
 slug: "ai-permission-gating-operations-surf-schools"
 canonical_url: "https://www.ridgehq.app/blog/ai-permission-gating-operations-surf-schools"
@@ -42,7 +42,7 @@ When a session moves, students are told by email. RidgeHQ does not send SMS noti
 
 For a small set of actions that are reversible by nature, RidgeHQ takes a snapshot before the change and has a real revert path: rescheduling a session, assigning or unassigning a participant, and moving a rental or accommodation block. If the tide call was wrong, the session can go back to its original slot; if a student was put in the wrong group, the assignment can be reverted.
 
-Money is different. Refunds and creating or cancelling bookings have no undo by design, because a captured payment or a confirmed order should not be silently reversed. Those actions are audited and need confirmation. Paid orders are never edited in place; a change is recorded as a credit note.
+Money is different. Refunds and creating or cancelling bookings have no undo by design, because a captured payment or a confirmed order should not be silently reversed. Those actions are audited and need confirmation. Paid orders are never edited in place; a cancellation or a change to the price is recorded as a credit note.
 
 For the same model applied to a windsurf, wingfoil and SUP centre, see [controlled AI for windsurf schools](/blog/ai-permission-gating-safe-operations).
 

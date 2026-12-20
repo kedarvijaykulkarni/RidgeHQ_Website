@@ -2,7 +2,7 @@
 title: "Core Intelligence: Building AI into Your Operations OS"
 seoTitle: "Building AI into Your Operations OS"
 updatedAt: "2026-12-15"
-description: "Learn how RidgeHQ built AI intelligence directly into the operational core of your kayak rental booking software, ensuring total data integrity and compliance."
+description: "How RidgeHQ built AI directly into the operational core of your kayak rental booking software, so it works on the same live records as your team."
 slug: "ai-core-intelligence-operational-os"
 canonical_url: "https://www.ridgehq.app/blog/ai-core-intelligence-operational-os"
 tags: ["kayak rental booking software", "kayak rental software", "online booking software for kayak and canoe tours", "booking and POS system", "ridgehq"]

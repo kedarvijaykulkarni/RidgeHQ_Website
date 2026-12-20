@@ -6,7 +6,8 @@ export interface InstructorUtilizationInputs {
 
 export interface InstructorUtilizationResult {
   totalAvailableHours: number;
-  utilizationPercent: number;
+  /** null when no hours are available. Over 100 means more was booked than exists. */
+  utilizationPercent: number | null;
 }
 
 export function calculateInstructorUtilization(
@@ -14,6 +15,6 @@ export function calculateInstructorUtilization(
 ): InstructorUtilizationResult {
   const totalAvailableHours = inputs.instructorCount * inputs.availableHoursPerWeek;
   const utilizationPercent =
-    totalAvailableHours > 0 ? (inputs.bookedHoursPerWeek / totalAvailableHours) * 100 : 0;
+    totalAvailableHours > 0 ? (inputs.bookedHoursPerWeek / totalAvailableHours) * 100 : null;
   return { totalAvailableHours, utilizationPercent };
 }

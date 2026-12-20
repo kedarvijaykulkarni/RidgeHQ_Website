@@ -20,6 +20,23 @@ const GTAG_POLL_TIMEOUT_MS = 5000;
 // this polls briefly for gtag readiness and only marks the session as fired
 // once the event actually dispatches, instead of burning the dedup flag on a
 // no-op.
+// Storage throws when the browser blocks site data. Then the event may repeat,
+// which is better than an uncaught error.
+function alreadyFired(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+function markFired() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    // nothing to do
+  }
+}
+
 export function AIReferralTracker() {
   useEffect(() => {
     if (!isGoogleAnalyticsEnabled()) return;
@@ -28,7 +45,7 @@ export function AIReferralTracker() {
     if (!source) return;
 
     // Fire once per browser session, not on every client-side navigation.
-    if (sessionStorage.getItem(SESSION_KEY)) return;
+    if (alreadyFired()) return;
 
     let elapsed = 0;
     const interval = setInterval(() => {
@@ -38,7 +55,7 @@ export function AIReferralTracker() {
       if (ready || elapsed >= GTAG_POLL_TIMEOUT_MS) {
         clearInterval(interval);
         if (ready) {
-          sessionStorage.setItem(SESSION_KEY, "1");
+          markFired();
           event("ai_referral_session", { source });
         }
       }

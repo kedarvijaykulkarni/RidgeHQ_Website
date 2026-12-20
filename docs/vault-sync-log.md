@@ -346,3 +346,42 @@ QR-linked signing gets one roadmap section per post, linking to the canonical wa
 **Resolved:** the `products.ts` Waiver App FAQ ("each booking collects its own signature") is correct. Four live posts implied validity windows spare returning customers a new signature: `surf-school-waivers-and-check-in`, `integrated-waiver-systems-for-surf-camps`, `kitesurf-school-waivers-gear-check-in`, `waiver-system-dive-center-operations`. Each now says checkout collects a fresh signature per booking. A validity window only sets when a signature expires: status (valid / expiring soon / expired) is computed only for active templates marked `required_for_trip`, and only an unsigned or expired capture of such a template blocks a roster add (Manager override, audited). Corrected after Codex review of #141, which caught a first draft that attached roster status to every validity window. `updatedAt` 2026-11-15 on all four (sitemap lastmod).
 
 **Surfaces:** blog copy only; FAQ, `llms.txt`, `/ai` and product-knowledge make no validity-window claim, so nothing else changes.
+
+## 2026-12-19 — Public monthly plans (redesign Wave 6a, owner decision D2)
+
+**Owner approval (2026-12-19):** publish Starter €49, Grow €89 and Scale €149 on the website. This is the "separate owner go" that the 2026-10-19 entry left open. `pricingMode` is now `public`; `phase` stays `pilot` and self-service signup stays off.
+
+**Pulled:** RidgeHQAPP `DECISIONS.md` #97, #98, #165, #166, #249, #256, #258, `pricing.md` §3/§9/§11, the facts registry and the pinned export.
+
+**Applied:** new `src/lib/config/plans.ts` drives `/pricing`, the Offer JSON-LD (one priced Offer per plan, EUR), `product-knowledge.ts` (so `/ai` and `/api/public/pricing`), and the general FAQ. Also updated: `llms.txt`, `/press`, `/book-demo`, `/design-partners`, the home and ski no-shows links, sitemap dates. `brain-facts.test.ts` compares the plan, pilot and service prices with the export. The three plan prices and the cancellation terms were already on `/terms`.
+
+**Left out, not approved for the website:** AI allowances and overage prices, numeric plan limits, Starter and Grow support terms, annual Grow, Seasonal Refresh, Website Integration and Extra Training prices, "advanced reporting", SMS, and multi-location support (no locations model, #258).
+
+**Flagged for the owner:**
+- The registry scope of `pricing.monthly-plans` still says "held until the operator pricing calls are done". It needs updating in RidgeHQAPP.
+- Customer card payments through Stripe are on hold (#249), and `feature.direct-card-payments` is restricted. The site still presents Stripe as live on `/integrations`, `/platform/payments`, the general FAQ, `llms.txt` and the sailing payments post. Not changed here; the new pricing copy names no provider.
+- The blog post `flat-pricing-0-commission-direct-bookings-dive-centers` mentions multi-location management in the Scale tier.
+
+## 2026-12-19 — Named competitor pages (redesign Wave 6b, owner decision D1)
+
+**Owner approval (2026-12-19):** `/compare/dive-shop-360`, `/compare/sailia` and `/compare/viking-bookings`. This replaces the "never name a competitor" rule of 2026-09-12 for these three only; any other name needs a new decision.
+
+**Sources:** each vendor's own public pages, read 2026-12-19 and listed on the page. Nothing comes from review sites or rivals.
+
+**Vault notes found out of date (`competitors.md`):** Sailia is listed there "from £250/month"; its pricing page now says 5% of bookings under £100k a year and 3.5% to £300k, with no monthly fee or minimum. Dive Shop 360 shows Startup at $149 a month (its homepage shows $199 beside it) and advertises AI-powered replies to customers. Viking Bookings charges 3% of recorded revenue, 2.25% of estimated annual revenue paid upfront, or €4,900 per location a year, plus a €380 setup fee.
+
+**Re-check:** the vendor pages change. Re-read the sources and move `checkedOn` at least every three months (next: 2027-03-19).
+
+## 2026-12-19 — Referral page (redesign Wave 6c, owner decision D5)
+
+**Owner approval (2026-12-19):** publish `/referral`. No terms were supplied and the vault has none (`goals.md` plans a referral engine after pilot proof), so the page says the program isn't open, promises no reward and collects interest through the existing lead form. Leads arrive with a prefilled message that mentions the referral program.
+
+**Open for the owner:** reward type and amount, who is eligible, when it pays, and a launch date.
+
+## 2026-12-20: Phone line on the website
+
+**Owner request (2026-12-20):** show +1 (786) 463-0863 across the site. Source of the number: `src/lib/config/site.ts`.
+
+**What the copy may say** (vault `voice-pilot/agents/inbound.md`, `OWNER-ACTIONS.md`): an AI assistant answers and says so, it answers product questions, and it agrees a time for a demo or a callback that a person confirms. Transfer to a person is off, so the site does not promise it. No opening hours are claimed.
+
+**Open for the owner:** action 7 (ten inbound test calls) has no logged result, and the vault places the website link after it. The privacy policy does not mention phone calls.
