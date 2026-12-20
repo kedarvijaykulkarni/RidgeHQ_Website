@@ -17,19 +17,17 @@ export const CARDS = {
 } as const;
 export type CardGroup = keyof typeof CARDS;
 
-const PHOTO: Record<CardGroup, string> = { platform: "platform", solutions: "solutions", products: "products", pricing: "products", compare: "compare", tools: "tools", company: "company", blog: "blog" };
-
 const dataUrl = async (path: string, type: string) => `data:${type};base64,${(await readFile(join(process.cwd(), path))).toString("base64")}`;
 
 /** The shared design of every social card: words on the left, a photo on the right. */
 export async function socialCard({ label, title, group }: { label: string; title: string; group: CardGroup }) {
-  const [logo, photo] = await Promise.all([dataUrl("public/images/logo/ridgehq-logo-256x256.png", "image/png"), dataUrl(`src/assets/og/${PHOTO[group]}.jpg`, "image/jpeg")]);
+  const [logo, photo] = await Promise.all([dataUrl("public/images/logo/ridgehq-logo-256x256.png", "image/png"), dataUrl(`src/assets/og/${group}.jpg`, "image/jpeg")]);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#08090b", color: "#ffffff" }}>
         <div
           style={{
-            width: 740,
+            width: 780,
             height: "100%",
             display: "flex",
             flexDirection: "column",
@@ -52,7 +50,7 @@ export async function socialCard({ label, title, group }: { label: string; title
           <div style={{ fontSize: 24, color: "rgba(255, 255, 255, 0.7)" }}>www.ridgehq.app</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo} width={460} height={630} alt="" style={{ objectFit: "cover" }} />
+        <img src={photo} width={420} height={630} alt="" style={{ objectFit: "cover" }} />
       </div>
     ),
     CARD_SIZE,
