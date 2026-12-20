@@ -8,7 +8,7 @@ export const ORIGIN_LABELS: Record<Origin, string> = {
 export const METHOD_LABELS: Record<Method, string> = {
   cash: "Cash",
   card: "Card (desk)",
-  stripe: "Card (online)",
+  online: "Card (online)",
 };
 
 export interface DailyCloseTotals {
@@ -26,7 +26,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function dailyCloseTotals(d: DailyCloseFixture): DailyCloseTotals {
   const byOrigin: Record<Origin, number> = { Online: 0, POS: 0, Partner: 0 };
-  const byMethod: Record<Method, number> = { cash: 0, card: 0, stripe: 0 };
+  const byMethod: Record<Method, number> = { cash: 0, card: 0, online: 0 };
   let commission = 0;
   for (const o of d.orders) {
     if (o.status === "Cancelled") continue;
@@ -34,7 +34,7 @@ export function dailyCloseTotals(d: DailyCloseFixture): DailyCloseTotals {
     byMethod[o.method] += o.paid;
     commission += o.commission ?? 0;
   }
-  const takings = round2(byMethod.cash + byMethod.card + byMethod.stripe);
+  const takings = round2(byMethod.cash + byMethod.card + byMethod.online);
   const creditNotes = round2(d.creditNotes.reduce((a, c) => a + c.amount, 0));
   return {
     byOrigin,

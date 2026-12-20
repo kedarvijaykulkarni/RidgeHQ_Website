@@ -70,7 +70,7 @@ export const comparisons: Comparison[] = [
     categoryLabel: "Commission-based platforms",
     heroHeadline: "A flat plan or a share of every booking?",
     heroTagline:
-      "Commission-based booking platforms range from no monthly fee plus a percentage to a flat $49 to $295 a month, and a few charge 0% on direct bookings too. So price alone won't settle it. Look at what happens after the booking: in RidgeHQ, the schedule, staff and gear work from that same order.",
+      "Commission-based booking platforms charge in different ways: some take a percentage of each booking, some a flat monthly fee, and a few charge 0% on direct bookings too. So price alone won't settle it. Look at what happens after the booking: in RidgeHQ, the schedule, staff and gear work from that same order.",
     metaDescription:
       "RidgeHQ vs. commission-based booking platforms: a flat subscription with 0% commission on direct bookings, and an AI copilot built into scheduling.",
     lastUpdated: "2026-12-20",
@@ -81,7 +81,7 @@ export const comparisons: Comparison[] = [
     rows: [
       {
         dimension: "Pricing model",
-        category: "Varies widely: some charge $0/month plus a commission (commonly 1.5%–6%) on each booking; others charge a flat monthly fee ($49–$295 is a common published range) with 0% commission on direct bookings.",
+        category: "Varies widely: some take a percentage of each booking, others charge a flat monthly fee, and some do both.",
         ridgehq: "Flat monthly subscription, 0% platform commission on direct website bookings.",
       },
       {

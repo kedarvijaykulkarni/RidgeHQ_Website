@@ -18,7 +18,7 @@ describe("daily close model", () => {
   it("adds takings by origin and method, and nets refunds and credit notes", () => {
     const t = dailyCloseTotals(dailyCloseDemo);
     expect(t.byOrigin).toEqual({ Online: 103.5, POS: 57, Partner: 90 });
-    expect(t.byMethod).toEqual({ cash: 57, card: 90, stripe: 103.5 });
+    expect(t.byMethod).toEqual({ cash: 57, card: 90, online: 103.5 });
     expect(t.takings).toBe(250.5);
     expect(t.net).toBe(230.5); // 250.50 − 0 refunds − 20 credit note
     expect(t.commission).toBe(9);

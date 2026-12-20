@@ -96,6 +96,7 @@ export default function PricingPage() {
           <StackTable
             label="What Starter, Grow and Scale each include"
             narrowCells
+            cellLabels={["Starter", "Grow", "Scale"]}
             head={[
               "Feature",
               ...plans.map((p) => (

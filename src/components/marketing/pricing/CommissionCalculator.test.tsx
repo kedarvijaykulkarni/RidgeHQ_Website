@@ -13,7 +13,7 @@ describe("CommissionCalculator", () => {
     expect(status()).toContain("€11,520");
     expect(status()).toContain("You keep€10,452");
     fireEvent.click(screen.getByRole("radio", { name: "Scale" }));
-    expect(status()).toContain("Scale plan a year€1,788");
+    expect(status()).toContain("Scale plan, 12 months€1,788");
     fireEvent.change(screen.getByLabelText("Direct bookings a month"), { target: { value: "10" } });
     expect(status()).toContain("Plan costs more by€1,428");
   });

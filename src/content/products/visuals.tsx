@@ -153,7 +153,7 @@ export const productVisuals: Record<string, Visuals> = {
           date: "19 Dec 2026",
           currency: "EUR",
           orders: [
-            { no: "ORD-2026-0088", origin: "Online", status: "Confirmed", paid: 1240, method: "stripe" },
+            { no: "ORD-2026-0088", origin: "Online", status: "Confirmed", paid: 1240, method: "online" },
             { no: "ORD-2026-0087", origin: "POS", status: "Confirmed", paid: 525, method: "card" },
             { no: "ORD-2026-0086", origin: "POS", status: "Confirmed", paid: 110, method: "cash" },
           ],

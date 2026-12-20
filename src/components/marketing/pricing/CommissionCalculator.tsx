@@ -100,7 +100,7 @@ export function CommissionCalculator({ defaultFee = 6, monthlyFee }: { defaultFe
             <dd className="num mt-1 text-lg font-semibold">{formatEur(commissionPerYear + values.monthly * 12)}</dd>
           </div>
           <div className="rounded-lg bg-soft p-3">
-            <dt className="text-xs text-ink-2">{plan.name} plan a year</dt>
+            <dt className="text-xs text-ink-2">{plan.name} plan, 12 months</dt>
             <dd className="num mt-1 text-lg font-semibold">{formatEur(planPerYear)}</dd>
           </div>
           <div className="rounded-lg border border-line p-3">

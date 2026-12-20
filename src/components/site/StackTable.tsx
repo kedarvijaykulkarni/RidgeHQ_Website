@@ -29,6 +29,7 @@ export function StackTable({
   groups,
   filter = false,
   narrowCells = false,
+  cellLabels,
 }: {
   label: string;
   /** Column headings, first one for the row names. */
@@ -38,6 +39,8 @@ export function StackTable({
   filter?: boolean;
   /** Short cells: keep them side by side on phones. */
   narrowCells?: boolean;
+  /** Short column names shown inside each cell on phones; defaults to the headings. */
+  cellLabels?: string[];
 }) {
   const [show, setShow] = useState<(typeof FILTERS)[number]["key"]>("all");
   const n = head.length - 1;
@@ -90,11 +93,9 @@ export function StackTable({
                 </div>
                 {r.cells.map((c, i) => (
                   <div key={i} role="cell" className="text-ink-2">
-                    {narrowCells ? null : (
-                      <span className="mb-1 block text-xs font-semibold tracking-wider text-ink-3 uppercase md:hidden" aria-hidden="true">
-                        {head[i + 1]}
-                      </span>
-                    )}
+                    <span className={`mb-1 block text-xs text-ink-3 md:hidden ${narrowCells ? "" : "font-semibold tracking-wider uppercase"}`} aria-hidden="true">
+                      {cellLabels?.[i] ?? head[i + 1]}
+                    </span>
                     {c}
                   </div>
                 ))}
