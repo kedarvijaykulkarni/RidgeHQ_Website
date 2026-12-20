@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = find((await params).slug);
   if (!post) return {};
   const meta = pageMeta({ path: `/blog/${post.slug}`, title: post.seoTitle ?? post.title, description: post.excerpt });
-  const image = `/blog/${post.slug}/opengraph-image`;
+  const image = `/blog/${post.slug}/twitter-image`;
   return {
     ...meta,
     openGraph: { ...meta.openGraph, type: "article", publishedTime: post.publishedAt, modifiedTime: post.updatedAt ?? post.publishedAt },
