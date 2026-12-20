@@ -83,7 +83,7 @@ function Glance({ c }: { c: Comparison }) {
       <Chips items={behind} />
       {unmentioned.length ? (
         <>
-          <p className="mt-5 text-sm font-semibold">In RidgeHQ, not mentioned on the pages we read</p>
+          <p className="mt-5 text-sm font-semibold">RidgeHQ has it; the {them} pages we read don&apos;t mention it</p>
           <Chips items={unmentioned} />
         </>
       ) : null}
