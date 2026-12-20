@@ -67,10 +67,12 @@ function OutcomeBox({ rows, note }: Outcome) {
 
 function Cards({ cards }: { cards: CardItem[] }) {
   const cols = cards.length === 4 && cards[0].photo ? "sm:grid-cols-2 lg:grid-cols-4" : cards.length === 2 || cards.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
+  // One icon alone in a row looks like a mistake.
+  const icons = cards.filter((c) => c.link && ICONS[c.link.href]).length > 1;
   return (
     <div className={`mt-10 grid gap-6 ${cols}`}>
       {cards.map((c) => {
-        const Icon = c.link && !c.label && !c.photo ? ICONS[c.link.href] : undefined;
+        const Icon = icons && c.link && !c.label && !c.photo ? ICONS[c.link.href] : undefined;
         const inner = (
           <>
             {Icon ? (

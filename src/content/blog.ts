@@ -17,6 +17,7 @@ export const blogPage: PageContent = {
     lead: "What a booking really costs, how schedules and waivers hold together, and how AI can help without taking over. For operators of activity businesses: dive centers, surf and ski schools, rentals and tours.",
     primary: { label: "Browse the articles", href: "#articles" },
     secondary: { label: "Free calculators", href: "/tools" },
+    chips: ["0% direct booking commission", "AI asks before risky changes", "Works with Claude and ChatGPT (MCP)"],
   },
   sections: [
     {

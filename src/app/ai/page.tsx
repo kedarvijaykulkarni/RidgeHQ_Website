@@ -86,12 +86,12 @@ export default function AiInfoPage() {
       <Facts id="integrations" title="Integrations and their status" rows={k.integrations.map((i) => ({ name: i.name, text: i.description, tag: STATE[i.state] }))} />
       <Facts id="industries" soft title="Industries" rows={k.industries.map((i) => ({ name: i.name, href: `/solutions/${i.slug}`, text: i.keyCapability }))} />
       <section id="json" className="scroll-mt-20 py-14 md:py-20" aria-labelledby="json-title">
-        <div className="container-rh max-w-3xl">
+        <div className="container-rh">
           <h2 id="json-title" className="section-title">
             The same facts as JSON
           </h2>
           <p className="mt-4 text-ink-2">Read-only, public, no key needed.</p>
-          <ul className="mt-6 space-y-2">
+          <ul className="mt-6 max-w-2xl space-y-2">
             {ENDPOINTS.map((e) => (
               <li key={e} className="num overflow-x-auto rounded-lg border border-line bg-soft px-4 py-3 text-sm">
                 GET {e}
