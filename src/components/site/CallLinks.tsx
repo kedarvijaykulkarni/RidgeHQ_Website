@@ -4,7 +4,10 @@ import { phone } from "@/lib/config/site";
 /**
  * Phone button in the bottom right corner of every page. An icon until it is
  * hovered or focused, then the text slides out. The text is always in the
- * page, so a screen reader hears the number either way.
+ * page, so a screen reader hears the number either way. A touch screen has no
+ * hover, so there the button always says that an AI assistant answers. On a
+ * phone or a touch screen it steps aside on pages with a form, where it would cover the fields;
+ * those pages show the number beside the form or under the closing buttons.
  */
 export function FloatingCall() {
   return (
@@ -12,10 +15,14 @@ export function FloatingCall() {
       <a
         href={phone.href}
         data-ga-location="floating_call"
-        className="group fixed right-4 bottom-4 z-40 flex h-14 items-center rounded-full bg-ink text-bg shadow-[0_12px_30px_-8px_rgb(11_13_18_/_0.5)] ring-1 ring-bg/20 sm:right-6 sm:bottom-6 print:hidden"
+        className="group fixed right-4 bottom-4 z-40 flex h-14 items-center rounded-full bg-ink text-bg shadow-[0_12px_30px_-8px_rgb(11_13_18_/_0.5)] ring-1 ring-bg/20 sm:right-6 sm:bottom-6 max-sm:[body:has(#lead-form)_&]:hidden [@media(hover:none)]:[body:has(#lead-form)_&]:hidden print:hidden"
       >
         <span className="grid h-14 w-14 shrink-0 place-items-center">
           <Phone className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <span className="hidden pr-5 text-xs leading-4 font-semibold [@media(hover:none)]:block">
+          Call our <br />
+          AI assistant
         </span>
         <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-hover:grid-cols-[1fr] group-focus-visible:grid-cols-[1fr] motion-reduce:transition-none">
           <span className="overflow-hidden whitespace-nowrap">

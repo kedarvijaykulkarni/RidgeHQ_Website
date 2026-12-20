@@ -183,7 +183,7 @@ export const bookingsPos: PageContent = {
     },
     {
       question: "What happens if a paid booking changes?",
-      answer: "The original order stays as issued and the change produces a credit note, so your revenue records still reconcile. See [POS & payments](/platform/payments)."
+      answer: "The original order stays as issued and a change to the price produces a credit note, so your revenue records still reconcile. See [POS & payments](/platform/payments)."
     }
   ],
   cta: {

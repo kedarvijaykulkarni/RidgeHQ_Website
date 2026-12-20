@@ -1,17 +1,17 @@
 ---
 title: "Pricing Structure Built for Operational Scale and Direct Bookings"
 seoTitle: "Flat Pricing for Dive Center Direct Bookings"
-description: "Flat monthly pricing with 0% commission on direct bookings, for dive center operations from small shops to multi-location groups."
+description: "Flat monthly pricing with 0% commission on direct bookings, for dive center operations from a single instructor to a large dive center."
 slug: "flat-pricing-0-commission-direct-bookings-dive-centers"
 canonical_url: "https://www.ridgehq.app/blog/flat-pricing-0-commission-direct-bookings-dive-centers"
 tags: ["dive-center-operations", "operational-efficiency", "saas-pricing", "dive-booking-software"]
 date: "2026-09-07"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Business Economics"
 draft: false
 ---
 
-_RidgeHQ provides clear, transparent pricing tiers designed for growing [dive centers](/solutions/dive-centers), eliminating hidden commissions while supporting operational complexity from basic [booking](/platform/bookings-pos) to multi-location management._
+_RidgeHQ provides clear, transparent pricing tiers designed for growing [dive centers](/solutions/dive-centers), eliminating hidden commissions while supporting operational complexity from basic [booking](/platform/bookings-pos) to partner sales._
 
 ## The Operational Drag of Legacy Pricing Models
 
@@ -29,19 +29,19 @@ For the single instructor or very small operation, the Starter tier provides ess
 
 As the center grows, requiring staff workflows, gear inventory management, and more complex reporting, the recommendations naturally progress. The 'Grow' tier addresses these needs, supporting established schools with multiple staff members and structured equipment needs. This ensures the platform scales *with* the operator, rather than forcing an upgrade just because a new feature was required.
 
-## The Value of Flat Fees: From Staffing to Multi-Location Support
+## The Value of Flat Fees: From Staffing to Partner Sales
 
-The highest level of operational complexity—such as multi-location management, centralized booking, and extensive staff permissions—is addressed in the 'Scale' tier. However, these expanded operational capabilities are delivered with the same core benefit: flat monthly pricing and [zero commission](/pricing) on direct bookings.
+Partner and reseller sales with their commission, custom branding and priority support come with the 'Scale' tier. These expanded capabilities are delivered with the same core benefit: flat monthly pricing and [zero commission](/pricing) on direct bookings.
 
-This stability is invaluable. Running multiple locations means managing diverse staff permissions, varied equipment catalogs, and interconnected operational processes. Instead of facing proportional cost increases tied to the sheer number of transactions, operators secure a stable operational cost that covers the entire scope of activity.
+This stability is invaluable. Running a busy center means managing diverse staff permissions, varied equipment catalogs, and interconnected operational processes. Instead of facing proportional cost increases tied to the sheer number of transactions, operators secure a stable operational cost that covers the entire scope of activity.
 
-This commitment to flat pricing ensures that investment in operational maturity—whether adding staff, opening a second location, or managing a complex gear catalog—is funded by the growth itself, not by inflated system costs. The underlying stability of the pricing directly enables ambitious operational expansion.
+This commitment to flat pricing ensures that investment in operational maturity—whether adding staff, taking on partners, or managing a complex gear catalog—is funded by the growth itself, not by inflated system costs. The underlying stability of the pricing directly enables ambitious operational expansion.
 
 ## Operational Depth Beyond Booking: Core Logic and Flexibility
 
 The true power of RidgeHQ lies in combining predictable cost structures with robust, tested business logic. Our platform provides core scheduling (Event Planner), booking management, staff roles, and POS integration—all built on a foundation of real-world operational requirements.
 
-Features like order immutability, which records changes using credit notes rather than overwriting data, ensure a verifiable audit trail essential for accountability and accounting. Furthermore, the enforcement of Role-Based Staff Permissions (RBPS) and database-level multi-tenancy provide the necessary security and control for any size operation, ensuring data separation and job-specific access.
+Features like order immutability, which records cancellations and price changes as credit notes rather than overwriting data, ensure a verifiable audit trail essential for accountability and accounting. Furthermore, the enforcement of Role-Based Staff Permissions (RBPS) and database-level multi-tenancy provide the necessary security and control for any size operation, ensuring data separation and job-specific access.
 
 This level of detail is critical. It confirms that the platform is not merely a booking widget, but a deep, functional operations management system. The system supports genuine workflows—from scheduling specialized courses to managing complex gear rentals and accommodations—all under a single, transparent fee structure.
 

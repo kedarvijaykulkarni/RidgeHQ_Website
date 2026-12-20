@@ -191,7 +191,7 @@ export function PriceBuilder({
                 />
                 {a.name}
               </span>
-              <span className="font-mono">{a.mode === "must" ? "Included" : `+${money(symbol, a.price)}`}</span>
+              <span className="font-mono">{a.mode === "must" ? (a.price ? `Required · +${money(symbol, a.price)}` : "Included") : `+${money(symbol, a.price)}`}</span>
             </label>
           ))}
         </fieldset>

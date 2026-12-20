@@ -38,7 +38,7 @@ export const surfCamps: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Built for",
@@ -169,7 +169,7 @@ export const surfCamps: PageContent = {
         {
           title: "Close the week",
           body: "Balances settle and revenue lands in reporting.",
-          badge: "Balance US$670 settled"
+          badge: "Balance US$640 settled"
         }
       ],
       photo: {
@@ -182,7 +182,7 @@ export const surfCamps: PageContent = {
       step: "AI Operations",
       title: "A Copilot that reads the week, not just the day, and waits for your yes.",
       accent: "and waits for your yes.",
-      body: "It reads the room calendar, the guest answers, the lessons and the tide. It proposes the fix. Medium- and high-risk actions wait for a manager to confirm, and every action is logged.",
+      body: "It reads the room calendar, the guest answers, the lessons and the tide. It proposes the fix. Medium- and high-risk actions wait for an authorized staff member to confirm, and every action is logged.",
       links: [
         {
           label: "Everything the Copilot can do",
@@ -228,7 +228,7 @@ export const surfCamps: PageContent = {
     },
     {
       question: "How do we capture dietary needs?",
-      answer: "Add them as questions on your waiver form. Conditional questions only appear when needed: for example, ask for allergy details only when a guest answers yes."
+      answer: "Add them as questions on your waiver form. On Grow and Scale, conditional questions only appear when needed: for example, ask for allergy details only when a guest answers yes."
     },
     {
       question: "Does RidgeHQ book the airport transfer with a driver?",
@@ -240,7 +240,7 @@ export const surfCamps: PageContent = {
     },
     {
       question: "How do digital waivers work?",
-      answer: "Each guest signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
+      answer: "Each guest signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and, on Grow and Scale, conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
     },
     {
       question: "Do you charge commission on our bookings?",
@@ -248,7 +248,7 @@ export const surfCamps: PageContent = {
     },
     {
       question: "What happens to the money when a paid booking changes?",
-      answer: "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile."
+      answer: "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile."
     },
     {
       question: "What can the AI Copilot actually do?",

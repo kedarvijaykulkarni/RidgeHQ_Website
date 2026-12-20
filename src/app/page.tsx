@@ -31,7 +31,7 @@ const INTEGRATIONS = [
 ] as const;
 
 const FACTS = [
-  ["Design Partner pilot", "Now onboarding"],
+  ["Design Partner pilot", "Open to apply"],
   ["Industries", "12 activity verticals"],
   ["Integrations", `${INTEGRATIONS.length} live today`],
   ["Security", "Data isolated per business"],
@@ -225,8 +225,7 @@ export default function Home() {
                   <p>
                     <span className="text-white/60">You:</span> How many divers on tonight&rsquo;s boat?
                   </p>
-                  <p className="text-indigo-300">→ list_today_sessions()</p>
-                  <p className="text-indigo-300">→ check_availability(session=&quot;Night Dive&quot;)</p>
+                  <p className="text-indigo-300">→ list_sessions(date=&quot;2026-12-19&quot;)</p>
                   <p>
                     <span className="text-white/60">Assistant:</span> 9 divers on the Night Dive; 1 seat left.
                   </p>
@@ -244,7 +243,7 @@ export default function Home() {
                 <YouTubeEmbed video={homeVideo} />
                 <div className="p-4">
                   <h3 className="font-semibold">See the Copilot run a dive center&rsquo;s schedule</h3>
-                  <p className="mt-1 text-sm text-white/70">One-minute video · every change confirmed</p>
+                  <p className="mt-1 text-sm text-white/70">One-minute video · every move confirmed</p>
                 </div>
               </div>
             </div>

@@ -6,7 +6,7 @@ slug: "operational-core-dive-center-management"
 canonical_url: "https://www.ridgehq.app/blog/operational-core-dive-center-management"
 tags: ["dive center software", "operations management", "booking system", "point of sale", "dive shop"]
 date: "2026-09-16"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Operations"
 draft: false
 ---
@@ -35,7 +35,7 @@ This integration ensures that operational decisions—such as rescheduling a div
 
 The platform manages the complete lifecycle of a customer interaction. When a reservation is booked, the system accounts for required payments and deposits. As operations proceed, whether a customer needs to rent a specialty camera, book a week of accommodation, or requires a specialized waiver, these actions are immediately integrated into the central record.
 
-Handling changes and cancellations requires exceptional data integrity. The system employs order immutability, meaning that changes are not overwritten. Instead, they generate a linked credit note, maintaining a complete, auditable history of the transaction. This is critical for financial reconciliation and for tracking the full chain of custody for revenue streams.
+Handling changes and cancellations requires exceptional data integrity. The system employs order immutability, meaning that changes are not overwritten. Instead, a cancellation or a change to the price generates a linked credit note, maintaining a complete, auditable history of the transaction. This is critical for financial reconciliation and for tracking the full chain of custody for revenue streams.
 
 Beyond basic transactions, the platform manages complex relationships: staff roles and permissions, vendor commission structures, and partner payouts. Role-based staff permissions ensure that every user action aligns with defined business logic, minimizing risk and maintaining internal operational control. The system tracks and manages multi-tenancy data at the database level, ensuring absolute data isolation for every individual center owner.
 
@@ -56,7 +56,7 @@ RidgeHQ provides a modern, stable foundation. By unifying core scheduling with P
 ## Key takeaways
 
 - Integration is key: The platform unifies scheduling, POS, gear rental, and accommodation into a single operational flow.
-- Data integrity is maintained through order immutability, generating audit-ready credit notes on changes.
+- Data integrity is maintained through order immutability, with audit-ready credit notes for cancellations and price changes.
 - Robust permissions and multi-tenancy ensure security and logical enforcement across complex operations.
 - The system's core logic manages diverse service types—from dive sessions to accommodation—within one model.
 

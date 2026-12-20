@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = (
     [
-      ['', '2026-12-19'],
+      ['', '2026-12-20'],
       ['/platform', '2026-12-20'],
       ['/products', '2026-12-20'],
       ['/ai-copilot', '2026-12-20'],

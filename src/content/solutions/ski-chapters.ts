@@ -36,7 +36,7 @@ const FAQ = {
   fees: {
     question: "How are instructor fees handled?",
     answer:
-      "Fee groups hold per-session, per-hour or commission rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate.",
+      "Fee groups hold per-session and per-hour rates per activity. RidgeHQ calculates each instructor's fees from the sessions they were assigned and flags any session missing a rate.",
   },
   passes: {
     question: "Does it sell lift passes?",
@@ -50,7 +50,7 @@ const FAQ = {
   money: {
     question: "What happens to the money when a paid booking changes?",
     answer:
-      "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile.",
+      "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile.",
   },
 } satisfies Record<string, Faq>;
 
@@ -116,7 +116,7 @@ export const playbook: PageContent = {
       step: "Run the numbers",
       title: "What an empty place costs over a season.",
       body: "A pupil who doesn't turn up still blocks a place you could have sold at the desk. Put in your own numbers. The formula is shown, nothing is hidden.",
-      bullets: ["Deposits or full payment at booking", "Waivers signed before the lesson, per pupil", "Changes recorded as credit notes"],
+      bullets: ["Deposits or full payment at booking", "Waivers signed before the lesson, per pupil", "Cancellations and price changes as credit notes"],
       links: [
         { label: "Chapter 3: no-shows", href: `${BASE}/no-shows` },
         { label: "No-show cost calculator", href: "/tools/no-show-cost-calculator" },
@@ -526,7 +526,7 @@ export const noShows: PageContent = {
   faqs: [
     {
       question: "Does RidgeHQ send reminders before a lesson?",
-      answer: "Yes, by email. Confirmed orders get a reminder about 24 hours before their session. SMS reminders are not available today.",
+      answer: "Yes, by email. Bookings confirmed more than a day ahead, with a buyer email, get a reminder about 24 hours before the lesson. SMS reminders are not available today.",
     },
     {
       question: "Can we take payment or a deposit at booking?",
@@ -680,7 +680,7 @@ export const aiReady: PageContent = {
       answer:
         "Only if you allow it. A per-business setting decides which roles may see money figures, and it applies to reports, dashboards and Copilot answers alike.",
     },
-    { question: "Which AI models does the Copilot use?", answer: "The Copilot runs on Anthropic, OpenAI or Ollama models." },
+    { question: "Which AI models does the Copilot use?", answer: "Anthropic by default. On the Scale plan you can switch to OpenAI or to an Ollama model you host yourself." },
   ],
   cta: {
     title: "See the Copilot on a ski school day.",

@@ -51,11 +51,7 @@ export const bikeRentalToursDemo: IndustryDemo = {
     },
     {
       who: "Tool",
-      text: "list_today_sessions(date=\"2026-12-20\")"
-    },
-    {
-      who: "Tool",
-      text: "check_availability(session=\"Guided Gravel Loop · 75 km\")"
+      text: "list_sessions(date=\"2026-12-20\")"
     },
     {
       who: "Assistant",

@@ -38,7 +38,7 @@ export const windsurfSchools: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Built for",
@@ -182,7 +182,7 @@ export const windsurfSchools: PageContent = {
       step: "AI Operations",
       title: "A Copilot that watches the wind and the rental floor, and waits for your yes.",
       accent: "and waits for your yes.",
-      body: "It reads the lessons, the inventory and the thermal forecast, and proposes the fix. Medium- and high-risk actions wait for a manager to confirm, and every action is logged.",
+      body: "It reads the lessons, the inventory and the thermal forecast, and proposes the fix. Medium- and high-risk actions wait for an authorized staff member to confirm, and every action is logged.",
       links: [
         {
           label: "Everything the Copilot can do",
@@ -240,7 +240,7 @@ export const windsurfSchools: PageContent = {
     },
     {
       question: "How do digital waivers work?",
-      answer: "Each participant signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
+      answer: "Each participant signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and, on Grow and Scale, conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
     },
     {
       question: "Do you charge commission on our bookings?",
@@ -248,7 +248,7 @@ export const windsurfSchools: PageContent = {
     },
     {
       question: "What happens to the money when a paid booking changes?",
-      answer: "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile."
+      answer: "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile."
     },
     {
       question: "What can the AI Copilot actually do?",

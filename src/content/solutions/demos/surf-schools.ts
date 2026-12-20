@@ -56,11 +56,7 @@ export const surfSchoolsDemo: IndustryDemo = {
     },
     {
       who: "Tool",
-      text: "list_today_sessions(date=\"2026-12-19\")"
-    },
-    {
-      who: "Tool",
-      text: "check_availability(session=\"Improver Group · São Lourenço\")"
+      text: "list_sessions(date=\"2026-12-19\")"
     },
     {
       who: "Assistant",

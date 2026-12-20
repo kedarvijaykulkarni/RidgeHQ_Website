@@ -6,7 +6,7 @@ slug: "database-level-multi-tenancy-for-dive-centers"
 canonical_url: "https://www.ridgehq.app/blog/database-level-multi-tenancy-for-dive-centers"
 tags: ["operations management", "data integrity", "b2b saas", "dive center software", "data security"]
 date: "2026-09-09"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Technology"
 draft: false
 ---
@@ -45,7 +45,7 @@ The AI Copilot does not get a side door. Its tools call the same service functio
 
 Many growing dive operations run on a patchwork: inventory in one tool, the schedule in another, waivers in a folder or spreadsheet. Moving to one connected platform reduces those silos, and database-level isolation makes sure that consolidating your data doesn't mean exposing it.
 
-It also pairs with RidgeHQ's order immutability. Paid orders are never edited in place—changes are recorded as credit notes—so the financial history inside your boundary stays verifiable as well as private.
+It also pairs with RidgeHQ's order immutability. Paid orders are never edited in place—cancellations and price changes are recorded as credit notes—so the financial history inside your boundary stays verifiable as well as private.
 
 We are also plain about what isn't in place: RidgeHQ holds no third-party security certifications today. The security page lists exactly what is and isn't implemented.
 

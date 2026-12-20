@@ -27,7 +27,7 @@ describe("calculateCacLtv", () => {
     expect(result.ratio).toBeNull();
   });
 
-  it("returns a zero ratio when both acquisition cost and lifetime value are zero", () => {
+  it("has no ratio when both acquisition cost and lifetime value are zero", () => {
     const result = calculateCacLtv({
       customerAcquisitionCost: 0,
       avgOrderValue: 0,
@@ -36,6 +36,6 @@ describe("calculateCacLtv", () => {
       grossMarginPercent: 60,
     });
 
-    expect(result.ratio).toBe(0);
+    expect(result.ratio).toBeNull();
   });
 });

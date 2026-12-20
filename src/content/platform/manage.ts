@@ -34,7 +34,7 @@ export const manage: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Staff roles",

@@ -22,7 +22,7 @@ export const staff: PageContent = {
   facts: [
     ["Roles", "7 built in"],
     ["Overlap checks", "Instructors and pilots"],
-    ["Fee rules", "Per session, hour or commission"],
+    ["Fee rules", "Per session or per hour"],
     ["Statements", "By date range, as CSV"],
   ],
   sections: [
@@ -43,7 +43,7 @@ export const staff: PageContent = {
       step: "02 — Fees",
       title: "Payday without recounting the month.",
       body: "Fee groups hold each person's rates with start and end dates, plus optional bonuses. Fees are calculated from the sessions people were assigned to, and a missing rate is flagged instead of paid as zero.",
-      bullets: ["Per session, per hour or commission, per activity", "Bonus per hour or per session", "Statements by date range with paid status"],
+      bullets: ["Per session or per hour, per activity", "Bonus per hour or per session", "Statements by date range with paid status"],
       links: [{ label: "Analytics & reports", href: "/platform/analytics" }],
       photo: { src: "PLATFORM-SCHEDULING-P2.webp", alt: "An instructor holds a 9 m kite for a student's launch on the beach." },
     },
@@ -69,7 +69,7 @@ export const staff: PageContent = {
   faqs: [
     { question: "Which staff roles does RidgeHQ support?", answer: "Owner, Manager, Head Instructor, Instructor, Assistant, Divemaster and Pilot. Permissions are enforced on the server for each role, and only an Owner can grant or change the Owner role." },
     { question: "Can instructors see revenue figures?", answer: "Only if you allow it. One setting decides which roles may see money figures, and it applies everywhere: reports, dashboards and Copilot answers." },
-    { question: "How are instructor fees calculated?", answer: "You define fee groups with per-session, per-hour or commission rates for each activity, plus optional bonuses. RidgeHQ calculates each person's fees from the sessions they were assigned to and notes any session missing a rate." },
+    { question: "How are instructor fees calculated?", answer: "You define fee groups with per-session and per-hour rates for each activity, plus optional bonuses. A commission rate can be stored with them, but fees don't include it yet. RidgeHQ calculates each person's fees from the sessions they were assigned to and notes any session missing a rate." },
     { question: "Does RidgeHQ track time off?", answer: "Not as a separate availability calendar today. It prevents overlapping assignments and shows each person's upcoming sessions and monthly hours; days off are still planned by your team." },
     { question: "Can staff log in themselves?", answer: "Yes. You send an invite, and they can sign in and update their own phone, bio and languages." },
   ],

@@ -39,10 +39,38 @@ describe("POST /api/lead", () => {
   });
 
   it("reports a Zoho rejection instead of success", async () => {
-    zohoAnswers(200);
+    zohoAnswers(400);
     const res = await post(valid);
     expect(res.status).toBe(502);
     expect(await res.json()).toEqual({ ok: false, error: "rejected" });
+  });
+
+  it("says when Zoho's answer doesn't confirm the lead", async () => {
+    zohoAnswers(200);
+    const res = await post(valid);
+    expect(res.status).toBe(504);
+    expect(await res.json()).toEqual({ ok: false, error: "unconfirmed" });
+    expect((await post(valid, false, `${ORIGIN}/pricing`)).headers.get("location")).toBe("/pricing?lead=unconfirmed#lead-unconfirmed");
+  });
+
+  it("tells sales which form was used", async () => {
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    await post({ ...valid, lead_source: "pricing" });
+    expect(new URLSearchParams(zoho.mock.calls[0][1].body).get("Description")).toBe("[Website: Pricing enquiry]");
+  });
+
+  it("stops one address from sending lead after lead", async () => {
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    const statuses = [];
+    for (let i = 0; i < 11; i++) statuses.push((await withHeaders({ "x-real-ip": "192.0.2.9" })).status);
+    expect(statuses.slice(0, 10).every((x) => x === 200)).toBe(true);
+    expect(statuses[10]).toBe(429);
+    expect(zoho).toHaveBeenCalledTimes(10);
+  });
+
+  it("takes a message at its limit in any script", async () => {
+    zohoAnswers(302, `${ORIGIN}/thank-you`);
+    expect((await post({ ...valid, Description: "界".repeat(5000) })).status).toBe(200);
   });
 
   it("reports Zoho being unreachable", async () => {
@@ -128,7 +156,7 @@ describe("POST /api/lead", () => {
   });
 
   it("refuses a body over the limit even without Content-Length, and other content types", async () => {
-    const big = new URLSearchParams({ ...valid, Description: "x".repeat(40 * 1024) }).toString();
+    const big = new URLSearchParams({ ...valid, Description: "x".repeat(70 * 1024) }).toString();
     expect((await withHeaders({}, big)).status).toBe(413);
     expect((await withHeaders({ "content-type": "application/json" }, "{}")).status).toBe(415);
     expect((await withHeaders({ "content-type": "text/plain; note=application/x-www-form-urlencoded" })).status).toBe(415);
@@ -143,7 +171,7 @@ describe("POST /api/lead", () => {
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe("/thank-you");
 
-    zohoAnswers(200);
+    zohoAnswers(400);
     res = await post(valid, false, `${ORIGIN}/book-demo?utm=x`);
     expect(res.headers.get("location")).toBe("/book-demo?lead=failed#lead-failed");
 

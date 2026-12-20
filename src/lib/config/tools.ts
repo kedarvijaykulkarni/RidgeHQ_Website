@@ -42,7 +42,7 @@ export const tools: Tool[] = [
     relatedVerticalSlugs: ["dive-centers", "dive-resorts", "ski-schools", "surf-camps"],
   },
   {
-    title: "CAC:LTV Calculator",
+    title: "LTV:CAC Calculator",
     slug: "cac-ltv-calculator",
     relatedVerticalSlugs: ["surf-schools", "sailing-schools", "ski-schools", "dive-centers"],
   },

@@ -5,18 +5,18 @@ export interface RoiInputs {
 
 export interface RoiResult {
   netMonthlyValue: number;
-  annualRoiPercent: number;
+  /** null when there is no cost to measure a return against. */
+  annualRoiPercent: number | null;
 }
 
 /**
  * Standard ROI formula applied to recurring monthly cost/gain figures:
  * ROI% = (annual gain - annual cost) / annual cost * 100.
- * Returns 0% ROI when there's no cost to measure a return against.
  */
 export function calculateRoi(inputs: RoiInputs): RoiResult {
   const netMonthlyValue = inputs.monthlySavingsOrGains - inputs.monthlyCost;
   const annualCost = inputs.monthlyCost * 12;
   const annualNetValue = netMonthlyValue * 12;
-  const annualRoiPercent = annualCost > 0 ? (annualNetValue / annualCost) * 100 : 0;
+  const annualRoiPercent = annualCost > 0 ? (annualNetValue / annualCost) * 100 : null;
   return { netMonthlyValue, annualRoiPercent };
 }

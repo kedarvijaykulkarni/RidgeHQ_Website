@@ -38,7 +38,7 @@ export const outdoorWhitewater: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Direct bookings",
@@ -119,7 +119,7 @@ export const outdoorWhitewater: PageContent = {
       body: "Group trips fail on paperwork. Each person has their own waiver and medical questions on the booking, and the roster shows who still has to sign.",
       bullets: [
         "Typed signature, per participant",
-        "Conditional questions only when an answer needs them",
+        "Conditional questions, on Grow and Scale",
         "Printable roster per session"
       ],
       links: [
@@ -241,7 +241,7 @@ export const outdoorWhitewater: PageContent = {
     },
     {
       question: "What happens to the money when a paid booking changes?",
-      answer: "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile."
+      answer: "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile."
     },
     {
       question: "What can the AI Copilot actually do?",

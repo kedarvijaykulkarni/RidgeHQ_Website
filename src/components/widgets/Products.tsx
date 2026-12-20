@@ -43,7 +43,11 @@ export function RentalCounter({
   addOns: { name: string; price: number; must?: boolean }[];
 }) {
   const sizes = [...new Set(units.map((u) => u.size))];
-  const firstFree = (size: string) => units.find((u) => u.size === size && !u.blocked)?.name ?? "";
+  const story = useStory();
+  const [hired, setHired] = useState<string[]>([]);
+  // A unit handed over here can't be hired again until it is back.
+  const stock = units.map((u) => (hired.includes(u.name) ? { ...u, blocked: `Out until ${back.split(" ").at(-1)}` } : u));
+  const firstFree = (size: string) => stock.find((u) => u.size === size && !u.blocked)?.name ?? "";
   const [size, setSize] = useState(sizes[Math.min(2, sizes.length - 1)]);
   const [unit, setUnit] = useState(() => firstFree(sizes[Math.min(2, sizes.length - 1)]));
   const [extras, setExtras] = useState<string[]>(addOns.filter((a) => !a.must).map((a) => a.name));
@@ -81,7 +85,7 @@ export function RentalCounter({
         <fieldset disabled={Boolean(paid)}>
           <legend className="text-xs font-semibold text-app-muted">Unit</legend>
           <div className="mt-2 grid gap-2">
-            {units
+            {stock
               .filter((u) => u.size === size)
               .map((u) => (
                 <label key={u.name} className={`${CHOICE} justify-between`}>
@@ -147,6 +151,8 @@ export function RentalCounter({
           onClick={() => {
             const done = `${unit} is out until ${back}. ${full ? "Paid in full." : `${money(symbol, total - deposit)} due on return.`}`;
             setPaid(done);
+            setHired((l) => [...l, unit]);
+            story?.set(`out:${unit}`, true);
             announce(done);
           }}
           className="app-btn app-btn-primary min-h-11 w-full text-sm disabled:opacity-70"
@@ -156,7 +162,16 @@ export function RentalCounter({
         {paid ? (
           <p className="flex items-center justify-between gap-3 rounded-md bg-st-success/10 px-3 py-1 text-st-success-text">
             {paid}
-            <button type="button" onClick={() => setPaid("")} className="min-h-11 shrink-0 font-medium underline underline-offset-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPaid("");
+                const next = stock.find((u) => !u.blocked && u.size === size) ?? stock.find((u) => !u.blocked);
+                setUnit(next?.name ?? "");
+                if (next) setSize(next.size);
+              }}
+              className="min-h-11 shrink-0 font-medium underline underline-offset-2"
+            >
               New hire
             </button>
           </p>
@@ -172,15 +187,18 @@ export interface RosterPerson {
   name: string;
   detail: string;
   waiver: "valid" | "expiring" | "missing";
-  medical: "valid" | "missing";
+  medical: "valid" | "missing" | "check";
 }
 
 /** Waiver status per participant. The person in `signs` turns valid when the page's waiver form is signed. */
 export function WaiverRoster({ id, title, meta, people, signs, formHref }: { id: string; title: string; meta: string; people: RosterPerson[]; signs: string; formHref: string }) {
-  const signed = Boolean(useStory()?.done.waiver);
+  const story = useStory();
+  const signed = Boolean(story?.done.waiver);
+  const toCheck = Boolean(story?.done["waiver-check"]);
   const [sent, setSent] = useState<string[]>([]);
-  const rows = people.map((p) => (p.name === signs && signed ? { ...p, detail: "signed just now", waiver: "valid" as const, medical: "valid" as const } : p));
+  const rows = people.map((p) => (p.name === signs && signed ? { ...p, detail: "signed just now", waiver: "valid" as const, medical: toCheck ? ("check" as const) : ("valid" as const) } : p));
   const unsigned = rows.filter((p) => p.waiver === "missing").length;
+  const check = rows.filter((p) => p.medical === "check").length;
   return (
     <AppWindow
       id={id}
@@ -189,7 +207,7 @@ export function WaiverRoster({ id, title, meta, people, signs, formHref }: { id:
       footer={
         <span className="flex flex-wrap items-center justify-between gap-2" role="status">
           {rows.length - unsigned}/{rows.length} waivers valid
-          <AppBadge tone={unsigned ? "warning" : "success"}>{unsigned ? `Not ready: ${unsigned} unsigned` : "Ready to start"}</AppBadge>
+          <AppBadge tone={unsigned || check ? "warning" : "success"}>{unsigned ? `Not ready: ${unsigned} unsigned` : check ? `Not ready: ${check} medical to check` : "Ready to start"}</AppBadge>
         </span>
       }
     >
@@ -202,7 +220,7 @@ export function WaiverRoster({ id, title, meta, people, signs, formHref }: { id:
             </span>
             <span className="flex flex-wrap items-center gap-1.5">
               <AppBadge tone={p.waiver === "valid" ? "success" : "warning"}>{{ valid: "Waiver valid", expiring: "Expires in 3 days", missing: "Not signed" }[p.waiver]}</AppBadge>
-              <AppBadge tone={p.medical === "valid" ? "success" : "warning"}>{p.medical === "valid" ? "Medical valid" : "Medical missing"}</AppBadge>
+              <AppBadge tone={p.medical === "valid" ? "success" : "warning"}>{{ valid: "Medical valid", missing: "Medical missing", check: "Medical to check" }[p.medical]}</AppBadge>
               {p.name === signs && p.waiver === "missing" ? (
                 <a href={formHref} className="inline-flex min-h-11 items-center px-1 text-xs font-medium text-app-primary underline underline-offset-2">
                   Sign as {p.name}
@@ -233,7 +251,7 @@ export interface WaiverQuestion {
   id: string;
   text: string;
   /** Asked only when this answer is given. */
-  followUp?: { when: "Yes" | "No"; id: string; text: string };
+  followUp?: { when: "Yes" | "No"; id: string; text: string; /** This answer needs a look by staff before the start. */ flag?: "Yes" | "No" };
 }
 
 /** A participant's waiver: follow-up questions appear only when an earlier answer calls for them. */
@@ -244,6 +262,7 @@ export function WaiverForm({ id, title, person, questions }: { id: string; title
   const [accepted, setAccepted] = useState(false);
   const [signed, setSigned] = useState(false);
   const shown = questions.flatMap((q) => (q.followUp && answers[q.id] === q.followUp.when ? [q, { ...q.followUp, sub: true }] : [q])) as { id: string; text: string; sub?: boolean }[];
+  const flagged = questions.some((q) => q.followUp?.flag && answers[q.id] === q.followUp.when && answers[q.followUp.id] === q.followUp.flag);
   const ready = shown.every((q) => answers[q.id]) && name.trim().length > 1 && accepted;
 
   return (
@@ -256,7 +275,8 @@ export function WaiverForm({ id, title, person, questions }: { id: string; title
           if (!ready) return;
           setSigned(true);
           story?.set("waiver", true);
-          announce(`Signed. ${person} now shows as valid on the roster.`);
+          story?.set("waiver-check", flagged);
+          announce(flagged ? `Signed. The roster flags the medical answer of ${person} for a check.` : `Signed. ${person} now shows as valid on the roster.`);
         }}
       >
         <fieldset disabled={signed} className="space-y-4">
@@ -296,7 +316,7 @@ export function WaiverForm({ id, title, person, questions }: { id: string; title
         </button>
         {signed ? (
           <p className="flex items-center justify-between gap-3 text-st-success-text">
-            The roster above now shows this person as valid.
+            {flagged ? "Signed. The roster above flags the medical answer for your team to check." : "The roster above now shows this person as valid."}
             <button
               type="button"
               onClick={() => {

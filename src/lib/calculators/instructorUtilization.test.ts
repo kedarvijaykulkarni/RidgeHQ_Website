@@ -12,13 +12,13 @@ describe("calculateInstructorUtilization", () => {
     expect(result.utilizationPercent).toBeCloseTo(75);
   });
 
-  it("returns zero utilization when there are no available hours", () => {
+  it("has no utilization when there are no available hours", () => {
     const result = calculateInstructorUtilization({
       instructorCount: 0,
       availableHoursPerWeek: 30,
       bookedHoursPerWeek: 0,
     });
 
-    expect(result.utilizationPercent).toBe(0);
+    expect(result.utilizationPercent).toBeNull();
   });
 });

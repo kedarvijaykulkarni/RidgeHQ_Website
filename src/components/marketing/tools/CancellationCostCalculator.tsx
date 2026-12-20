@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateCancellationCost } from "@/lib/calculators/cancellationCost";
-import { clampPercent } from "@/lib/calculators/clampPercent";
 
 function formatCurrency(n: number) {
   if (!Number.isFinite(n)) return "$0";
@@ -49,7 +49,7 @@ export function CancellationCostCalculator() {
               min={0}
               className={inputClass}
               value={bookingsPerWeek}
-              onChange={(e) => { setBookingsPerWeek(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setBookingsPerWeek(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -62,7 +62,7 @@ export function CancellationCostCalculator() {
               min={0}
               className={inputClass}
               value={avgBookingValue}
-              onChange={(e) => { setAvgBookingValue(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvgBookingValue(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -76,7 +76,7 @@ export function CancellationCostCalculator() {
               max={100}
               className={inputClass}
               value={cancellationRate}
-              onChange={(e) => { setCancellationRate(clampPercent(Number(e.target.value))); trackCompletionOnce(); }}
+              onChange={(e) => { setCancellationRate(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -90,7 +90,7 @@ export function CancellationCostCalculator() {
               max={100}
               className={inputClass}
               value={backfillRate}
-              onChange={(e) => { setBackfillRate(clampPercent(Number(e.target.value))); trackCompletionOnce(); }}
+              onChange={(e) => { setBackfillRate(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -104,7 +104,7 @@ export function CancellationCostCalculator() {
               max={52}
               className={inputClass}
               value={weeksPerYear}
-              onChange={(e) => { setWeeksPerYear(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setWeeksPerYear(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>

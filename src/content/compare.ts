@@ -5,6 +5,7 @@ import { formatEur, oneTimeServices } from "@/lib/config/plans";
 import type { ContentSection, LinkItem, PageContent } from "./types";
 
 const migration = oneTimeServices.find((s) => s.name === "Migration Only")!;
+const setup = oneTimeServices.find((s) => s.name === "Founder Setup")!;
 
 interface Extra {
   /** Closing words of the headline, in the accent style. */
@@ -139,7 +140,7 @@ function page(c: Comparison): PageContent {
         id: "switch",
         tone: "soft",
         title: "Moving over, in four steps.",
-        body: `Most of the work is getting your customers in once and setting up your activities and gear. If you'd rather not do it yourself, a full migration is a one-time service at ${formatEur(migration.price)}.`,
+        body: `Most of the work is getting your customers in once and setting up your activities and gear. If you'd rather not do it yourself, our Migration Only service imports and checks your data for a one-time ${formatEur(migration.price)}. Setting up activities and gear for you is the separate ${formatEur(setup.price)} Founder Setup.`,
         photo: x.photo,
         steps: [
           { title: "Demo", body: "We walk through your day in RidgeHQ, gaps included." },
@@ -215,7 +216,7 @@ export const compareHub: PageContent = {
       body: "Prices in this category run from commission-only to flat monthly fees, and some flat-fee tools also charge 0% on direct bookings. So run your own numbers rather than trust a headline, ours included.",
       links: [
         { label: "See the plans", href: "/pricing" },
-        { label: "Full calculator", href: "/tools/revenue-leakage-calculator" },
+        { label: "Full calculator", href: "/pricing#commission" },
       ],
     },
   ],
@@ -228,7 +229,7 @@ export const compareHub: PageContent = {
     },
     {
       question: "Where is RidgeHQ behind?",
-      answer: "RidgeHQ has fewer marketplace connectors than established platforms and fewer payment options. PADI and SSI integrations and an accounting export are planned, not built.",
+      answer: "RidgeHQ has no live marketplace connectors yet (they are in early access) and fewer payment options than established platforms. PADI and SSI integrations and an accounting export are planned, not built.",
     },
     {
       question: "Is 0% commission unusual?",

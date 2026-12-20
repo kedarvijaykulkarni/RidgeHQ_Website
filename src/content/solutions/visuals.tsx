@@ -24,8 +24,15 @@ import { windsurfSchoolsDemo } from "./demos/windsurf-schools";
 
 const planner = (d: IndustryDemo) => <LivePlanner id="planner" {...d.planner!} />;
 const gear = (d: IndustryDemo) => <LiveGear id="gear" {...d.gear!} />;
+// On the pages whose Copilot moves a session, it is the one this board flags.
 const conditions = (d: IndustryDemo, message?: { to: string; text: string }) => (
-  <ConditionsBoard id="conditions" {...d.conditions!} layer={d.conditions!.layers[0]} message={message} />
+  <ConditionsBoard
+    id="conditions"
+    {...d.conditions!}
+    layer={d.conditions!.layers[0]}
+    message={message}
+    move={d.planner?.move && { action: d.planner.move.action, to: d.planner.days[d.planner.move.day].long }}
+  />
 );
 const rooms = (d: IndustryDemo, request: { label: string; from: number; nights: number }) => (
   <NightsBoard id="rooms" title="Accommodations · Room calendar" {...d.rooms!} request={request} />
@@ -47,7 +54,7 @@ function noShow(slug: string, symbol: string, v: { bookings?: number; value: num
       inputs={inputs}
       results={[{ formula: "noShow", label: "Revenue lost to no-shows per season", prefix: symbol }]}
       how="Bookings × weeks × no-show rate × value."
-      link={{ label: "Full calculator", href: "/tools/no-show-cost-calculator" }}
+      link={{ label: "Full calculator (in US dollars)", href: "/tools/no-show-cost-calculator" }}
       source={slug}
     />
   );
@@ -259,7 +266,6 @@ export const solutionVisuals: Record<string, Visuals> = {
         <ListBoard
           id="fleet"
           title="Fleet"
-          meta="1 inspection overdue · 2 expiry dates inside 30 days"
           columns={["Vessel", "Next inspection", "Licence", "Insurance"]}
           rows={[
             row("star", ["Solent Star · yacht 38 ft", "14 Jan 2027", ok("Valid"), warn("12 days left")], "Needs attention"),
@@ -273,6 +279,7 @@ export const solutionVisuals: Record<string, Visuals> = {
             {
               label: "Log Needles Light's inspection",
               patch: { light: ["Needles Light · yacht 34 ft", "19 Dec 2027", ok("Valid"), ok("Valid")] },
+              tags: { light: ["Clear"] },
               result: "Inspection logged. The overdue flag is gone.",
             },
           ]}
@@ -310,7 +317,7 @@ export const solutionVisuals: Record<string, Visuals> = {
           { id: "private", title: "Private · 3 h", from: 9, to: 12, staff: "lea" },
           { id: "kids", title: "Kids Group · Level 2 (asks for French)", from: 9.5, to: 12, staff: null },
           { id: "early", title: "Beginners' Drop-in", from: 8.5, to: 10, staff: "tom" },
-          { id: "snow", title: "Adult Snowboard Beginners", from: 13.5, to: 16, staff: "tom" },
+          { id: "snow", title: "Adult Snowboard · Afternoon", from: 13.5, to: 16, staff: "tom" },
         ]}
         staff={[
           { id: "lea", name: "Léa D.", role: "FR · EN" },
@@ -324,7 +331,7 @@ export const solutionVisuals: Record<string, Visuals> = {
       <SeatSync
         id="sync"
         title="Register · Desk 1 ⇄ demoskischool.ch"
-        session="Adult Snowboard Beginners"
+        session="Adult Snowboard · Afternoon"
         when="Sat 19 Dec · 13:30–16:00 · Médran"
         price={220}
         symbol="CHF "
@@ -590,7 +597,7 @@ export const solutionVisuals: Record<string, Visuals> = {
           row("el05", ["e-MTB #E-L-05", "L", "€55", warn("Brake bleed · back 21 Dec")], "e-MTB"),
           row("g01", ["Gravel #G-M-01", "M", "€40", { text: "On the tour", tone: "ai" }], "Gravel"),
           row("g02", ["Gravel #G-M-02", "M", "€40", ok("Available")], "Gravel"),
-          row("r03", ["Road carbon 56 cm #R-56-03", "M", "€45", ok("Available")], "Road"),
+          row("r02", ["Road carbon 56 cm #R-56-02", "M", "€45", ok("Available")], "Road"),
         ]}
         filters={["e-MTB", "Gravel", "Road"]}
         filterLabel="Type"
@@ -604,7 +611,7 @@ export const solutionVisuals: Record<string, Visuals> = {
       <LiveGear
         id="gear"
         units={[
-          { name: "Road carbon 56 cm #R-56-03", size: "M", nextCheck: "02 Feb 2027", state: "Available" },
+          { name: "Road carbon 56 cm #R-56-02", size: "56", nextCheck: "06 Mar 2027", state: "Available" },
           { name: "Gravel #G-M-02", size: "M", nextCheck: "30 Jan 2027", state: "Available" },
           { name: "e-MTB M #E-M-04", size: "M", nextCheck: "08 Feb 2027", state: "Available" },
           { name: "e-MTB M #E-M-07", size: "M", nextCheck: "15 Dec 2026", due: "overdue", state: "Available" },
@@ -676,7 +683,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         columns={["Asked at booking", "Marko P.", "State"]}
         rows={[
           row("level", ["Licence level", "—", warn("Required")]),
-          row("number", ["Licence number", "—", warn("Required")]),
+          row("number", ["Licence number", "—", "Optional"]),
           row("waiver", ["Charter waiver", "—", warn("To sign")]),
           row("deposit", ["Deposit (30%)", "€66.00", "Due now"]),
         ]}
@@ -732,7 +739,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         results={[{ formula: "breakEven", label: "Bookings needed per month" }]}
         how="Fixed costs ÷ (value × (1 − variable %)), rounded up."
-        link={{ label: "Full calculator", href: "/tools/break-even-calculator" }}
+        link={{ label: "Full calculator (in US dollars)", href: "/tools/break-even-calculator" }}
         source="boat-rental-courses"
       />
     ),

@@ -6,7 +6,7 @@ name: SEO contract (develop deployment)
 # The develop deployment is behind Vercel Deployment Protection. Add the
 # repository secret VERCEL_AUTOMATION_BYPASS_SECRET (Vercel project settings,
 # Deployment Protection, Protection Bypass for Automation) to enable this
-# check; without it the job skips with a notice. The checker sends the secret
+# check; without it the job says in its summary that nothing was checked. The checker sends the secret
 # only to the deployment's own origin and fetches no other host.
 
 on: deployment_status
@@ -24,7 +24,8 @@ jobs:
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Preview' &&
-      github.event.deployment.creator.login == 'vercel[bot]'
+      github.event.deployment.creator.login == 'vercel[bot]' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -47,11 +48,12 @@ jobs:
           DEPLOY_SHA: ${{ github.event.deployment.sha }}
         run: |
           if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
-            echo "::notice::VERCEL_AUTOMATION_BYPASS_SECRET is not set; develop deployment check skipped."
+            echo "::warning::NOT CHECKED: VERCEL_AUTOMATION_BYPASS_SECRET is not set, so the develop deployment was not compared with the contract."
+            echo "## ⚠️ Not checked: VERCEL_AUTOMATION_BYPASS_SECRET is not set" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # Only a Vercel URL, and only a deployment of develop's history.
-          if ! printf '%s' "$DEPLOY_URL" | grep -Eq '^https://[a-z0-9-]+\.vercel\.app$'; then
+          # Only this project's own Vercel URL gets the secret, and only a deployment of develop's history.
+          if ! printf '%s' "$DEPLOY_URL" | grep -Eq '^https://ridge-hq-website-[a-z0-9]+-kedarvijaykulkarnis-projects\.vercel\.app$'; then
             echo "::error::Unexpected deployment URL: $DEPLOY_URL"; exit 1
           fi
           # Vercel sets deployment.ref to the commit SHA, not the branch, so

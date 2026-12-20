@@ -7,7 +7,7 @@ canonical_url: "https://www.ridgehq.app/blog/role-based-staff-permissions-dive-r
 tags: ["dive resort software", "dive resort booking software", "staff permissions", "ridgehq"]
 keywords: ["dive resort software", "dive resort booking software", "role-based permissions", "RidgeHQ"]
 date: "2026-10-21"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Operations"
 draft: false
 video:
@@ -39,7 +39,7 @@ Examples of how that divides the work:
 
 The same rules apply whichever screen someone is on: the dive planner and room calendar, bookings and POS, gear, and staff. Stay & Dive packages that bundle accommodation and rental components are handled by the same permissions as everything else.
 
-Paid orders are never edited in place. A change is recorded as a credit note and logged with who made it, so permissions decide who can act and the audit trail records that they did.
+Paid orders are never edited in place. A cancellation or a change to the price is recorded as a credit note, and logged with who made it, so permissions decide who can act and the audit trail records that they did.
 
 ## AI Follows the Same Roles
 
@@ -54,7 +54,7 @@ RidgeHQ has no dedicated staff availability or time-off calendar yet, so rota pl
 - Seven fixed roles, checked on the server for every request.
 - Settings, staff records, revenue reports and waiver templates are limited to the roles that need them.
 - The AI Copilot and MCP access are bound by the same roles.
-- Order changes are recorded as credit notes with an audit trail, not edits.
+- Cancellations and price changes are recorded as credit notes with an audit trail, not edits.
 
 ## Learn more
 

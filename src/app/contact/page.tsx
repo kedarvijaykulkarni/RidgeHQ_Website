@@ -10,7 +10,7 @@ export default function ContactPage() {
     <DesignPage
       content={contactPage}
       type="ContactPage"
-      visuals={{ hero: <CustomLeadForm title="Write to RidgeHQ" description="Tell us what you run and what you'd like to know." buttonText="Send message" /> }}
+      visuals={{ hero: <CustomLeadForm source="contact" title="Write to RidgeHQ" description="Tell us what you run and what you'd like to know." buttonText="Send message" /> }}
     />
   );
 }

@@ -6,7 +6,7 @@ slug: "role-based-permissions-dive-center-saas"
 canonical_url: "https://www.ridgehq.app/blog/role-based-permissions-dive-center-saas"
 tags: ["dive operations", "dive center management", "staff permissions", "saas for dive shops", "role-based access"]
 date: "2026-09-10"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Technology"
 draft: false
 ---
@@ -45,7 +45,7 @@ If someone types or bookmarks the address of a page their role can't access, the
 
 These boundaries run through the whole operational stack—the Event Planner, bookings, the POS, the gear rental catalog, and staff management—so the rules hold no matter which screen someone is on.
 
-They also work together with order immutability. A paid order is never edited in place: a change is recorded as a credit note, and changes are logged with who made them. Permissions decide who can make a change; the audit trail records that they did.
+They also work together with order immutability. A paid order is never edited in place: a cancellation or a change to the price is recorded as a credit note, and changes are logged with who made them. Permissions decide who can make a change; the audit trail records that they did.
 
 ## AI Is Governed by the Same Roles
 

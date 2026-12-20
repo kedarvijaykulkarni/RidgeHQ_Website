@@ -42,16 +42,18 @@ export function CopilotStory({
   children?: React.ReactNode;
 }) {
   const [entries, setEntries] = useState<Entry[]>(() => log.map((l, i) => ({ id: `s${i}`, ...l })));
+  const [undone, setUndone] = useState<Record<string, number>>({});
   const story = useStory();
   const shown: LogEntry[] = entries.map(({ undo, ...e }) => ({
     ...e,
     onUndo: undo
       ? () => {
           setEntries((l) => [
-            { id: `${e.id}-undo`, time, who: "Staff", text: `Undo · ${undo} reversed` },
+            { id: `${e.id}-undo-${l.length}`, time, who: "Staff", text: `Undo · ${undo} reversed` },
             ...l.map((x) => (x.id === e.id ? { ...x, undo: undefined } : x)),
           ]);
           story?.set(e.id, false);
+          setUndone((u) => ({ ...u, [e.id]: (u[e.id] ?? 0) + 1 }));
           announce(`Undone. ${undo} reversed.`);
         }
       : undefined,
@@ -65,10 +67,12 @@ export function CopilotStory({
         tools={tools}
         answer={answer}
         actions={actions}
+        undone={undone}
         onConfirm={(actionId) => {
           const a = actions.find((x) => x.id === actionId)!;
           story?.set(a.id, true);
-          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: UNDOABLE.has(a.tool) ? a.tool : undefined }, ...l]);
+          // Confirmed again after an undo: the earlier entry keeps its text but gives up the id.
+          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: UNDOABLE.has(a.tool) ? a.tool : undefined }, ...l.map((x) => (x.id === a.id ? { ...x, id: `${x.id}-${l.length}` } : x))]);
         }}
       />
       <div className={`flex flex-col gap-6 ${stacked ? "" : "lg:col-span-5"}`}>
@@ -98,6 +102,7 @@ export function ConditionsBoard({
   session,
   bookingStop = false,
   message,
+  move,
 }: {
   id: string;
   place: string;
@@ -110,7 +115,10 @@ export function ConditionsBoard({
   bookingStop?: boolean;
   /** Message to everyone booked on the session. */
   message?: { to: string; text: string };
+  /** Copilot action on this page that moves the session to another day. */
+  move?: { action: string; to: string };
 }) {
+  const moved = Boolean(useStory()?.done[move?.action ?? ""]);
   const [stopped, setStopped] = useState(false);
   const [sent, setSent] = useState(false);
   const [picked, setPicked] = useState(0);
@@ -180,7 +188,14 @@ export function ConditionsBoard({
             ))}
           </ul>
         </div>
-        {!limited ? null : outside(value) ? (
+        {moved ? (
+          <p className="mt-3 rounded-lg border border-st-success/30 bg-st-success/10 px-3 py-2.5 text-[13px] text-st-success-text">
+            <AppBadge tone="success" className="mr-1.5">
+              Resolved
+            </AppBadge>
+            {session.title} moved to {move!.to}. It is no longer planned for {session.hour} here.
+          </p>
+        ) : !limited ? null : outside(value) ? (
           <p className="mt-3 rounded-lg border border-st-warning/40 bg-st-warning/5 px-3 py-2.5 text-[13px]">
             <AppBadge tone="warning" className="mr-1.5">
               Outside limits

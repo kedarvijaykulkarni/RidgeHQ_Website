@@ -77,7 +77,7 @@ export function CommissionSavings({
       </div>
       <p className="mt-4 text-xs text-ink-3">
         Before your RidgeHQ subscription. Payment provider fees apply on any platform.{" "}
-        <Link href="/tools/revenue-leakage-calculator" className="link inline-block py-1">
+        <Link href="/pricing#commission" className="link inline-block py-1">
           Full calculator
         </Link>
       </p>

@@ -35,7 +35,7 @@ export interface ComparisonVendor {
    * The vendor's published pay-as-you-go percentage, used as the calculator's
    * starting value, and the other published options it leaves out.
    */
-  percentFee?: { rate: number; otherOptions: string };
+  percentFee?: { rate: number; /** Bookings a month the calculator opens with, inside the tier of this rate. */ bookings?: number; otherOptions: string };
 }
 
 export interface Comparison {
@@ -77,7 +77,7 @@ export const comparisons: Comparison[] = [
     categoryStrengths:
       "Commission-based platforms are genuinely easier to start with: no upfront subscription cost in many cases, and often broader out-of-the-box marketplace/OTA distribution than a smaller, newer platform can offer. For a low-volume or seasonal operation, a low-fixed-cost model can be the cheaper option in absolute terms.",
     ridgehqLimitations:
-      "RidgeHQ launches with fewer built-in OTA/marketplace connectors than an established platform. It also has fewer payment options, so ask us which provider is live for your country. If broad third-party marketplace distribution is your primary channel today, that gap is real and worth weighing.",
+      "RidgeHQ has no live OTA or marketplace connectors yet: they are in early access, so you would enter those bookings yourself. It also has fewer payment options, so ask us which provider is live for your country. If broad third-party marketplace distribution is your primary channel today, that gap is real and worth weighing.",
     rows: [
       {
         dimension: "Pricing model",
@@ -93,7 +93,7 @@ export const comparisons: Comparison[] = [
         dimension: "OTA / marketplace distribution",
         gap: true,
         category: "Often broad, established third-party marketplace integrations out of the box.",
-        ridgehq: "Fewer built-in connectors today, a real gap for operators relying heavily on marketplace channels.",
+        ridgehq: "No live OTA connectors yet. Staff enter those bookings by hand, a real gap for operators relying heavily on marketplace channels.",
       },
       {
         dimension: "Payment processing",
@@ -138,7 +138,7 @@ export const comparisons: Comparison[] = [
       {
         dimension: "Keeping bookings, staff, and gear in sync",
         category: "Manual: someone re-types or reconciles between tools.",
-        ridgehq: "Automatic: a booking updates the schedule, staff assignment, and resource plan from the same record.",
+        ridgehq: "One record: a booking updates the schedule and the gear plan. You assign the staff, and overlaps are refused.",
       },
       {
         dimension: "Risk of double-booking or gear conflicts",
@@ -257,7 +257,7 @@ export const comparisons: Comparison[] = [
       name: "Sailia",
       checkedOn: "2026-12-19",
       relevantVerticalSlugs: ["sailing-schools"],
-      percentFee: { rate: 5, otherOptions: "the 3.5% rate from £100k a year, or a fixed fee agreed above £300k" },
+      percentFee: { rate: 5, bookings: 150, otherOptions: "the 3.5% rate from £100k a year, or a fixed fee agreed above £300k" },
       sources: [
         { title: "Sailia Pricing", url: "https://sailia.com/pricing" },
         { title: "Sailia Features", url: "https://sailia.com/features" },
@@ -267,7 +267,7 @@ export const comparisons: Comparison[] = [
     categoryStrengths:
       "Starter and Growth have no monthly fee, setup fee or minimum, so a quiet month costs little. It lists memberships and subscriptions, staff qualifications and timesheets, marketplace connections such as GetYourGuide and TripAdvisor, and accounting links to Xero, QuickBooks and FreeAgent.",
     ridgehqLimitations:
-      "RidgeHQ has fewer marketplace connections (a channel manager is in development), no accounting export yet, and no staff availability or time-off calendar. We don't list club memberships as a feature. If memberships or marketplace sales lead your business, weigh that first.",
+      "RidgeHQ has no live marketplace connections (a channel manager is in early access), no accounting export yet, and no staff availability or time-off calendar. We don't list club memberships as a feature. If memberships or marketplace sales lead your business, weigh that first.",
     rows: [
       {
         dimension: "Published price",
@@ -347,9 +347,9 @@ export const comparisons: Comparison[] = [
       ],
     },
     categoryStrengths:
-      "It is built for lesson-based watersports schools. It lists automatic instructor matching, a customer portal where guests manage their own bookings, multi-lesson packages, kitesurfing milestones with theory pages, and multilingual waivers. It also lists three online payment providers.",
+      "It is built for lesson-based watersports schools. It lists automatic instructor matching, a customer portal where guests manage their own bookings, multi-lesson packages, kitesurfing milestones with theory pages, and multilingual waivers. For online payments it lists its own Viking Pay, and integrations with other payment providers.",
     ridgehqLimitations:
-      "RidgeHQ doesn't match instructors to bookings automatically; you assign them, and overlaps are refused. It has fewer payment options today, so ask us which provider is live for your country. It is also a younger product, still onboarding its first operators.",
+      "RidgeHQ doesn't match instructors to bookings automatically; you assign them, and overlaps are refused. It has fewer payment options today, so ask us which provider is live for your country. It is also a younger product, still recruiting its first operators.",
     rows: [
       {
         dimension: "Published price",

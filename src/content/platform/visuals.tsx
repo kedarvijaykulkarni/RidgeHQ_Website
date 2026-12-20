@@ -83,7 +83,7 @@ const KITE: PlannerCalendar[] = [
     color: "#1565d8",
     sessions: [
       { id: "beg", title: "Beginner Course · Day 2", day: 1, from: 10, to: 13, booked: 4, max: 4, staff: "Lucía M.", status: "Scheduled", flag: "Wind 27 kn" },
-      { id: "beg3", title: "Beginner Course · Day 3", day: 2, from: 12, to: 15, booked: 4, max: 4, staff: "Lucía M.", status: "Scheduled" },
+      { id: "beg3", title: "Beginner Course · Day 3", day: 2, from: 14, to: 17, booked: 4, max: 4, staff: "Lucía M.", status: "Scheduled" },
     ],
   },
   { name: "Private Lessons", color: "#b5179e", sessions: [{ id: "priv", title: "Private Lesson", day: 1, from: 16, to: 18, booked: 1, max: 1, staff: "Unassigned", status: "Scheduled", flag: "No instructor" }] },
@@ -170,7 +170,7 @@ const FLEET_ROWS: BoardRow[] = [
 export const platformVisuals: Record<string, Visuals> = {
   manage: {
     hero: (
-      <EventPlanner id="planner" business="Demo Dive Co." clock="19 Dec, 07:10" zone="Bangkok" days={WEEKEND} today={1} now={8.1} calendars={DIVE} conditions="0.9 m · 11 kn NE · high tide 14:22" tidePeak={14.37} />
+      <EventPlanner id="planner" business="Demo Dive Co." clock="19 Dec, 08:06" zone="Bangkok" days={WEEKEND} today={1} now={8.1} calendars={DIVE} conditions="0.9 m · 11 kn NE · high tide 14:22" tidePeak={14.37} />
     ),
     conditions: (
       <ConditionsBoard
@@ -323,9 +323,8 @@ export const platformVisuals: Record<string, Visuals> = {
       <McpTranscript
         lines={[
           { who: "You", text: "Who's on tomorrow's Beginner Course, and is there space?" },
-          { who: "Tool", text: 'list_today_sessions(date="2026-12-20")' },
-          { who: "Tool", text: 'check_availability(session="Beginner Course · Day 3")' },
-          { who: "Assistant", text: "Four students, Sunday at 12:00 with Lucía M. The course is full at 4 of 4." },
+          { who: "Tool", text: 'list_sessions(date="2026-12-20")' },
+          { who: "Assistant", text: "Four students, Sunday at 14:00 with Lucía M. The course is full at 4 of 4." },
         ]}
         note="Token with a staff role, revocable at any time and logged as “Ops-Claude”."
       />
@@ -575,7 +574,7 @@ export const platformVisuals: Record<string, Visuals> = {
         id="copilot"
         question="Why is the cash count €20 short of expected?"
         tools={["summarize_revenue", "list_audit_logs"]}
-        answer="At 15:10 Giulia handed back €20 in cash for two wetsuit add-ons on ORD-2026-0052 (credit note CN-1006), but no cash movement was recorded on Register #14. Record a −€20 movement and the count will match. Also, the buyer on ORD-2026-0050 cancelled this morning: their €48 deposit can be refunded if you approve."
+        answer="At 15:10 Giulia handed back €20 in cash for two wetsuit add-ons on ORD-2026-0047 (credit note CN-1011), but no cash movement was recorded on Register #14. Record a −€20 movement and the count will match. Also, the buyer on ORD-2026-0050 cancelled this morning: their €48 deposit can be refunded if you approve."
         actions={[
           {
             id: "refund",
@@ -586,7 +585,7 @@ export const platformVisuals: Record<string, Visuals> = {
             log: "refund_payment · ORD-2026-0050 · €48.00 · confirmed by Giulia",
           },
         ]}
-        log={[{ time: "15:10", who: "Staff", text: "Credit note CN-1006 issued on ORD-2026-0052 · Giulia (Manager)" }, { time: "08:30", who: "Staff", text: "Register #14 opened · Giulia (Manager)" }]}
+        log={[{ time: "15:10", who: "Staff", text: "Credit note CN-1011 issued on ORD-2026-0047 · Giulia (Manager)" }, { time: "08:30", who: "Staff", text: "Register #14 opened · Giulia (Manager)" }]}
         time="18:55"
       />
     ),
@@ -603,7 +602,7 @@ export const platformVisuals: Record<string, Visuals> = {
             list: [
               { text: "Order confirms when the payment succeeds, and the email goes out", badge: { tone: "neutral", text: "On payment" } },
               { text: "Unpaid checkout releases its seats after 15 minutes", badge: { tone: "neutral", text: "Every minute" } },
-              { text: "Reminder email about 24 hours before each session", badge: { tone: "neutral", text: "Hourly" } },
+              { text: "Reminder email about 24 hours before a booked session", badge: { tone: "neutral", text: "Hourly" } },
               { text: "Sessions outside your conditions limits flagged", badge: { tone: "neutral", text: "Each forecast" } },
               { text: "Morning brief with the day's alerts", badge: { tone: "neutral", text: "Your hour" } },
             ],
@@ -691,9 +690,11 @@ export const platformVisuals: Record<string, Visuals> = {
           lines={[
             { who: "You", text: "Move the Improver Group to Sunday 09:00." },
             { who: "Tool", text: "reschedule_session · needs confirm" },
-            { who: "Assistant", text: "That change needs your confirmation in RidgeHQ before it runs." },
+            { who: "Assistant", text: "This moves the Improver Group to Sunday 09:00. Shall I go ahead?" },
+            { who: "You", text: "Yes, move it." },
+            { who: "Tool", text: "reschedule_session · confirmed · logged" },
           ]}
-          note="The same tools and the same confirm rules as the Copilot."
+          note="The same confirm rules as the Copilot. Booking, cancelling and refunding aren't available over MCP."
         />
       </CopilotStory>
     ),

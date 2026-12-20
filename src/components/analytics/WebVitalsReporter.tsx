@@ -12,6 +12,16 @@ import { isReportedMetric, webVitalParams } from "@/lib/analytics/web-vitals";
 // when the tab is hidden, possibly after client-side navigations. The root
 // layout mounts once per document, so the template is taken from the path at
 // mount (the landing page the metrics describe), not the path at report time.
+// A browser that measures soft navigations names the page in `navigationURL`.
+function measuredPath(metric: object): string | null {
+  const url = "navigationURL" in metric ? metric.navigationURL : null;
+  try {
+    return typeof url === "string" ? new URL(url, window.location.origin).pathname : null;
+  } catch {
+    return null;
+  }
+}
+
 export function WebVitalsReporter() {
   const landingPath = useRef<string | null>(null);
 
@@ -21,7 +31,7 @@ export function WebVitalsReporter() {
 
   useReportWebVitals((metric) => {
     if (!isReportedMetric(metric.name)) return;
-    event(metric.name, webVitalParams(metric, landingPath.current ?? window.location.pathname));
+    event(metric.name, webVitalParams(metric, measuredPath(metric) ?? landingPath.current ?? window.location.pathname));
   });
   return null;
 }

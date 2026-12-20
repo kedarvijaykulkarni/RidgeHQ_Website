@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateCacLtv } from "@/lib/calculators/cacLtv";
-import { clampPercent } from "@/lib/calculators/clampPercent";
 
 function formatCurrency(n: number) {
   if (!Number.isFinite(n)) return "$0";
@@ -49,7 +49,7 @@ export function CacLtvCalculator() {
               min={0}
               className={inputClass}
               value={customerAcquisitionCost}
-              onChange={(e) => { setCustomerAcquisitionCost(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setCustomerAcquisitionCost(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -62,7 +62,7 @@ export function CacLtvCalculator() {
               min={0}
               className={inputClass}
               value={avgOrderValue}
-              onChange={(e) => { setAvgOrderValue(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvgOrderValue(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -75,7 +75,7 @@ export function CacLtvCalculator() {
               min={0}
               className={inputClass}
               value={ordersPerYear}
-              onChange={(e) => { setOrdersPerYear(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setOrdersPerYear(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function CacLtvCalculator() {
               step={0.5}
               className={inputClass}
               value={avgCustomerLifespanYears}
-              onChange={(e) => { setAvgCustomerLifespanYears(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvgCustomerLifespanYears(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -103,7 +103,7 @@ export function CacLtvCalculator() {
               max={100}
               className={inputClass}
               value={grossMarginPercent}
-              onChange={(e) => { setGrossMarginPercent(clampPercent(Number(e.target.value))); trackCompletionOnce(); }}
+              onChange={(e) => { setGrossMarginPercent(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>
@@ -119,7 +119,7 @@ export function CacLtvCalculator() {
           <div>
             <p className="text-sm text-ink-secondary mb-1">LTV : CAC ratio</p>
             <p className="text-4xl font-bold text-accent">
-              {ratio === null ? "Unbounded (zero cost)" : `${ratio.toFixed(1)}:1`}
+              {ratio === null ? (lifetimeValue > 0 ? "Unbounded (zero cost)" : "N/A") : `${ratio.toFixed(1)}:1`}
             </p>
           </div>
           <p className="text-xs text-ink-tertiary leading-relaxed">

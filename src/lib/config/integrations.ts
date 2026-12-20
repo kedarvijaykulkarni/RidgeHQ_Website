@@ -31,7 +31,7 @@ export const integrations: Integration[] = [
     name: 'Anthropic, OpenAI, Ollama',
     category: 'AI',
     state: 'implemented',
-    description: 'Choose the model provider behind the AI Copilot, with your own API key or a self-hosted Ollama model.',
+    description: 'The AI Copilot runs on Anthropic. On the Scale plan you can choose the provider, with your own API key or a self-hosted Ollama model.',
   },
   {
     id: 'mcp',

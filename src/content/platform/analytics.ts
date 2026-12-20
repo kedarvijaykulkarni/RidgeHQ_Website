@@ -121,7 +121,7 @@ export const analytics: PageContent = {
       step: "AI Copilot",
       title: "Ask the report a question. Get the number and where it came from.",
       accent: "Get the number and where it came from.",
-      body: "The Copilot reads the same reports you do, with your role's permissions. These questions only read data, so nothing needs confirming. Anything that writes still waits for your yes.",
+      body: "The Copilot reads the same reports you do, with your role's permissions. These questions only read data, so nothing needs confirming. Medium- and high-risk changes still wait for your yes.",
       links: [
         {
           label: "MCP guide",

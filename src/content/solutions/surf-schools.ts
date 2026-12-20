@@ -38,7 +38,7 @@ export const surfSchools: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Built for",
@@ -232,7 +232,7 @@ export const surfSchools: PageContent = {
     },
     {
       question: "Are participants messaged automatically when we reschedule?",
-      answer: "Not automatically on reschedule. You send the update yourself with the planner’s session email, which goes to every confirmed participant at once. Cancelling a session does send its own cancellation notice."
+      answer: "Yes, by email. When a session’s start changes, the buyer of each confirmed booking gets the old and the new time. Staff can switch that off for a move, for example when they have already called everyone. Cancelling a session sends its own notice."
     },
     {
       question: "Can it manage private and group lessons together?",
@@ -244,7 +244,7 @@ export const surfSchools: PageContent = {
     },
     {
       question: "How do digital waivers work?",
-      answer: "Each participant signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
+      answer: "Each participant signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and, on Grow and Scale, conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
     },
     {
       question: "Do you charge commission on our bookings?",
@@ -252,7 +252,7 @@ export const surfSchools: PageContent = {
     },
     {
       question: "What happens to the money when a paid booking changes?",
-      answer: "The paid order is never silently rewritten. A change or cancellation produces a credit note against it, so your daily close and your accounts still reconcile."
+      answer: "The paid order is never silently rewritten. A cancellation or a change to the price produces a credit note against it, so your daily close and your accounts still reconcile."
     },
     {
       question: "What can the AI Copilot actually do?",

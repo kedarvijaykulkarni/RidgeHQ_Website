@@ -38,7 +38,7 @@ export const bikeRentalTours: PageContent = {
   facts: [
     [
       "Design Partner pilot",
-      "Now onboarding"
+      "Open to apply"
     ],
     [
       "Direct bookings",
@@ -120,7 +120,7 @@ export const bikeRentalTours: PageContent = {
       bullets: [
         "Overlap checks on ride leader assignments",
         "Trips with a support driver and destination",
-        "Changes to a paid booking create a credit note"
+        "A cancelled paid booking creates a credit note"
       ],
       photo: {
         src: "BIKE-P3.webp",
@@ -223,7 +223,7 @@ export const bikeRentalTours: PageContent = {
     },
     {
       question: "How do digital waivers work?",
-      answer: "Each rider signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
+      answer: "Each rider signs your waiver with a typed signature, attached to their booking. You can add a medical questionnaire and, on Grow and Scale, conditional questions that only appear when an earlier answer requires them. Waivers are part of the platform, not a paid add-on."
     },
     {
       question: "Do you charge commission on our bookings?",

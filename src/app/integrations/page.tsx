@@ -41,6 +41,7 @@ export default function IntegrationsPage() {
         all: <IntegrationList items={integrations} />,
         request: (
           <CustomLeadForm
+            source="integrations"
             title="Request an integration"
             description="It goes to the team that decides what is built next."
             buttonText="Send request"

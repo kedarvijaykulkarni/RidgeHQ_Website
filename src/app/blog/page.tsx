@@ -87,7 +87,7 @@ export default function BlogIndexPage() {
             ]}
             results={[{ formula: "noShow", label: "Revenue tied up in no-shows per season", prefix: "€" }]}
             how="Bookings × value × rate × weeks."
-            link={{ label: "Full calculator", href: "/tools/no-show-cost-calculator" }}
+            link={{ label: "Full calculator (in US dollars)", href: "/tools/no-show-cost-calculator" }}
             source="blog"
           />
         ),

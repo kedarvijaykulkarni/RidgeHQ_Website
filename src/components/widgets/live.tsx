@@ -43,22 +43,27 @@ export function LivePlanner({ move, ...planner }: EventPlannerProps & { move?: S
 
 export function LiveGear({
   id,
+  title,
   units,
   repairs,
   block,
 }: {
   id: string;
+  title?: string;
   units: GearUnit[];
   repairs: GearRepair[];
   /** Copilot action that takes a unit out of service. */
   block?: { action: string; unit: string; reason: string; back: string };
 }) {
-  const blocked = useStory()?.done[block?.action ?? ""];
-  if (!block || !blocked) return <GearInventory id={id} units={units} repairs={repairs} />;
+  const done = useStory()?.done ?? {};
+  // `out:<unit>` is set when the page's rental counter hands a unit over.
+  const stock = units.map((u) => (done[`out:${u.name}`] ? { ...u, state: "Reserved" as const } : u));
+  if (!block || !done[block.action]) return <GearInventory id={id} title={title} units={stock} repairs={repairs} />;
   return (
     <GearInventory
       id={id}
-      units={units.map((u) => (u.name === block.unit ? { ...u, state: "Maintenance" as const, due: undefined } : u))}
+      title={title}
+      units={stock.map((u) => (u.name === block.unit ? { ...u, state: "Maintenance" as const, due: undefined } : u))}
       repairs={[...repairs, { name: block.unit, reason: block.reason, back: block.back }]}
     />
   );

@@ -4,9 +4,10 @@
  * Before this, the browser posted straight to Zoho into a hidden iframe and
  * treated the iframe's `load` as success, so a rejected lead still sent the
  * visitor to /thank-you. Here the server posts the same fields to the same
- * Zoho form and reads Zoho's answer. Zoho sends an accepted lead on to the
- * form's `returnURL`; anything else is treated as a rejection.
+ * Zoho form and reads Zoho's answer (see zohoResult).
  */
+
+import { LEAD_SOURCES, type LeadSource } from "./leadSource";
 
 export const ZOHO_WEB_TO_LEAD_URL = "https://crm.zoho.in/crm/WebToLeadForm";
 
@@ -57,7 +58,8 @@ export function checkLead(input: Iterable<[string, unknown]>): LeadCheck {
   const fields: LeadInput = {};
   const invalid: string[] = [];
   for (const [name, rule] of Object.entries(LEAD_FIELDS)) {
-    const value = (raw.get(name) ?? "").trim();
+    // A plain form post sends line breaks as CRLF, which would count twice.
+    const value = (raw.get(name) ?? "").replace(/\r\n?/g, "\n").trim();
     const missing = value === "" || value === "-None-";
     if (rule.required && missing) invalid.push(name);
     else if (value.length > rule.max) invalid.push(name);
@@ -69,25 +71,57 @@ export function checkLead(input: Iterable<[string, unknown]>): LeadCheck {
   return invalid.length ? { ok: false, invalid } : { ok: true, fields };
 }
 
+/** Puts the form's name above the visitor's message, so sales can see what was asked for. */
+export function withSource(fields: LeadInput, source: string | null): LeadInput {
+  if (!source || !Object.hasOwn(LEAD_SOURCES, source)) return fields;
+  const line = `[Website: ${LEAD_SOURCES[source as LeadSource]}]`;
+  return { ...fields, Description: fields.Description ? `${line}\n${fields.Description}` : line };
+}
+
 /** True when the honeypot was filled, which only bots do. */
 export function isBot(input: Iterable<[string, unknown]>): boolean {
   for (const [k, v] of input) if (k === HONEYPOT_FIELD && typeof v === "string" && v !== "") return true;
   return false;
 }
 
+/** Zoho's own confirmation page, shown when it doesn't redirect to `returnURL`. */
+const ZOHO_THANKS = /thank you for submitting your response/i;
+
+/** location = …, location.href = … or location.replace(…): a quoted URL, or the name of a variable. */
+const REDIRECT = /\blocation(?:\.href)?\s*(?:=(?!=)|\.(?:replace|assign)\s*\()\s*(?:["'](https?:\/\/[^\s"'<>]+)|([\w$]+))/g;
+
+/** Where a page's scripts send the visitor. */
+function scriptTargets(script: string): string[] {
+  const strings = new Map([...script.matchAll(/([\w$]+)\s*=\s*["'](https?:\/\/[^\s"'<>]+)/g)].map((m) => [m[1], m[2]]));
+  return [...script.matchAll(REDIRECT)].map((m) => m[1] ?? strings.get(m[2]) ?? "");
+}
+
+/** A script tag that holds data (JSON, a template) and never runs. */
+const DATA_SCRIPT = /^<script\b[^>]*\btype\s*=\s*["']?(?!module\b|(?:text|application)\/(?:java|ecma)script\b)[^"'\s>]/i;
+
 /**
- * Zoho accepted the lead when it sends the visitor on to `returnUrl`: either
- * an HTTP redirect to it, or a page that redirects to it in script/meta.
+ * What Zoho did with the lead. Accepted: it sends the visitor on to
+ * `returnUrl` (HTTP redirect, or a page that redirects in script/meta), or it
+ * shows its own thank-you page, which it does when the domain isn't on the
+ * form's allowed list. A URL that is merely printed in the page proves
+ * nothing: an error page can echo the form's hidden fields. Any other page is
+ * "unconfirmed", because the lead may or may not have been saved.
  */
-export function zohoAccepted(res: { status: number; location: string | null; body: string }, returnUrl: string): boolean {
+export function zohoResult(res: { status: number; location: string | null; body: string }, returnUrl: string): SubmitResult {
   // A relative Location points at Zoho itself, never at our site.
-  if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl, ZOHO_WEB_TO_LEAD_URL);
+  if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl, ZOHO_WEB_TO_LEAD_URL) ? "accepted" : "rejected";
   if (res.status >= 200 && res.status < 300) {
-    // Every quoted URL in the page that points at the return URL counts.
-    const urls = res.body.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
-    return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL));
+    if (ZOHO_THANKS.test(res.body)) return "accepted";
+    const scripts = (res.body.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? []).filter((t) => /\blocation\b/.test(t) && !DATA_SCRIPT.test(t));
+    const refresh = (res.body.match(/<meta\b[^>]*>/gi) ?? []).filter((t) => /http-equiv\s*=\s*["']?refresh/i.test(t));
+    // Only where the page actually goes, not every URL it mentions.
+    const urls = [
+      ...scriptTargets(scripts.join("\n").replace(/\\\//g, "/")),
+      ...(refresh.join("\n").match(/https?:\/\/[^\s"'<>]+/g) ?? []),
+    ];
+    return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL)) ? "accepted" : "unconfirmed";
   }
-  return false;
+  return "rejected";
 }
 
 /** Same origin and path as the return URL (query and hash may differ). */
@@ -102,7 +136,8 @@ function sameTarget(url: string | null, returnUrl: string, base: string): boolea
   }
 }
 
-export type SubmitResult = "accepted" | "rejected" | "unreachable";
+/** `unconfirmed`: the lead was sent, but Zoho's answer doesn't say whether it was saved. */
+export type SubmitResult = "accepted" | "rejected" | "unreachable" | "unconfirmed";
 
 /** Post the lead to Zoho and report what Zoho did with it. */
 export async function submitLeadToZoho(
@@ -120,8 +155,9 @@ export async function submitLeadToZoho(
       redirect: "manual",
       signal: AbortSignal.timeout(10_000),
     });
-  } catch {
-    return "unreachable";
+  } catch (e) {
+    // On a timeout the lead may already have been saved; a failed connection sent nothing.
+    return (e as { name?: string } | null)?.name === "TimeoutError" ? "unconfirmed" : "unreachable";
   }
   const location = res.headers.get("location");
   let text = "";
@@ -130,8 +166,8 @@ export async function submitLeadToZoho(
       text = await res.text();
     } catch {
       // The answer was cut off: we don't know what Zoho decided.
-      return "unreachable";
+      return "unconfirmed";
     }
   }
-  return zohoAccepted({ status: res.status, location, body: text }, returnUrl) ? "accepted" : "rejected";
+  return zohoResult({ status: res.status, location, body: text }, returnUrl);
 }

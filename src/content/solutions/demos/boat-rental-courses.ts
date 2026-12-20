@@ -56,11 +56,7 @@ export const boatRentalCoursesDemo: IndustryDemo = {
     },
     {
       who: "Tool",
-      text: "list_today_sessions(date=\"2026-12-20\")"
-    },
-    {
-      who: "Tool",
-      text: "check_availability(session=\"Skipper Licence Course · Day 2\")"
+      text: "list_sessions(date=\"2026-12-20\")"
     },
     {
       who: "Assistant",

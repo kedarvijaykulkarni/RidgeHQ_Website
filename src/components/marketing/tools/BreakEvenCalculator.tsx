@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { event } from "@/lib/analytics/google-analytics";
+import { readNumber } from "@/lib/calculators/readNumber";
 import { calculateBreakEven } from "@/lib/calculators/breakEven";
 
 function formatCurrency(n: number) {
@@ -49,7 +50,7 @@ export function BreakEvenCalculator() {
               min={0}
               className={inputClass}
               value={fixedCostsPerMonth}
-              onChange={(e) => { setFixedCostsPerMonth(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setFixedCostsPerMonth(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -62,7 +63,7 @@ export function BreakEvenCalculator() {
               min={0}
               className={inputClass}
               value={avgBookingValue}
-              onChange={(e) => { setAvgBookingValue(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setAvgBookingValue(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
           <div>
@@ -75,7 +76,7 @@ export function BreakEvenCalculator() {
               min={0}
               className={inputClass}
               value={variableCostPerBooking}
-              onChange={(e) => { setVariableCostPerBooking(Number(e.target.value)); trackCompletionOnce(); }}
+              onChange={(e) => { setVariableCostPerBooking(readNumber(e.target)); trackCompletionOnce(); }}
             />
           </div>
         </div>

@@ -51,7 +51,7 @@ export const automation: PageContent = {
       bullets: [
         "Waiver signed per participant at checkout",
         "Deposits with the balance tracked on the order",
-        "Changes to paid orders issue credit notes"
+        "Cancellations and price changes issue credit notes"
       ],
       links: [
         {
@@ -100,7 +100,7 @@ export const automation: PageContent = {
         },
         {
           title: "No-show risk reminders",
-          body: "Every confirmed order gets the 24-hour reminder; there is no extra nudge for likely no-shows yet."
+          body: "Bookings confirmed more than a day ahead, with a buyer email, get a reminder about 24 hours before the start; there is no extra nudge for likely no-shows yet."
         },
         {
           title: "OTA and marketplace sync",

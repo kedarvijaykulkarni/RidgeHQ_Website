@@ -47,10 +47,9 @@ export function dailyCloseTotals(d: DailyCloseFixture): DailyCloseTotals {
   };
 }
 
-/** Counted minus expected, rounded to cents; NaN input counts as 0. */
-export function cashVariance(counted: string, expected: number): number {
-  const n = parseFloat(counted);
-  return round2((Number.isFinite(n) ? n : 0) - expected);
+/** Counted minus expected, rounded to cents; null unless `counted` is an amount of 0 or more in whole cents. */
+export function cashVariance(counted: string, expected: number): number | null {
+  return /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(counted.trim()) ? round2(Number(counted) - expected) : null;
 }
 
 export function formatMoney(n: number, currency: string): string {

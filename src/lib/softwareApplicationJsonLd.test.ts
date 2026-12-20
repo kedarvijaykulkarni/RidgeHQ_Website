@@ -56,14 +56,14 @@ describe("productSoftwareJsonLd", () => {
     expect(result.screenshot).toBe(`${siteUrl}/images/product/sample.webp`);
   });
 
-  it("marks an early-access product's offer as PreOrder availability", () => {
+  it("makes no offer for a product still in early access", () => {
     const result = productSoftwareJsonLd(earlyAccessProduct, "/images/product/early.webp");
-    expect(result.offers.availability).toBe("https://schema.org/PreOrder");
+    expect(result).not.toHaveProperty("offers");
   });
 
   it("puts no price on a single module, which isn't sold on its own", () => {
     const available = productSoftwareJsonLd(sampleProduct, "/images/product/sample.webp");
-    expect(available.offers.availability).toBe("https://schema.org/InStock");
+    expect(available.offers?.availability).toBe("https://schema.org/InStock");
     expect(available.offers).not.toHaveProperty("price");
   });
 });

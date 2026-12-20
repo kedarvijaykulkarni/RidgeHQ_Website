@@ -119,7 +119,7 @@ exports[`RevenueLeakageCalculator renders the same default inputs and computed r
 
 exports[`RoiCalculator renders the same default inputs and computed results 1`] = `
 {
-  "text": "Monthly cost of the system/process being evaluated (USD)Your own estimate of monthly savings or gains (USD) — e.g. from the calculators aboveNet value per month$300Annual ROI100%Formula: ROI% = (annual gains − annual cost) ÷ annual cost × 100. The monthly-gains figure is your own estimate — plug in a number from the No-Show, Admin Time, Cancellation, or Revenue Leakage calculators above, not a RidgeHQ-guaranteed saving.",
+  "text": "Monthly cost of the system/process being evaluated (USD)Your own estimate of monthly savings or gains (USD) (divide a yearly figure by 12)Net value per month$300Annual ROI100%Formula: ROI% = (annual gains − annual cost) ÷ annual cost × 100. The monthly-gains figure is your own estimate — not a RidgeHQ-guaranteed saving. The No-Show, Admin Time, Cancellation and Revenue Leakage calculators give a yearly figure, so divide it by 12 first. Without a cost there is no ROI to show.",
   "values": [
     "roi-monthly-cost=300",
     "roi-monthly-gains=600",

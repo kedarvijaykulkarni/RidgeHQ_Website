@@ -5,7 +5,7 @@ import { solutionVisuals } from "@/content/solutions/visuals";
 import { skiVisuals } from "@/content/solutions/ski-visuals";
 import { solutionPages, solutionSlug } from "@/content/solutions";
 import { Checklist } from "./Checklist";
-import { EstimateCard, FORMULAS } from "./Estimates";
+import { EstimateCard, formatEstimate, FORMULAS } from "./Estimates";
 import { StoryScope } from "./live";
 
 const text = (id: string) => document.getElementById(id)!.textContent!;
@@ -20,15 +20,22 @@ const confirmAll = () => {
 describe("one story per page", () => {
   it("confirming in the Copilot moves the dive session and blocks the unit; undo puts the session back", () => {
     const v = solutionVisuals["dive-centers"];
-    render(<StoryScope>{v.hero}{v.s2}{v.ai}</StoryScope>);
+    render(<StoryScope>{v.hero}{v.s2}{v.ai}{v.s1}</StoryScope>);
+    expect(text("conditions")).toContain("Outside limits");
     const planner = text("planner");
     const gear = text("gear");
     confirmAll();
     expect(text("planner")).not.toBe(planner);
     expect(text("gear")).not.toBe(gear);
+    expect(text("conditions")).toContain("Resolved");
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     expect(text("planner")).toBe(planner);
+    expect(text("conditions")).toContain("Outside limits");
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    // The proposal is back and can be confirmed again.
+    expect(text("copilot")).not.toContain("moved to");
+    confirmAll();
+    expect(text("planner")).not.toBe(planner);
   });
 
   it("names real sessions, units and actions in every industry story", () => {
@@ -74,7 +81,17 @@ describe("estimates", () => {
     expect(FORMULAS.commission({ bookings: 320, value: 95, fee: 6 })).toBe(21888);
     expect(FORMULAS.breakEven({ fixed: 12000, value: 250, variable: 25 })).toBe(64);
     expect(FORMULAS.fleetUse({ units: 40, hours: 8, rented: 130 })).toBe(41);
+    expect(FORMULAS.fleetUse({ units: 0, hours: 8, rented: 1 })).toBeNull();
+    expect(FORMULAS.breakEven({ fixed: 1000, value: 100, variable: 80 })).toBe(50);
+    expect(FORMULAS.breakEven({ fixed: 1000, value: 100, variable: 100 })).toBeNull();
     expect(FORMULAS.fleetIdle({ units: 40, hours: 8, rented: 130, price: 12 })).toBe(2280);
+  });
+
+  it("never shows a small amount as zero, or a missing one as a number", () => {
+    expect(formatEstimate(0.2)).toBe("<1");
+    expect(formatEstimate(0, "€")).toBe("€0");
+    expect(formatEstimate(1234.4, "€")).toBe("€1,234");
+    expect(formatEstimate(null, "", "%")).toBe("N/A");
   });
 
   it("recalculates when a slider moves", () => {

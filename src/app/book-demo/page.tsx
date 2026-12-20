@@ -14,7 +14,7 @@ export default function BookDemoPage() {
     <DesignPage
       content={bookDemoPage}
       visuals={{
-        hero: <CustomLeadForm title="Request your demo" description="Tell us how your operation runs and we'll reply to arrange a time." buttonText="Request Demo" />,
+        hero: <CustomLeadForm source="demo" title="Request your demo" description="Tell us how your operation runs and we'll reply to arrange a time." buttonText="Request Demo" />,
         day: (
           <FlowDemo
             id="day-demo"
