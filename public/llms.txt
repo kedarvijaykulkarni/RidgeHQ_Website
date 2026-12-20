@@ -6,6 +6,8 @@ RidgeHQ charges 0% platform commission on direct bookings. Monthly plans: Starte
 
 Not in RidgeHQ today: an OTA channel manager (early access), PADI/SSI integration, accounting export, waitlists, automatic instructor matching and instructor-ratio enforcement. Creating or cancelling a booking and refunding money are never available to outside assistants.
 
+- [Homepage](https://www.ridgehq.app)
+
 ## Platform
 
 - [Platform overview](https://www.ridgehq.app/platform): One platform for activity businesses: plan sessions, staff, gear and boats, sell at the desk and online, and let the routine run itself. See every part.

@@ -10,7 +10,7 @@ describe("public/llms.txt", () => {
   it("links every page of the sitemap", () => {
     const missing = sitemap()
       .map((e) => e.url)
-      .filter((url) => new URL(url).pathname !== "/" && !llms.includes(`(${url})`));
+      .filter((url) => !llms.includes(`(${url})`));
     expect(missing).toEqual([]);
   });
 
