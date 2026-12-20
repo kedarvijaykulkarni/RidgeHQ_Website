@@ -44,7 +44,7 @@ const PRICE: Partial<Record<string, ReactNode>> = {
       source="compare_spreadsheets"
     />
   ),
-  "dive-shop-360": <CommissionCalculator defaultFee={0} monthlyFee={150} />,
+  "dive-shop-360": <CommissionCalculator defaultFee={0} monthlyFee={100} />,
 };
 
 function Chips({ items }: { items: string[] }) {
