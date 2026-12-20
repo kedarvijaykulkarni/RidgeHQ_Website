@@ -87,7 +87,8 @@ for (const p of paths) {
     const types = b.jsonldTypes || [];
     const lost = (a.jsonldTypes || []).filter((t) => !types.includes(t));
     if (isRebuilt(types)) {
-      const missing = missingTypes(p, types);
+      // A redirected path is judged by the page it lands on (finalUrl is frozen above).
+      const missing = missingTypes(a.finalUrl.replace('{origin}', '').split(/[?#]/)[0] || '/', types);
       if (missing.length) fail(p, 'jsonldTypes required', missing, types);
       if (lost.length) report(p, 'jsonldTypes removed', lost.join(', '));
     } else if (lost.length) fail(p, 'jsonldTypes removed', lost, null);
