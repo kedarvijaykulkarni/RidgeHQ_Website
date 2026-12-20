@@ -109,24 +109,3 @@ export function productSoftwareJsonLd(product: Product, screenshotPath: string) 
     },
   };
 }
-
-/** ItemList of the product modules for the /products index. */
-export function productsItemListJsonLd(products: Product[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "RidgeHQ products",
-    itemListElement: products.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "SoftwareApplication",
-        "@id": `${siteUrl}${p.href}#software`,
-        name: `RidgeHQ ${p.title}`,
-        url: `${siteUrl}${p.href}`,
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web browser",
-      },
-    })),
-  };
-}

@@ -16,6 +16,7 @@ type Values = Record<string, number>;
 
 /** The sums behind each calculator. Inputs are read by key. */
 export const FORMULAS = {
+  adminTime: (v: Values) => Math.round(v.hours * v.rate * v.weeks),
   noShow: (v: Values) => Math.round((v.bookings * v.value * v.rate * v.weeks) / 100),
   emptyPlaces: (v: Values) => Math.round((v.bookings * v.rate * v.weeks) / 100),
   resold: (v: Values) => Math.round((v.bookings * v.value * v.rate * v.weeks * v.resell) / 10000),

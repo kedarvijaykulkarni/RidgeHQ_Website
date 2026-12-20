@@ -31,7 +31,7 @@ async function collect(): Promise<PageMeta[]> {
   }
   for (const c of comparisons) {
     const m: Metadata = await compareMetadata({ params: Promise.resolve({ slug: c.slug }) });
-    pages.push({ path: `/compare/${c.slug}`, title: String(m.title), description: String(m.description), keyword: c.title.replace(/^RidgeHQ vs\. /, "") });
+    pages.push({ path: `/compare/${c.slug}`, title: plainTitle(m.title), description: String(m.description), keyword: c.title.replace(/^RidgeHQ vs\. /, "") });
   }
   for (const t of tools) {
     const { metadata } = await import(`./tools/${t.slug}/page`);

@@ -11,9 +11,11 @@ const SLIDERS = [
   { key: "value", label: "Average booking value (€)", min: 10, max: 600, step: 5 },
   { key: "fee", label: "Fee charged by a commission platform (%)", min: 1, max: 25, step: 0.5 },
 ] as const;
+const MONTHLY = { key: "monthly", label: "Its monthly fee (€)", min: 0, max: 500, step: 5 } as const;
 
-export function CommissionCalculator({ defaultFee = 6 }: { defaultFee?: number }) {
-  const [values, setValues] = React.useState({ bookings: 320, value: 50, fee: defaultFee });
+/** `monthlyFee` adds a slider for the other tool's fixed fee, starting at that amount. */
+export function CommissionCalculator({ defaultFee = 6, monthlyFee }: { defaultFee?: number; monthlyFee?: number }) {
+  const [values, setValues] = React.useState({ bookings: 320, value: 50, fee: defaultFee, monthly: monthlyFee ?? 0 });
   const [planId, setPlanId] = React.useState<PlanId>("grow");
   const tracked = React.useRef(false);
 
@@ -23,24 +25,27 @@ export function CommissionCalculator({ defaultFee = 6 }: { defaultFee?: number }
     event("calculator_completed", { calculator: "commission_vs_plan" });
   }
 
+  const other = monthlyFee !== undefined;
+  const sliders = other ? [SLIDERS[0], SLIDERS[1], { ...SLIDERS[2], label: "Percentage your tool takes (%)", min: 0 }, MONTHLY] : SLIDERS;
   const plan = plans.find((p) => p.id === planId)!;
   const { commissionPerYear, planPerYear, kept } = commissionVsPlan({
     bookingsPerMonth: values.bookings,
     avgBookingValue: values.value,
     feePercent: values.fee,
     planMonthlyPrice: plan.monthlyPrice,
+    otherMonthlyFee: values.monthly,
   });
 
   return (
     <div className="card p-6 shadow-[0_24px_50px_-28px_rgb(11_13_18_/_0.35)] md:p-8" role="group" aria-labelledby="cvp-title">
       <div className="flex items-center justify-between gap-3">
         <h3 id="cvp-title" className="text-sm font-semibold">
-          Commission against a flat plan, per year
+          {other ? "Your tool against a flat plan, per year" : "Commission against a flat plan, per year"}
         </h3>
         <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-ink-2">Estimate</span>
       </div>
       <div className="mt-5 space-y-5">
-        {SLIDERS.map((s) => (
+        {sliders.map((s) => (
           <div key={s.key}>
             <div className="flex justify-between gap-3 text-[13px] text-ink-2">
               <label htmlFor={`cvp-${s.key}`}>{s.label}</label>
@@ -91,8 +96,8 @@ export function CommissionCalculator({ defaultFee = 6 }: { defaultFee?: number }
       <div className="mt-6" role="status">
         <dl className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-lg bg-soft p-3">
-            <dt className="text-xs text-ink-2">Commission a year</dt>
-            <dd className="num mt-1 text-lg font-semibold">{formatEur(commissionPerYear)}</dd>
+            <dt className="text-xs text-ink-2">{other ? "Your tool a year" : "Commission a year"}</dt>
+            <dd className="num mt-1 text-lg font-semibold">{formatEur(commissionPerYear + values.monthly * 12)}</dd>
           </div>
           <div className="rounded-lg bg-soft p-3">
             <dt className="text-xs text-ink-2">{plan.name} plan a year</dt>

@@ -1,6 +1,13 @@
 import fs from "fs";
 import path from "path";
 import type { PageContent } from "./types";
+import { compareHub, comparePages } from "./compare";
+import { integrationsPage } from "./integrations";
+import { pricingPage } from "./pricing";
+import { productPages, productSlug } from "./products";
+import { productsHub } from "./products/hub";
+import { productVisuals } from "./products/visuals";
+import { bookDemoPage, caseStudiesPage, designPartnersPage, referralPage } from "./sales";
 import { platformPages, platformSlug } from "./platform";
 import { platformHub } from "./platform/hub";
 import { platformVisuals } from "./platform/visuals";
@@ -12,7 +19,23 @@ import { solutionVisuals } from "./solutions/visuals";
 import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
 import sitemap from "../app/sitemap";
 
-const pages: PageContent[] = [platformHub, ...platformPages, solutionsHub, ...solutionPages, ...skiChapters];
+const pages: PageContent[] = [
+  platformHub,
+  ...platformPages,
+  solutionsHub,
+  ...solutionPages,
+  ...skiChapters,
+  productsHub,
+  ...productPages,
+  compareHub,
+  ...comparePages.map((c) => c.content),
+  integrationsPage,
+  pricingPage,
+  bookDemoPage,
+  designPartnersPage,
+  referralPage,
+  caseStudiesPage,
+];
 const known = new Set([...sitemap().map((e) => new URL(e.url).pathname), "/case-studies"]);
 
 describe("page content", () => {
@@ -36,7 +59,7 @@ describe("page content", () => {
   });
 
   it.each(pages.map((p) => [p.path, p] as const))("%s makes no claim that isn't approved", (_, p) => {
-    expect(JSON.stringify(p)).not.toMatch(/stripe|paypal|redsys|\[VERIFY|allowance|\/ 600|30-minute demo|pilot pricing|TODO/i);
+    expect(JSON.stringify(p)).not.toMatch(/stripe|paypal|redsys|\[VERIFY|allowance|\/ 600|\b(20|30|60)[- ]minutes?\b|pilot pricing|TODO/i);
   });
 });
 
@@ -44,6 +67,7 @@ describe("demos", () => {
   const sets = [
     ...platformPages.map((p) => [p, platformVisuals[platformSlug(p)] ?? {}] as const),
     ...solutionPages.map((p) => [p, solutionVisuals[solutionSlug(p)]] as const),
+    ...productPages.map((p) => [p, productVisuals[productSlug(p)]] as const),
     ...CHAPTERS.map((c, i) => [skiChapters[i], skiVisuals[c.slug]] as const),
   ];
   it("attach only to sections that exist", () => {

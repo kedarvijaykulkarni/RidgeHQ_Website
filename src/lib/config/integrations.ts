@@ -10,76 +10,75 @@ export interface Integration {
 
 // States verified against the Brain vault's development-reference
 // Architecture/Integration-Architecture.md and Development-Index.md
-// (2026-10-06). Keep the order implemented → partial → planned: the home
-// page shows the first implemented entries.
+// (2026-10-06). Keep the order implemented → partial → planned.
 export const integrations: Integration[] = [
   {
-    id: 'stripe',
-    name: 'Stripe',
+    id: 'online-payments',
+    name: 'Online card payments',
     category: 'Payments',
     state: 'implemented',
-    description: 'Card payments for online checkout, recorded against the order they settle. Online orders confirm only once the payment succeeds.',
+    description: 'Card payments at online checkout through a connected payment provider, recorded against the order they settle. Online orders confirm after payment.',
   },
   {
     id: 'booking-widget',
     name: 'Booking widget embed',
-    category: 'Your website',
+    category: 'Website & calendars',
     state: 'implemented',
     description: 'Embed the booking checkout on your own site, with an allow-list of the domains permitted to show it.',
   },
   {
     id: 'ai-providers',
     name: 'Anthropic, OpenAI, Ollama',
-    category: 'AI Copilot',
+    category: 'AI',
     state: 'implemented',
     description: 'Choose the model provider behind the AI Copilot, with your own API key or a self-hosted Ollama model.',
   },
   {
     id: 'mcp',
     name: 'Claude & ChatGPT (MCP)',
-    category: 'AI assistants',
+    category: 'AI',
     state: 'implemented',
     description: 'Connect an outside AI assistant to your account with a revocable access token that carries a staff role.',
   },
   {
     id: 'stormglass',
     name: 'Stormglass',
-    category: 'Marine weather',
+    category: 'Weather & email',
     state: 'implemented',
     description: 'Hourly wind, wave, swell, water-temperature, and tide data for each of your spots, shown beside the schedule.',
   },
   {
     id: 'email',
     name: 'Email delivery',
-    category: 'Notifications',
+    category: 'Weather & email',
     state: 'implemented',
     description: 'Booking confirmations, cancellations, and messages to a session’s or trip’s participants, sent from RidgeHQ.',
   },
   {
     id: 'ical',
     name: 'Calendar feed (iCal)',
-    category: 'Calendars',
+    category: 'Website & calendars',
     state: 'implemented',
-    description: 'A private, read-only subscription feed of your sessions for Google, Apple, or Outlook calendars — no customer data included.',
+    description: 'A private, read-only subscription feed of your sessions for Google, Apple, or Outlook calendars, with no customer data in it.',
   },
   {
-    id: 'paypal-redsys',
-    name: 'PayPal & Redsys',
+    id: 'more-payment-providers',
+    name: 'More payment providers',
     category: 'Payments',
     state: 'partial',
-    description: 'Gateway adapters exist alongside Stripe; talk to us before relying on them for your checkout.',
+    description: 'Further payment providers are partly built and not ready to rely on. Ask us which one is live for your country and currency.',
   },
   {
     id: 'agency-certifications',
     name: 'PADI / SSI',
-    category: 'Certification',
+    category: 'Records & accounting',
     state: 'planned',
     description: 'Agency-system integration is on the roadmap. Today, certifications are recorded and verified by your staff in RidgeHQ.',
   },
   {
     id: 'accounting-export',
     name: 'Accounting export',
-    category: 'Accounting',
+    category: 'Records & accounting',
     state: 'planned',
     description: 'An export to accounting software is planned. Today, reports and fee statements are available in RidgeHQ and as CSV.',
   },

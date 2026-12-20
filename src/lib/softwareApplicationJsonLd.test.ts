@@ -2,22 +2,18 @@ import {
   softwareApplicationJsonLd,
   softwareOfferJsonLd,
   productSoftwareJsonLd,
-  productsItemListJsonLd,
   SOFTWARE_ID,
 } from "./softwareApplicationJsonLd";
 import type { Product } from "./config/products";
 import { siteUrl } from "./config/site";
 
 const sampleProduct: Product = {
-  id: "sample-product",
   title: "Sample Product",
   slug: "sample-product",
   href: "/products/sample-product",
   status: "available",
   lastUpdated: "2026-01-01",
   description: "A sample product for testing.",
-  heroHeadline: "Sample headline",
-  heroTagline: "Sample tagline",
 };
 
 const earlyAccessProduct: Product = { ...sampleProduct, slug: "early-product", href: "/products/early-product", status: "early-access" };
@@ -69,22 +65,5 @@ describe("productSoftwareJsonLd", () => {
     const available = productSoftwareJsonLd(sampleProduct, "/images/product/sample.webp");
     expect(available.offers.availability).toBe("https://schema.org/InStock");
     expect(available.offers).not.toHaveProperty("price");
-  });
-});
-
-describe("productsItemListJsonLd", () => {
-  it("builds an ordered ItemList of SoftwareApplication entries", () => {
-    const result = productsItemListJsonLd([sampleProduct, earlyAccessProduct]);
-
-    expect(result["@type"]).toBe("ItemList");
-    expect(result.itemListElement).toHaveLength(2);
-    expect(result.itemListElement[0].position).toBe(1);
-    expect(result.itemListElement[0].item["@id"]).toBe(`${siteUrl}${sampleProduct.href}#software`);
-    expect(result.itemListElement[1].position).toBe(2);
-  });
-
-  it("returns an empty list for no products", () => {
-    const result = productsItemListJsonLd([]);
-    expect(result.itemListElement).toEqual([]);
   });
 });
