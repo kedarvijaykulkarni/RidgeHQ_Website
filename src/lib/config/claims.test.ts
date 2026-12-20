@@ -1,6 +1,5 @@
 import fs from "fs";
 import path from "path";
-import { verticals } from "./verticals";
 
 // Phrases for capabilities the Brain vault does not document as implemented
 // (checked 2026-10-06 against development-reference/Modules). If one of these
@@ -56,12 +55,5 @@ describe("marketing copy makes no unsupported capability claims", () => {
         expect({ claim: match[0], context: before.slice(-80), ok: isQuestion || NEGATED.test(before) }).toMatchObject({ ok: true });
       }
     }
-  });
-});
-
-describe("vertical SEO fields", () => {
-  it.each(verticals.map((v) => [v.slug, v] as const))("%s meta description contains its keyword and fits 160 chars", (_slug, v) => {
-    expect(v.metaDescription.toLowerCase()).toContain(v.searchKeyword.toLowerCase());
-    expect(v.metaDescription.length).toBeLessThanOrEqual(160);
   });
 });

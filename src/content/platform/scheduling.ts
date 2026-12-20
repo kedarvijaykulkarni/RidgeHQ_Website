@@ -63,6 +63,10 @@ export const scheduling: PageContent = {
         "Each session reads its own spot, or your default",
         "Optional booking stop when outside limits"
       ],
+      photo: {
+        src: "PLATFORM-SCHEDULING-P1.webp",
+        alt: "A windsock stands straight out over a beach hut while two kites fly offshore."
+      },
       links: [
         {
           label: "Stormglass integration",

@@ -1,11 +1,19 @@
 import fs from "fs";
 import path from "path";
 import { visibleBlogPosts } from "@/lib/config/blog";
+import sitemap from "./sitemap";
 import { BLOG_REDIRECTS } from "@/lib/config/blog-redirects";
 
 const llms = fs.readFileSync(path.join(process.cwd(), "public/llms.txt"), "utf8");
 
 describe("public/llms.txt", () => {
+  it("links every page of the sitemap", () => {
+    const missing = sitemap()
+      .map((e) => e.url)
+      .filter((url) => !llms.includes(`(${url})`));
+    expect(missing).toEqual([]);
+  });
+
   it("links every published blog post", () => {
     for (const post of visibleBlogPosts.filter((p) => !p.draft)) {
       expect(llms).toContain(`https://www.ridgehq.app/blog/${post.slug})`);

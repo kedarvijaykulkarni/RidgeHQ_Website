@@ -20,7 +20,7 @@ import { PLAN_CURRENCY, planPriceSummary, plans } from "./plans";
 import { siteUrl } from "./site";
 
 export const productKnowledge = {
-  lastUpdated: "2026-12-19",
+  lastUpdated: "2026-12-20",
 
   product: {
     name: "RidgeHQ",
@@ -28,7 +28,7 @@ export const productKnowledge = {
     positioning:
       "One connected operational system for activity businesses, replacing the spreadsheet/whiteboard/booking-widget stack most operators run today.",
     description:
-      "The RidgeHQ software app connects online bookings, front-desk POS, scheduling, staff, gear/rental inventory, customer and participant profiles, waivers, and payments into one live system, so a change in one place (a new booking, a cancellation, a gear swap) updates everywhere else automatically.",
+      "RidgeHQ is software for activity businesses. It keeps online bookings, the front desk, the schedule, staff, rental gear, customers, waivers and payments in one live system, so a change in one place shows up everywhere else.",
     url: siteUrl,
   },
 

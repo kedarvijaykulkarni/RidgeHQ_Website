@@ -83,7 +83,10 @@ for (const p of paths) {
   } else if (!eq(a.xRobotsTag, b.xRobotsTag)) fail(p, 'xRobotsTag', a.xRobotsTag, b.xRobotsTag);
 
   if (a.contentType === 'text/html') {
-    for (const f of ['canonical', 'robots', 'h1Count', 'ogImage', 'twitterImage']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
+    for (const f of ['canonical', 'robots', 'h1Count', 'twitterImage']) if (!eq(a[f], b[f])) fail(p, f, a[f], b[f]);
+    // Most production pages have no og:image; adding one is reported, changing or losing one fails.
+    if (!a.ogImage && b.ogImage) report(p, 'ogImage added', b.ogImage);
+    else if (!eq(a.ogImage, b.ogImage)) fail(p, 'ogImage', a.ogImage, b.ogImage);
     const types = b.jsonldTypes || [];
     const lost = (a.jsonldTypes || []).filter((t) => !types.includes(t));
     if (isRebuilt(types)) {

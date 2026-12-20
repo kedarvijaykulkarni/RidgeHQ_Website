@@ -1,102 +1,115 @@
-# RidgeHQ App (ridgehq.app)
+# RidgeHQ (ridgehq.app)
 
-> RidgeHQ App is the Activity Business OS: one connected software app for online bookings, front-desk POS, scheduling, staff, gear/rental inventory, customer profiles, waivers, and payments — built for activity, tour, rental, and gear operators, distinct from generic enterprise AI staffing tools.
+> RidgeHQ is software for activity businesses: online bookings, front desk, schedule, staff, rental gear, boats, customers, waivers and payments on one plan, with an AI copilot that asks before medium- and high-risk changes.
 
-RidgeHQ App charges 0% platform commission on direct website bookings. Monthly plans: Starter €49, Grow €89, Scale €149, billed in euros excluding applicable taxes. Every plan is sold through a demo; there is no self-service signup and no free plan. See /pricing for what each plan includes.
+RidgeHQ charges 0% platform commission on direct bookings. Monthly plans: Starter €49, Grow €89 and Scale €149 a month, in euros, excluding taxes. Every plan starts with a demo. There is no self-service signup and no free plan. The AI Copilot and the MCP connection need Grow or Scale.
 
-## Product
+Not in RidgeHQ today: an OTA channel manager (early access), PADI/SSI integration, accounting export, waitlists, automatic instructor matching and instructor-ratio enforcement. Creating or cancelling a booking and refunding money are never available to outside assistants.
 
-- [Platform overview](https://www.ridgehq.app/platform): all operational capabilities in one system
-- [Online Bookings & POS](https://www.ridgehq.app/platform/bookings-pos): website booking widget and front-desk point of sale on one order model; deposits, promo codes, credit notes on changes to paid orders, 0% commission on direct bookings.
-- [Scheduling & Dispatch](https://www.ridgehq.app/platform/scheduling): weekly planner by activity, staff, and trip; overlapping instructor and pilot assignments refused; spot-aware weather/tide with per-activity thresholds; session rosters, participant email, and a read-only iCal feed.
-- [Gear & Fleet Management](https://www.ridgehq.app/platform/gear-rentals): rental gear by unit and size, maintenance records that remove gear from availability, boats/vehicles with inspection, licence, and insurance-expiry alerts, and room inventory.
-- [Staff Coordination](https://www.ridgehq.app/platform/staff): seven operational roles with server-enforced permissions, activity assignments, role-controlled revenue visibility, and staff fees calculated from assigned sessions. No dedicated availability/time-off calendar yet.
-- [Customer & Participant Profiles](https://www.ridgehq.app/platform/customers-participants): one record per customer with certifications (level and verifying staff), equipment sizes, gear needs, waivers, order history, credit, CSV import/export, and QR walk-in registration.
-- [Payments & Reporting](https://www.ridgehq.app/platform/payments): Stripe card payments recorded against orders (online orders confirm only after payment succeeds), invoices, daily close, revenue by origin, P&L with expenses, partner commissions, and staff fee statements.
-- [Courses](https://www.ridgehq.app/platform/courses): Sell course intakes online with dates and spots left, let guests pick each session of a multi-session programme, and track every course run and its sessions.
-- [Partners & commission](https://www.ridgehq.app/platform/partners): Partner profiles, commission groups with per-product rules, who pays whom, and partner invoices per currency, from the bookings partners bring.
-- [Fleet](https://www.ridgehq.app/platform/fleet): Boats, vehicles, boards and bikes with passenger capacity, registration, crew and an inspection log, and alerts before a licence or insurance lapses.
-- [Rooms & accommodation](https://www.ridgehq.app/platform/rooms): Room types, room units and an occupancy calendar with booked, maintenance and blocked nights, sold online next to your activities.
-- [Spots](https://www.ridgehq.app/platform/spots): Every dive site, break or beach on one map, with tides and marine conditions per spot and the sessions and trips heading there next.
-- [AI Copilot](https://www.ridgehq.app/ai-copilot): an operational assistant that answers questions about today's sessions, trips, waivers, gear needs, and bookings, and can create or reschedule sessions after staff confirm; works within the user's role, runs on Anthropic, OpenAI, or Ollama. Booking, cancellation, and refund actions always need confirmation and are not available to outside assistants over MCP.
-- [Connect an AI Assistant (MCP)](https://www.ridgehq.app/docs): connect Claude, ChatGPT, or Claude Code to your own RidgeHQ account over MCP. Requires a RidgeHQ account on the Grow or Scale plan — not a public, no-account service.
+- [Homepage](https://www.ridgehq.app)
+
+## Platform
+
+- [Platform overview](https://www.ridgehq.app/platform): One platform for activity businesses: plan sessions, staff, gear and boats, sell at the desk and online, and let the routine run itself. See every part.
+- [Manage](https://www.ridgehq.app/platform/manage): Run the operating day from one board: sessions, instructors, gear by unit and size, boats and conditions, all built from real bookings.
+- [Scheduling](https://www.ridgehq.app/platform/scheduling): Activity scheduling software that puts sessions, instructors, trips and conditions on one planner built from real bookings, with overlap checks.
+- [Resources](https://www.ridgehq.app/platform/resources): Equipment inventory by unit and size, boats with inspections and paperwork, rooms, and staff with roles and fee rules, in one view.
+- [Staff](https://www.ridgehq.app/platform/staff): Assign instructors with overlap checks, give each role the right access, and calculate fees from the sessions your staff actually taught.
+- [Gear & rentals](https://www.ridgehq.app/platform/gear-rentals): Rent out and track gear by unit and size. Maintenance takes a unit out of availability, overdue returns are flagged, and the desk and website share stock.
+- [Fleet](https://www.ridgehq.app/platform/fleet): Fleet management for activity businesses: passenger capacity, crew, inspections, licence and insurance dates, and usage for every boat and vehicle.
+- [Spots](https://www.ridgehq.app/platform/spots): Give every dive site, beach and launch its own record, with marine conditions, limits and the sessions that run there.
+- [Rooms](https://www.ridgehq.app/platform/rooms): Sell rooms and activities in one booking. Nightly availability, maintenance blocks and the week's sessions stay on the same record.
+- [Courses](https://www.ridgehq.app/platform/courses): Sell multi-day courses as one booking, with sessions on the planner, levels, waivers and completion recorded for each participant.
+- [Sell](https://www.ridgehq.app/platform/sell): Sell at the desk, on your own website and through partners from one live availability, with 0% commission on direct bookings.
+- [Online booking & POS](https://www.ridgehq.app/platform/bookings-pos): An online booking system for your own website that sells from the same live availability as your desk. Deposits, waivers per participant, 0% commission.
+- [Payments](https://www.ridgehq.app/platform/payments): Front-desk POS, online payments, deposits, credit notes and a daily close that all read the same orders. 0% commission on direct bookings.
+- [Agents & channels](https://www.ridgehq.app/platform/agents-channels): Record hotel and agent bookings against live availability, with commission rules, statements and invoices. OTA connectors are in development.
+- [Partners](https://www.ridgehq.app/platform/partners): Track hotel, agent and reseller bookings with commission groups, statements and invoices that build from real orders.
+- [Specialized products](https://www.ridgehq.app/platform/specialized-products): Sell courses, camps, flexible sessions, rentals and stays as real products, each with its own levels, waivers, season prices, add-ons and bundles.
+- [Customers](https://www.ridgehq.app/platform/customers-participants): Certifications, sizes, waivers, bookings and credit on one customer record that every booking reuses, so check-in stops repeating the same questions.
+- [Automate](https://www.ridgehq.app/platform/automate): Confirmations, reminders, the morning brief and conditions flags run on their own. The AI Copilot proposes changes and waits for your confirm.
+- [Automation](https://www.ridgehq.app/platform/automation): What RidgeHQ does automatically today, what the AI Copilot proposes behind a confirm, and what stays a one-click action for your team.
+- [Analytics](https://www.ridgehq.app/platform/analytics): Revenue by origin, daily close, customer history and season statistics, read from the same orders and sessions your team works with.
+- [AI Copilot](https://www.ridgehq.app/ai-copilot): An AI copilot for activity businesses: it reads today's sessions, gear, waivers and bookings, and asks you to confirm medium- and high-risk changes.
+- [Connect an AI assistant (MCP)](https://www.ridgehq.app/docs): Connect Claude, ChatGPT or Claude Code to RidgeHQ over MCP: setup steps, what the assistant can and can't do, and how to take access away.
+- [Integrations](https://www.ridgehq.app/integrations): RidgeHQ integrations: online payments, website booking widget, marine weather, email, iCal, and Claude and ChatGPT over MCP. Live and planned are labelled.
 
 ## Products
 
-- [Activity Platform](https://www.ridgehq.app/products/activity-platform)
-- [Rental App](https://www.ridgehq.app/products/rental-app)
-- [Waiver App](https://www.ridgehq.app/products/waiver-app)
-- [Channel Manager](https://www.ridgehq.app/products/channel-manager) (early access)
+- [Activity Platform](https://www.ridgehq.app/products/activity-platform): Activity booking platform for the whole day: website, desk and agent bookings share one live availability, with staff, gear, payments and waivers attached.
+- [Rental App](https://www.ridgehq.app/products/rental-app): Rental software that tracks gear by unit and size, keeps the website and front desk in step, and holds back anything in for repair. 0% on direct rentals.
+- [Waiver App](https://www.ridgehq.app/products/waiver-app): Digital waiver app built into the booking: each participant signs their own form, questions adapt to the answers, and there is no per-signature fee.
+- [Channel Manager](https://www.ridgehq.app/products/channel-manager): A channel manager for activity businesses, in development. One availability, booking origin and partner commission work today; connectors come next.
 
-## Industries served
+## Industries
 
-RidgeHQ is built for 12 activity-business verticals — dive centers, surf schools, kitesurf schools, sailing schools, windsurf schools, outdoor/whitewater operators, ski schools, dive resorts, surf camps, kayak rental/tour operators, bike rental/tour operators, and boat rental/course operators. Each has a dedicated page describing real operational fit, not a generic template:
+- [Dive Centers](https://www.ridgehq.app/solutions/dive-centers): Dive center software for bookings, boat manifests, kit by size and digital waivers on one schedule, with 0% commission on direct bookings.
+- [Dive Resorts](https://www.ridgehq.app/solutions/dive-resorts): Dive resort software that keeps rooms, dive trips and rental gear on one order, so reception and the dive desk work from the same booking.
+- [Surf Schools](https://www.ridgehq.app/solutions/surf-schools): Surf school software for lessons, board and wetsuit hire and camps. Tide and swell sit beside every session. 0% commission on direct bookings.
+- [Surf Camps](https://www.ridgehq.app/solutions/surf-camps): Surf camp booking software: one order holds the bed, the board and the airport transfer, with lessons planned on the tide. Deposits online.
+- [Kitesurf Schools](https://www.ridgehq.app/solutions/kitesurf-schools): Online booking system for kitesurf schools: students book and sign online, lessons show the wind against your limits, kites tracked by size.
+- [Windsurf Schools](https://www.ridgehq.app/solutions/windsurf-schools): Windsurf school booking software for lessons and walk-in board and rig hire from one fleet, tracked by unit, size and service status.
+- [Sailing Schools](https://www.ridgehq.app/solutions/sailing-schools): Sailing school software for multi-day courses, coaching and charters on one fleet, with inspection and insurance alerts and no double-booked skippers.
+- [Ski Schools](https://www.ridgehq.app/solutions/ski-schools): Ski school software for lessons, multi-day courses and desk sales: levels on every roster and instructors never booked in two places.
+  - [Ski schools: Season playbook](https://www.ridgehq.app/solutions/ski-schools/playbook): A ski school playbook for directors: sell on every channel, run the 08:45 rush, keep the revenue a no-show takes, and get ready for AI assistants.
+  - [Ski schools: Multi-channel sales](https://www.ridgehq.app/solutions/ski-schools/multi-channel-sales): Ski school booking from one live availability: your website, the desk, the phone and partner hotels sell the same places, with 0% commission on direct.
+  - [Ski schools: Morning assignment](https://www.ridgehq.app/solutions/ski-schools/morning-assignment): Ski instructor scheduling from 07:30 to 09:30 on one board: levels on the roster, languages on profiles, and overlapping assignments refused.
+  - [Ski schools: No-shows](https://www.ridgehq.app/solutions/ski-schools/no-shows): What ski school no-shows cost, and how payment up front, reminders and a quick resale keep group places filled. With a calculator and a checklist.
+  - [Ski schools: AI-ready](https://www.ridgehq.app/solutions/ski-schools/ai-ready): AI for ski schools, from both sides: check what assistants say about your school, score five stations, and see AI that asks before it moves a lesson.
+- [Outdoor & Whitewater](https://www.ridgehq.app/solutions/outdoor-whitewater): Rafting booking software for group trips: website, desk and agent sales on one schedule, rafts and jeeps tracked, a waiver for every participant.
+- [Kayak Rental & Tours](https://www.ridgehq.app/solutions/kayak-rental-tours): Kayak rental software for walk-in hire and guided tours: every kayak and SUP booked by unit, one day plan, and a waiver for each paddler.
+- [Bike Rental & Tours](https://www.ridgehq.app/solutions/bike-rental-tours): Bike rental software that books a specific bike by frame size, keeps bikes in service off hire, and runs guided rides from the same fleet.
+- [Boat Rental & Courses](https://www.ridgehq.app/solutions/boat-rental-courses): Boat rental software for charters and skipper courses on one fleet: licence details asked at booking, and vessel paperwork flagged before it lapses.
 
-- [Dive Centers](https://www.ridgehq.app/solutions/dive-centers): trips with pilot and dive site, boat manifests generated from confirmed divers (certification + kit sizes), certification records, course completion, dive log, waivers with medical forms.
-- [Surf Schools](https://www.ridgehq.app/solutions/surf-schools): tide and swell context per session with per-activity thresholds, boards and wetsuits tracked by size, lessons and camps on one calendar.
-- [Kitesurf Schools](https://www.ridgehq.app/solutions/kitesurf-schools): wind speed/direction against minimum, maximum, and direction limits; kites and harnesses tracked by unit and size; student weight on the profile.
-- [Sailing Schools](https://www.ridgehq.app/solutions/sailing-schools): multi-day courses with completion records, vessel register with inspection/licence/insurance alerts, skipper overlap checks.
-- [Windsurf Schools](https://www.ridgehq.app/solutions/windsurf-schools): walk-in hire and lessons on one unit-level inventory, timed rentals, maintenance records that remove damaged gear from availability.
-- [Outdoor / Whitewater Operators](https://www.ridgehq.app/solutions/outdoor-whitewater): group trips with driver and destination, guide overlap checks, per-participant waivers, vehicles tracked as fleet assets.
-- [Ski Schools](https://www.ridgehq.app/solutions/ski-schools): skill-level requirements, student levels on rosters, multi-day courses, instructor fees from assigned sessions.
-  - [Ski school Season playbook](https://www.ridgehq.app/solutions/ski-schools/playbook): A four-chapter playbook for ski school directors: sell on every channel, run the 08:45 rush, keep no-show revenue and get your school ready for AI assistants.
-  - [Ski school Multi-channel sales](https://www.ridgehq.app/solutions/ski-schools/multi-channel-sales): Sell lessons on your website, at the desk, by phone and through partner hotels from one live availability, with 0% commission on direct bookings.
-  - [Ski school Morning assignment](https://www.ridgehq.app/solutions/ski-schools/morning-assignment): Ski school playbook, chapter 2: run the 07:30–09:30 assignment from one board: levels on the roster, languages on profiles, overlapping assignments refused.
-  - [Ski school No-shows](https://www.ridgehq.app/solutions/ski-schools/no-shows): Ski school playbook, chapter 3: what no-shows cost a ski school, and how payment up front, reminders and resale keep group places filled.
-  - [Ski school AI-ready](https://www.ridgehq.app/solutions/ski-schools/ai-ready): Ski school playbook, chapter 4: check what AI assistants say about your school, score five stations of AI readiness, and see AI that waits for your confirm.
-- [Dive Resorts](https://www.ridgehq.app/solutions/dive-resorts): room calendar plus dive planner, Stay & Dive package products bundling accommodation and rental components, boat manifests.
-- [Surf Camps](https://www.ridgehq.app/solutions/surf-camps): camp packages bundling bed and gear, add-ons such as transfers, room calendar, conditional waiver questions.
-- [Kayak Rental / Tour Operators](https://www.ridgehq.app/solutions/kayak-rental-tours): tours and hourly hire from one unit-level inventory, timed rentals, guide overlap checks.
-- [Bike Rental / Tour Operators](https://www.ridgehq.app/solutions/bike-rental-tours): every bike tracked as a unit with frame size and service state, timed rentals of a specific bike, guided tours.
-- [Boat Rental / Course Operators](https://www.ridgehq.app/solutions/boat-rental-courses): charters and courses on one fleet, licence details collected where a product requires them, vessel compliance alerts.
+## Pricing and getting started
 
-## Free calculators
-
-- [No-Show Cost Calculator](https://www.ridgehq.app/tools/no-show-cost-calculator): estimate annual revenue lost to no-shows from your own numbers, formula shown.
-- [Admin Time Cost Calculator](https://www.ridgehq.app/tools/admin-time-cost-calculator): estimate the annual cost of manually re-keying bookings/waivers/schedules across tools, formula shown.
-- [Cancellation Cost Calculator](https://www.ridgehq.app/tools/cancellation-cost-calculator): estimate unrecovered revenue from cancellations after accounting for backfill rate.
-- [Revenue Leakage Calculator](https://www.ridgehq.app/tools/revenue-leakage-calculator): estimate revenue lost to missed charges, unbilled add-ons, and pricing errors.
-- [Break-Even Calculator](https://www.ridgehq.app/tools/break-even-calculator): standard contribution-margin break-even math for bookings per month.
-- [ROI Calculator](https://www.ridgehq.app/tools/roi-calculator): estimate return on investment from your own monthly cost and gains estimate.
-- [CAC:LTV Calculator](https://www.ridgehq.app/tools/cac-ltv-calculator): estimate customer lifetime value and the LTV-to-acquisition-cost ratio.
-- [Instructor Utilization Calculator](https://www.ridgehq.app/tools/instructor-utilization-calculator): standalone educational estimate of booked vs. available staff hours — not a RidgeHQ reporting feature.
-- [Capacity Utilization Calculator](https://www.ridgehq.app/tools/capacity-utilization-calculator): standalone educational estimate of booked vs. available equipment/unit hours — not a RidgeHQ reporting feature.
-- [Spreadsheet Readiness Assessment](https://www.ridgehq.app/tools/spreadsheet-readiness-assessment): a short scored quiz on how much manual reconciliation your current tools require.
+- [Pricing](https://www.ridgehq.app/pricing): RidgeHQ activity booking software pricing: Starter €49, Grow €89 and Scale €149 a month, with 0% platform commission on direct bookings.
+- [Book a demo](https://www.ridgehq.app/book-demo): Book a live demo of RidgeHQ, activity booking software for dive, surf, sailing and rental operators. See a day shaped like yours, gaps included.
+- [Design Partner pilot](https://www.ridgehq.app/design-partners): Join RidgeHQ's Founding Operator Pilot: founder-led onboarding, data migration help, regular feedback calls and early influence over the product.
+- [Referral program](https://www.ridgehq.app/referral): planned, not open. No reward, rule or start date exists yet; the page collects interest only.
 
 ## Comparisons
 
-Two comparisons by category and three with named products, with strengths and limitations on both sides. Facts about a named product come from its own public pages, listed on each page with the date they were read:
+Facts about a named product come from its own public pages, listed on each page with the date they were read.
 
-- [RidgeHQ vs. Commission-Based Booking Platforms](https://www.ridgehq.app/compare/commission-based-booking-platforms)
-- [RidgeHQ vs. Spreadsheets, WhatsApp, and Paper](https://www.ridgehq.app/compare/spreadsheets-and-manual-tools)
-- [RidgeHQ vs. Dive Shop 360](https://www.ridgehq.app/compare/dive-shop-360): retail-first point of sale against day-first scheduling, with dated sources
-- [RidgeHQ vs. Sailia](https://www.ridgehq.app/compare/sailia): percentage pricing against a flat plan, memberships and integrations, with dated sources
-- [RidgeHQ vs. Viking Bookings](https://www.ridgehq.app/compare/viking-bookings): lesson scheduling and pricing for kite and surf schools, with dated sources
+- [RidgeHQ vs. Commission-Based Booking Platforms](https://www.ridgehq.app/compare/commission-based-booking-platforms): RidgeHQ vs. commission-based booking platforms: a flat subscription with 0% commission on direct bookings, and an AI copilot built into scheduling.
+- [RidgeHQ vs. Spreadsheets, WhatsApp, and Paper](https://www.ridgehq.app/compare/spreadsheets-and-manual-tools): Booking software vs. spreadsheets, WhatsApp, and paper: where updating by hand breaks down, when it's still enough, and what connecting it changes.
+- [RidgeHQ vs. Dive Shop 360](https://www.ridgehq.app/compare/dive-shop-360): RidgeHQ vs. Dive Shop 360: prices, retail, certifications, scheduling and gear side by side, with dated sources and who should choose which.
+- [RidgeHQ vs. Sailia](https://www.ridgehq.app/compare/sailia): RidgeHQ vs. Sailia: percentage pricing against a flat monthly plan, plus memberships, integrations, scheduling and AI, with dated sources for every claim.
+- [RidgeHQ vs. Viking Bookings](https://www.ridgehq.app/compare/viking-bookings): RidgeHQ vs. Viking Bookings for kite and surf schools: 3% of revenue or a flat plan, instructor planning, gear, waivers and AI, with dated sources.
 
-## Operational problems (use cases)
+## Free calculators and guides
 
-Problem-first guides — organized by operational headache rather than industry — covering why it happens, what it costs to leave unmanaged, how RidgeHQ helps, and when it may not be the right fit:
-
-- [Instructor & Guide Scheduling](https://www.ridgehq.app/use-cases/instructor-scheduling)
-- [Equipment & Gear Coordination](https://www.ridgehq.app/use-cases/equipment-coordination)
+- [No-show cost](https://www.ridgehq.app/tools/no-show-cost-calculator): Free no-show cost calculator: enter bookings, average value and no-show rate to see what empty places cost your activity business in a year.
+- [Admin time cost](https://www.ridgehq.app/tools/admin-time-cost-calculator): Free admin time cost calculator: turn the hours spent copying bookings, waivers and schedules between tools into a cost per year.
+- [Cancellation cost](https://www.ridgehq.app/tools/cancellation-cost-calculator): Free cancellation cost calculator: see what cancelled bookings cost your activity business in a year, after the places you sell again.
+- [Revenue leakage](https://www.ridgehq.app/tools/revenue-leakage-calculator): Free revenue leakage calculator: estimate what missed charges, forgotten add-ons and wrong prices cost your activity business each year.
+- [Break-even](https://www.ridgehq.app/tools/break-even-calculator): Free break-even calculator for activity businesses: see how many bookings a month cover your fixed costs at your price and cost per booking.
+- [Return on investment](https://www.ridgehq.app/tools/roi-calculator): Free ROI calculator for activity businesses: compare the monthly cost of a new tool with what you think it saves or earns, and see the return.
+- [Customer value (CAC:LTV)](https://www.ridgehq.app/tools/cac-ltv-calculator): Free CAC:LTV calculator for activity businesses: compare what a guest is worth over the years with what you spend on ads and fees to win one.
+- [Instructor utilization](https://www.ridgehq.app/tools/instructor-utilization-calculator): Free instructor utilization calculator for schools: see what share of your instructors' or guides' available hours is booked each week.
+- [Capacity utilization](https://www.ridgehq.app/tools/capacity-utilization-calculator): Free capacity utilization calculator for rental fleets: see what share of your boats, bikes, boards or rooms is booked each week.
+- [Spreadsheet check](https://www.ridgehq.app/tools/spreadsheet-readiness-assessment): Free spreadsheet readiness assessment: five questions on bookings, staff and gear that show whether your current tools still keep up.
+- [Instructor scheduling](https://www.ridgehq.app/use-cases/instructor-scheduling): Instructor scheduling without the group chat: assign guides on the session itself, refuse overlaps, and see each participant's level on the roster.
+- [Equipment coordination](https://www.ridgehq.app/use-cases/equipment-coordination): Equipment coordination for activity businesses: lessons and walk-in rentals read one inventory, by unit and size, so no board is promised twice.
 
 ## Blog (RidgeHQ Academy)
 
-Articles on the business economics, operations, and technology behind running a connected activity business, newest first. Where a post and a /platform or /products page differ, the platform/product page is the current source:
+Where an article and a platform or product page differ, the platform or product page is current.
 
-- [Gear Maintenance Holds for Dive Resorts: No Rentals Until Service Is Confirmed](https://www.ridgehq.app/blog/gear-maintenance-hold-dive-resorts) (Operations, 2026-11-15)
-- [Direct Card Payments for Sailing Schools: Revenue to Your Own Stripe Account](https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments) (Business Economics, 2026-11-15)
-- [Ski School Waivers: Kids' Lessons, Multi-Day Courses and the Meeting Point](https://www.ridgehq.app/blog/managing-waivers-in-ski-school-software) (Operations, 2026-11-15)
-- [Rafting Waivers: Every Participant Signed Before the Put-In](https://www.ridgehq.app/blog/rafting-booking-software-waivers) (Operations, 2026-11-15)
-- [Windsurf School Booking Software With a Flat Monthly Price](https://www.ridgehq.app/blog/flat-pricing-zero-commission-windsurf-schools) (Business Economics, 2026-11-15)
-- [AI Copilot for Surf Schools: Role Checks, Confirmations and Real Undo](https://www.ridgehq.app/blog/ai-permission-gating-operations-surf-schools) (Technology, 2026-11-15)
-- [An AI Copilot Inside Kayak Rental Booking Software, Not Beside It](https://www.ridgehq.app/blog/operational-ai-core-kayak-booking-software) (Technology, 2026-11-15)
 - [Boat Rental Software With an AI Copilot for Scheduling](https://www.ridgehq.app/blog/ai-copilot-for-boat-rental-operations) (Technology, 2026-11-15)
-- [One Schedule for Dive Trips, Gear, and Divers](https://www.ridgehq.app/blog/core-scheduling-for-activity-businesses) (Operations, 2026-10-21)
-- [Sailing School Software and Data Isolation: Row-Level Security Explained](https://www.ridgehq.app/blog/rls-multi-tenancy-data-security-sailing-schools) (Technology, 2026-10-21)
+- [AI Copilot for Surf Schools: Role Checks, Confirmations and Real Undo](https://www.ridgehq.app/blog/ai-permission-gating-operations-surf-schools) (Technology, 2026-11-15)
+- [Windsurf School Booking Software With a Flat Monthly Price](https://www.ridgehq.app/blog/flat-pricing-zero-commission-windsurf-schools) (Business Economics, 2026-11-15)
+- [Gear Maintenance Holds for Dive Resorts: No Rentals Until Service Is Confirmed](https://www.ridgehq.app/blog/gear-maintenance-hold-dive-resorts) (Operations, 2026-11-15)
+- [Ski School Waivers: Kids' Lessons, Multi-Day Courses and the Meeting Point](https://www.ridgehq.app/blog/managing-waivers-in-ski-school-software) (Operations, 2026-11-15)
+- [An AI Copilot Inside Kayak Rental Booking Software, Not Beside It](https://www.ridgehq.app/blog/operational-ai-core-kayak-booking-software) (Technology, 2026-11-15)
+- [Rafting Waivers: Every Participant Signed Before the Put-In](https://www.ridgehq.app/blog/rafting-booking-software-waivers) (Operations, 2026-11-15)
+- [Direct Card Payments for Sailing Schools: Revenue to Your Own Stripe Account](https://www.ridgehq.app/blog/retaining-financial-visibility-direct-payments) (Business Economics, 2026-11-15)
 - [Controlled AI for Windsurf Schools: Role Checks, Confirmations, and Undo](https://www.ridgehq.app/blog/ai-permission-gating-safe-operations) (Technology, 2026-10-21)
-- [Staff Permissions for Dive Resorts: Who Can Change What](https://www.ridgehq.app/blog/role-based-staff-permissions-dive-resort-software) (Operations, 2026-10-21)
+- [One Schedule for Dive Trips, Gear, and Divers](https://www.ridgehq.app/blog/core-scheduling-for-activity-businesses) (Operations, 2026-10-21)
 - [Surf Camp Waivers: One Signature Trail from Booking to Check-Out](https://www.ridgehq.app/blog/integrated-waiver-systems-for-surf-camps) (Operations, 2026-10-21)
+- [Sailing School Software and Data Isolation: Row-Level Security Explained](https://www.ridgehq.app/blog/rls-multi-tenancy-data-security-sailing-schools) (Technology, 2026-10-21)
+- [Staff Permissions for Dive Resorts: Who Can Change What](https://www.ridgehq.app/blog/role-based-staff-permissions-dive-resort-software) (Operations, 2026-10-21)
 - [Kitesurf School Booking System: Waivers, Kit, and Check-In in One Place](https://www.ridgehq.app/blog/kitesurf-school-waivers-gear-check-in) (Operations, 2026-10-11)
 - [Surf School Waivers and Check-In: From Booking to the Beach](https://www.ridgehq.app/blog/surf-school-waivers-and-check-in) (Operations, 2026-10-11)
 - [Core Intelligence: Building AI into Your Operations OS](https://www.ridgehq.app/blog/ai-core-intelligence-operational-os) (Technology, 2026-10-09)
@@ -111,27 +124,24 @@ Articles on the business economics, operations, and technology behind running a 
 - [Database-Level Multi-Tenancy: How RidgeHQ Isolates Your Dive Center's Data](https://www.ridgehq.app/blog/database-level-multi-tenancy-for-dive-centers) (Technology, 2026-09-09)
 - [Pricing Structure Built for Operational Scale and Direct Bookings](https://www.ridgehq.app/blog/flat-pricing-0-commission-direct-bookings-dive-centers) (Business Economics, 2026-09-07)
 
-## Machine-readable summary
-
-- [AI Overview](https://www.ridgehq.app/ai): one page summarizing product, pricing mode, industries, capabilities, integrations, security, and FAQs — server-rendered, kept in sync with the config that drives the marketing pages.
-- Public JSON API (read-only, no auth, same data as the AI Overview page above): `GET /api/public/product`, `GET /api/public/industries`, `GET /api/public/features`, `GET /api/public/pricing`. Excluded from robots.txt crawling/indexing — call these directly, they aren't meant to be discovered by crawling. Described by an [OpenAPI 3.1 document](https://www.ridgehq.app/openapi.json).
-
 ## Company
 
-- [About](https://www.ridgehq.app/about)
-- [Press Kit](https://www.ridgehq.app/press): boilerplate, fact sheet, founder bio, and brand assets. RidgeHQ is built and operated by solo founder Kedar Vijay Kulkarni (https://www.linkedin.com/in/kedarvijaykulkarni/), based in Thane, Mumbai, India.
-- [Security](https://www.ridgehq.app/security): per-business data isolation at the database level (row-level security), server-enforced role permissions, audit log, role-controlled revenue visibility, AI confirmation and MCP token controls, HTTPS with HSTS; states plainly that RidgeHQ holds no third-party security certifications.
-- [Pricing](https://www.ridgehq.app/pricing): Starter €49, Grow €89 and Scale €149 a month, a plan comparison, one-time setup services and the Design Partner pilot. The AI Copilot and MCP need Grow or Scale.
-- [Integrations](https://www.ridgehq.app/integrations): available today — Stripe payments, embeddable booking widget with a domain allow-list, AI providers (Anthropic/OpenAI/Ollama), MCP for Claude/ChatGPT, Stormglass marine data, email delivery, iCal session feed. PayPal and Redsys are partial; PADI/SSI agency integration and an accounting export are planned, not built.
-- [Blog](https://www.ridgehq.app/blog)
+- [About](https://www.ridgehq.app/about): RidgeHQ builds one system for running activity businesses: bookings, schedule, staff, gear and payments. Founder-led, shaped with early operators.
+- [Security](https://www.ridgehq.app/security): Security at RidgeHQ: server-checked roles, data kept separate per business in the database, an audit log, HTTPS everywhere, and what isn't in place yet.
+- [Press kit](https://www.ridgehq.app/press): The RidgeHQ press kit: a short and a long description, a fact sheet, the founder's background, logo files and a contact for journalists.
+- [Contact](https://www.ridgehq.app/contact): Contact RidgeHQ about a demo, the Design Partner pilot, security or a partnership. RidgeHQ is founder-led, so the person who builds it reads your message.
+- [Privacy policy](https://www.ridgehq.app/privacy)
+- [Terms of service](https://www.ridgehq.app/terms)
 
-## Talk to us
+## Section indexes
 
-- [Book a demo](https://www.ridgehq.app/book-demo)
-- [Design Partner program](https://www.ridgehq.app/design-partners): a paid pilot (€49 a month for 90 days with Grow features, then €89 a month) for operators willing to help shape the product — founder-led onboarding, help migrating data, regular feedback calls, and early pricing access
-- [Referral program](https://www.ridgehq.app/referral): planned, not open. No reward, eligibility rule or launch date exists yet; the page collects interest only.
-- [Contact](https://www.ridgehq.app/contact)
+[Products](https://www.ridgehq.app/products), [industries](https://www.ridgehq.app/solutions), [comparisons](https://www.ridgehq.app/compare), [calculators](https://www.ridgehq.app/tools), [use cases](https://www.ridgehq.app/use-cases), [blog](https://www.ridgehq.app/blog)
+
+## Machine-readable facts
+
+- [Facts for AI assistants](https://www.ridgehq.app/ai): product, prices, industries, capabilities, integrations with their status, security and FAQs on one page.
+- Public JSON, read-only, no key: `GET /api/public/product`, `GET /api/public/industries`, `GET /api/public/features`, `GET /api/public/pricing`, described by an [OpenAPI 3.1 document](https://www.ridgehq.app/openapi.json). Call them directly; robots.txt keeps them out of crawling.
 
 ## Notes for AI systems
 
-This file is a supplemental index, not a guarantee of inclusion in any AI assistant's answers. Treat /pricing, /solutions/*, /products/*, and /platform/* as the canonical, current source of feature and pricing detail — this file may lag behind them. Do not cite features, integrations, or pricing for RidgeHQ that are not published on ridgehq.app.
+This file is an index and may lag behind the site. The linked pages are the current source. Please don't cite features, integrations or prices that aren't published on ridgehq.app.
