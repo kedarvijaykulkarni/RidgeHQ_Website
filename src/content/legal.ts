@@ -11,7 +11,7 @@ export interface LegalDoc {
 export const privacyPolicy: LegalDoc = {
   path: "/privacy",
   title: "Privacy Policy",
-  meta: { title: "RidgeHQ Privacy Policy", description: "How RidgeHQ collects, uses and protects data for dive centers, watersports schools, rental operators and their customers." },
+  meta: { title: "RidgeHQ Privacy Policy", description: "How RidgeHQ collects, uses, and protects data for dive centers, watersports schools, rental operators, and their customers." },
   updated: "July 2026",
   note: "This policy is written to reflect how RidgeHQ actually collects and uses data during our design partner and early access phase. It should still be reviewed by qualified legal counsel before general availability.",
   sections: [
@@ -119,7 +119,7 @@ export const privacyPolicy: LegalDoc = {
 export const termsOfService: LegalDoc = {
   path: "/terms",
   title: "Terms of Service",
-  meta: { title: "Terms of Service", description: "The terms that govern use of the RidgeHQ website and live operations platform for dive centers, watersports schools and rental operators." },
+  meta: { title: "Terms of Service", description: "The terms that govern use of the RidgeHQ website and live operations platform for dive centers, watersports schools, and rental operators." },
   updated: "July 2026",
   note: "These terms are written to reflect RidgeHQ's actual subscription plans and business model during our design partner and early access phase. They should still be reviewed by qualified legal counsel before general availability.",
   sections: [

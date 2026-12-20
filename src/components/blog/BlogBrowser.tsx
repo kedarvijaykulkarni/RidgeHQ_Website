@@ -12,7 +12,7 @@ const PILLARS: { key: BlogPillar | "all"; label: string }[] = [
   { key: "Technology", label: "Technology & AI" },
 ];
 
-/** All articles, with a subject filter and a text search. Works on titles, summaries and tags. */
+/** All articles, with a subject filter and a text search. Searches titles, summaries, industries and subjects. */
 export function BlogBrowser({ posts }: { posts: BlogCardData[] }) {
   const [pillar, setPillar] = useState<BlogPillar | "all">("all");
   const [query, setQuery] = useState("");

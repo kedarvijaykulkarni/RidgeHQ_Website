@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
       intro={
         <>
           <Featured />
-          <BlogBrowser posts={blogCards(visibleBlogPosts.filter((p) => p.slug !== FEATURED))} />
+          <BlogBrowser posts={blogCards(visibleBlogPosts)} />
         </>
       }
       visuals={{
