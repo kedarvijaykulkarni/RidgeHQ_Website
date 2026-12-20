@@ -69,6 +69,7 @@ describe("zohoResult", () => {
     expect(page(`<a href="${RETURN}">Back</a>`)).toBe("unconfirmed");
     expect(page(`<script type="application/json">{"location":"${RETURN}"}</script>`)).toBe("unconfirmed");
     expect(page(`<script type="text/javascript">location.href="${RETURN}"</script>`)).toBe("accepted");
+    expect(page(`<script>var returnURL="${RETURN}"; var location_id=1; log(window.location)</script>`)).toBe("unconfirmed");
   });
   it("says unconfirmed for a page it doesn't know, and rejected for an error or a redirect elsewhere", () => {
     expect(page("<p>Something</p>")).toBe("unconfirmed");

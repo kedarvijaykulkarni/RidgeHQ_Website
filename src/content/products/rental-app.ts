@@ -88,7 +88,7 @@ export const rentalApp: PageContent = {
       id: "s3",
       step: "03 — Close",
       title: "Faster counter, cleaner close.",
-      body: "The register closes with reconciled totals. Hire taken at the counter is already in the cash or card line, and refunds on paid orders show as credit notes.",
+      body: "The register closes with reconciled totals. Hire taken at the counter is already in the cash or card line, and cancelled paid orders show as credit notes.",
       bullets: [
         "Register open and close with cash count",
         "Revenue by date and origin",

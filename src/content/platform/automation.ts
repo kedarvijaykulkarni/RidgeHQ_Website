@@ -100,7 +100,7 @@ export const automation: PageContent = {
         },
         {
           title: "No-show risk reminders",
-          body: "Confirmed bookings with a buyer email get a reminder about 24 hours before the start; there is no extra nudge for likely no-shows yet."
+          body: "Confirmed bookings made more than a day ahead, with a buyer email, get a reminder about 24 hours before the start; there is no extra nudge for likely no-shows yet."
         },
         {
           title: "OTA and marketplace sync",

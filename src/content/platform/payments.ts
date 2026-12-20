@@ -41,7 +41,7 @@ export const payments: PageContent = {
     ],
     [
       "Paid orders",
-      "Refunds by credit note"
+      "Credit notes on cancellation"
     ],
     [
       "Accounting export",

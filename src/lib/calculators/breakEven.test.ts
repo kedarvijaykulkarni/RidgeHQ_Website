@@ -34,6 +34,8 @@ describe("calculateBreakEven", () => {
     expect(at(1000, 19.99, 9.99)).toBe(100);
     expect(at(290.29, 50, 39.99)).toBe(29);
     expect(at(962, 20.12, 10.5)).toBe(100);
+    expect(Math.ceil(at(3000, 49.996, 20.004))).toBe(101);
+    expect(at(1000, 20.025, 20.015)).toBe(100_000);
     expect(at(0, 10, 20)).toBe(0);
   });
 });

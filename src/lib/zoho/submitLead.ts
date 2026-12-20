@@ -87,6 +87,8 @@ export function isBot(input: Iterable<[string, unknown]>): boolean {
 /** Zoho's own confirmation page, shown when it doesn't redirect to `returnURL`. */
 const ZOHO_THANKS = /thank you for submitting your response/i;
 
+const REDIRECT = /\blocation(?:\.href)?\s*(?:=|\.(?:replace|assign)\s*\()\s*["'](https?:\/\/[^\s"'<>]+)/g;
+
 /** A script tag that holds data (JSON, a template) and never runs. */
 const DATA_SCRIPT = /^<script\b[^>]*\btype\s*=\s*["']?(?!module\b|(?:text|application)\/(?:java|ecma)script\b)[^"'\s>]/i;
 
@@ -105,7 +107,11 @@ export function zohoResult(res: { status: number; location: string | null; body:
     if (ZOHO_THANKS.test(res.body)) return "accepted";
     const scripts = (res.body.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? []).filter((t) => /\blocation\b/.test(t) && !DATA_SCRIPT.test(t));
     const refresh = (res.body.match(/<meta\b[^>]*>/gi) ?? []).filter((t) => /http-equiv\s*=\s*["']?refresh/i.test(t));
-    const urls = [...scripts, ...refresh].join("\n").replace(/\\\//g, "/").match(/https?:\/\/[^\s"'<>]+/g) ?? [];
+    // Only where the page actually goes: location = "…", location.href = "…" or location.replace("…").
+    const urls = [
+      ...[...scripts.join("\n").replace(/\\\//g, "/").matchAll(REDIRECT)].map((m) => m[1]),
+      ...(refresh.join("\n").match(/https?:\/\/[^\s"'<>]+/g) ?? []),
+    ];
     return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL)) ? "accepted" : "unconfirmed";
   }
   return "rejected";

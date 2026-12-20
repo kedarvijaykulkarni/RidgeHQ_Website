@@ -526,7 +526,7 @@ export const noShows: PageContent = {
   faqs: [
     {
       question: "Does RidgeHQ send reminders before a lesson?",
-      answer: "Yes, by email. Confirmed bookings with a buyer email get a reminder about 24 hours before the lesson. SMS reminders are not available today.",
+      answer: "Yes, by email. Confirmed bookings made more than a day ahead, with a buyer email, get a reminder about 24 hours before the lesson. SMS reminders are not available today.",
     },
     {
       question: "Can we take payment or a deposit at booking?",
