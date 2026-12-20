@@ -8,7 +8,7 @@ import { phone } from "@/lib/config/site";
 import { SOURCE_FIELD, type LeadSource } from "@/lib/zoho/leadSource";
 
 const SEND_FAILED =
-  "We couldn't send your details just now. Please try again in a moment, or email hello@ridgehq.app.";
+  "We couldn't send your details just now. Please try again in a few minutes, or email hello@ridgehq.app.";
 
 // Zoho may have saved the lead, so don't invite a second copy straight away.
 const UNCONFIRMED = `We couldn't confirm that your details reached us. Before sending them again, please email hello@ridgehq.app or call ${phone.display} to check.`;
@@ -116,7 +116,10 @@ export function CustomLeadForm({
         body: new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string, string>),
         signal: abort.signal,
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: string[] };
+      const data = (await res.json().catch((err) => {
+        if (abort.signal.aborted) throw err;
+        return {};
+      })) as { ok?: boolean; error?: string; fields?: string[] };
       if (res.ok && data.ok) {
         // Leave the latch closed: the visitor is on their way to /thank-you.
         if (mounted.current) router.push("/thank-you");
@@ -126,7 +129,7 @@ export function CustomLeadForm({
         data.fields?.length
           ? `Please check: ${data.fields.map((f) => FIELD_LABELS[f] ?? f).join(", ")}.`
           : // A gateway error without our own JSON says nothing about the lead.
-            (ERROR_TEXT[data.error ?? (res.status >= 500 ? "unconfirmed" : "")] ?? SEND_FAILED),
+            (ERROR_TEXT[data.error ?? (res.ok || res.status >= 500 ? "unconfirmed" : "")] ?? SEND_FAILED),
       );
     } catch {
       setErrorText(abort.signal.aborted ? UNCONFIRMED : SEND_FAILED);

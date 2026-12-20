@@ -22,7 +22,7 @@ export const staff: PageContent = {
   facts: [
     ["Roles", "7 built in"],
     ["Overlap checks", "Instructors and pilots"],
-    ["Fee rules", "Per session, hour or commission"],
+    ["Fee rules", "Per session or per hour"],
     ["Statements", "By date range, as CSV"],
   ],
   sections: [
@@ -43,7 +43,7 @@ export const staff: PageContent = {
       step: "02 — Fees",
       title: "Payday without recounting the month.",
       body: "Fee groups hold each person's rates with start and end dates, plus optional bonuses. Fees are calculated from the sessions people were assigned to, and a missing rate is flagged instead of paid as zero.",
-      bullets: ["Per session, per hour or commission, per activity", "Bonus per hour or per session", "Statements by date range with paid status"],
+      bullets: ["Per session or per hour, per activity", "Bonus per hour or per session", "Statements by date range with paid status"],
       links: [{ label: "Analytics & reports", href: "/platform/analytics" }],
       photo: { src: "PLATFORM-SCHEDULING-P2.webp", alt: "An instructor holds a 9 m kite for a student's launch on the beach." },
     },

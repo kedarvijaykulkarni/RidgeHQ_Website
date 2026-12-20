@@ -49,7 +49,7 @@ export function dailyCloseTotals(d: DailyCloseFixture): DailyCloseTotals {
 
 /** Counted minus expected, rounded to cents; null unless `counted` is an amount of 0 or more in whole cents. */
 export function cashVariance(counted: string, expected: number): number | null {
-  return /^\d+(\.\d{1,2})?$/.test(counted.trim()) ? round2(Number(counted) - expected) : null;
+  return /^(\d+(\.\d{1,2})?|\.\d{1,2})$/.test(counted.trim()) ? round2(Number(counted) - expected) : null;
 }
 
 export function formatMoney(n: number, currency: string): string {

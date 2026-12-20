@@ -193,7 +193,7 @@ export function ConditionsBoard({
             <AppBadge tone="success" className="mr-1.5">
               Resolved
             </AppBadge>
-            {session.title} moved to {move!.to}. Nothing runs at {session.hour} here any more.
+            {session.title} moved to {move!.to}. It is no longer planned for {session.hour} here.
           </p>
         ) : !limited ? null : outside(value) ? (
           <p className="mt-3 rounded-lg border border-st-warning/40 bg-st-warning/5 px-3 py-2.5 text-[13px]">

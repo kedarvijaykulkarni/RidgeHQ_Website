@@ -257,7 +257,7 @@ export const skiSchools: PageContent = {
           href: "/tools/roi-calculator"
         },
         {
-          label: "CAC:LTV calculator",
+          label: "LTV:CAC calculator",
           href: "/tools/cac-ltv-calculator"
         }
       ]

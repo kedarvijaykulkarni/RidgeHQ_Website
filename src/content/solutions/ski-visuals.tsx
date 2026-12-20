@@ -247,7 +247,7 @@ export const skiVisuals: Record<string, Visuals> = {
         steps={[
           morning("07:30", "Board check", "Three groups are assigned. The Martin private, booked online at 22:14, has no instructor.", 6, 5, 2),
           morning("08:00", "First walk-ins", "A family registers with the QR code while queuing; the desk sells them a place in Adult Ski Group · Level 1.", 6, 6, 2),
-          morning("08:45", "Desk rush", "Kids Group · Level 2 sells its last two places. The website shows it full at the same moment.", 8, 6, 4),
+          morning("08:45", "Desk rush", "Kids Group · Level 2 sold one place at 08:40 and sells its last one now. The website shows it full at the same moment.", 8, 6, 4),
           morning("09:00", "Rosters out", "Instructors open their rosters on their phones. Two waivers in Kids Group · Level 2 still need a signature.", 8, 6, 4),
           morning("09:30", "Groups leave", "Three groups leave with their instructor. The private still needs one: find out who, on the assignment board below.", 8, 6, 4),
         ]}
@@ -521,9 +521,9 @@ export const skiVisuals: Record<string, Visuals> = {
     mcp: (
       <McpTranscript
         lines={[
-          { who: "You", text: "How many on tomorrow's Kids Group · Level 2, and who still has to sign a waiver?" },
+          { who: "You", text: "How many on tomorrow's Kids Group · Level 2, and is there space?" },
           { who: "Tool", text: 'list_sessions(date="2026-12-20")' },
-          { who: "Assistant", text: "All 8 places booked for day 2 of the course. 2 waivers not signed yet: Luca B. and Chloé R." },
+          { who: "Assistant", text: "All 8 places are booked for day 2 of the course. The session roster in RidgeHQ shows who still has to sign." },
         ]}
         note="Token “Ops-Claude” · Staff role · revocable"
       />

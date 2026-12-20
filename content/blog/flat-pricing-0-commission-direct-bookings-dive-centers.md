@@ -41,7 +41,7 @@ This commitment to flat pricing ensures that investment in operational maturity�
 
 The true power of RidgeHQ lies in combining predictable cost structures with robust, tested business logic. Our platform provides core scheduling (Event Planner), booking management, staff roles, and POS integration—all built on a foundation of real-world operational requirements.
 
-Features like order immutability, which records changes using credit notes rather than overwriting data, ensure a verifiable audit trail essential for accountability and accounting. Furthermore, the enforcement of Role-Based Staff Permissions (RBPS) and database-level multi-tenancy provide the necessary security and control for any size operation, ensuring data separation and job-specific access.
+Features like order immutability, which records cancellations and price changes as credit notes rather than overwriting data, ensure a verifiable audit trail essential for accountability and accounting. Furthermore, the enforcement of Role-Based Staff Permissions (RBPS) and database-level multi-tenancy provide the necessary security and control for any size operation, ensuring data separation and job-specific access.
 
 This level of detail is critical. It confirms that the platform is not merely a booking widget, but a deep, functional operations management system. The system supports genuine workflows—from scheduling specialized courses to managing complex gear rentals and accommodations—all under a single, transparent fee structure.
 

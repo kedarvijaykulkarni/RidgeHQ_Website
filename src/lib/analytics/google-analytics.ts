@@ -29,8 +29,8 @@ export function safeUrl(url: string): string {
   try {
     const u = new URL(url);
     for (const key of [...u.searchParams.keys()]) {
-      const value = u.searchParams.get(key) ?? "";
-      if (!CAMPAIGN.test(key) || value.includes("@")) u.searchParams.delete(key);
+      // A key can be repeated, and an address can be encoded twice.
+      if (!CAMPAIGN.test(key) || u.searchParams.getAll(key).some((v) => /@|%40/.test(v))) u.searchParams.delete(key);
     }
     return u.origin + u.pathname + u.search;
   } catch {

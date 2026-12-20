@@ -93,7 +93,7 @@ export const comparisons: Comparison[] = [
         dimension: "OTA / marketplace distribution",
         gap: true,
         category: "Often broad, established third-party marketplace integrations out of the box.",
-        ridgehq: "Fewer built-in connectors today, a real gap for operators relying heavily on marketplace channels.",
+        ridgehq: "No live OTA connectors yet. Staff enter those bookings by hand, a real gap for operators relying heavily on marketplace channels.",
       },
       {
         dimension: "Payment processing",

@@ -13,7 +13,7 @@ draft: false
 video:
   youtubeId: "IkJOQsf1CTc"
   title: "Direct card payments: keep revenue flowing straight to your account."
-  description: "In RidgeHQ, card payments are direct charges on the sailing school's own Stripe account. It needs an active Stripe Connect account, and Stripe's own processing fees apply."
+  description: "How card payments can go to the sailing school's own account instead of through a booking platform. Ask us whether online checkout is available in your country."
   uploadDate: "2026-11-14T05:21:09-08:00"
   durationSeconds: 60
 ---
@@ -30,7 +30,7 @@ Financial visibility starts with a simple question: whose account did this payme
 
 In RidgeHQ, online card payments go through the school's own account with a payment provider. The payment is made to the school, not collected by RidgeHQ and passed on.
 
-Which provider is live depends on the country, and not every country has one yet. [Ask us](/contact) which one works for yours before you plan around online payment. The provider's own processing fees apply. Where online payment isn't available, the desk can still record cash and card payments against the same orders.
+Online checkout is still being rolled out, so [ask us](/contact) whether it is available for your country before you plan around it. The provider's own processing fees apply. Where it isn't, the desk can record cash and card payments against the same orders.
 
 Because payments are recorded against the order they settle, a payment with the provider and a booking in RidgeHQ refer to the same order rather than living in two unconnected systems.
 
@@ -44,16 +44,16 @@ Bookings that come through a partner, such as a hotel or agent, follow that part
 
 Visibility is not only about where the money goes, but about whether the record of it holds up later.
 
-- **Paid orders are not edited in place.** A change to a paid order is recorded as a credit note, so the original payment and the adjustment both remain on record. See [order immutability and credit notes](/blog/order-immutability-credit-note-on-change).
+- **Paid orders are not edited in place.** A cancellation or a price change on a paid order is recorded as a credit note, so the original payment and the adjustment both remain on record. See [order immutability and credit notes](/blog/order-immutability-credit-note-on-change).
 - **Changes are logged.** The audit log records who made a change.
 - **Revenue visibility is controlled by role.** Revenue reporting is limited to the roles that need it, so instructors can work with bookings without seeing the school's takings.
 
 ## Key takeaways
 
 - Online card payments go to the school's own account with a payment provider.
-- The provider depends on your country, so ask which one is live. Its processing fees apply.
+- Online checkout is still being rolled out, so ask whether it is available for your country. The provider's processing fees apply.
 - 0% platform commission on direct bookings on every plan; partner orders follow the partner's commission rule.
-- Paid orders change by credit note, and revenue visibility is controlled by role.
+- Paid orders are corrected by credit note, and revenue visibility is controlled by role.
 
 ## Learn more
 

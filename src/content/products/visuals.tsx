@@ -198,16 +198,15 @@ export const productVisuals: Record<string, Visuals> = {
       <ListBoard
         id="checkin"
         title="Check-in · Raft 2"
-        meta="ORD-2026-0071"
+        meta="ORD-2026-0071 · guests who signed before today"
         columns={["Guest", "Form", "Check-in"]}
         rows={[
           { id: "priya", cells: ["Priya N.", good("Valid"), "Not yet"] },
           { id: "rohan", cells: ["Rohan N.", good("Valid"), "Not yet"] },
-          { id: "arjun", cells: ["Arjun M.", warn("Not signed"), "Not yet"] },
         ]}
         actions={[
           { label: "Priya checks in", patch: { priya: ["Priya N.", good("Valid"), good("Checked in")] }, result: "Priya N. is checked in from her own phone." },
-          { label: "Rohan checks in", patch: { rohan: ["Rohan N.", good("Valid"), good("Checked in")] }, result: "Rohan N. is checked in. 2 of 3 on this order; Arjun still has to sign." },
+          { label: "Rohan checks in", patch: { rohan: ["Rohan N.", good("Valid"), good("Checked in")] }, result: "Rohan N. is checked in. Both guests on this list are checked in." },
         ]}
       />
     ),

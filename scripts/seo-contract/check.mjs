@@ -49,7 +49,8 @@ if (args.manifest) {
   manifestText = fs.readFileSync(args.manifest, 'utf8');
 }
 else {
-  const baseRef = `origin/${process.env.GITHUB_BASE_REF || 'develop'}`;
+  // The same branch ci.yml picks: a pull request's base, or the branch that was pushed.
+  const baseRef = `origin/${process.env.GITHUB_BASE_REF || process.env.GITHUB_REF_NAME || 'develop'}`;
   const ref = args['manifest-ref'] || baseRef;
   // origin/develop is allowed as well: main has no contract before its first release.
   if ((process.env.CI || process.env.GITHUB_ACTIONS) && ref !== baseRef && ref !== 'origin/develop') {

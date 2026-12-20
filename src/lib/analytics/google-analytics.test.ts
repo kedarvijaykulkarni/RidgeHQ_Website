@@ -7,6 +7,7 @@ describe("safeUrl", () => {
   });
   it("drops a campaign value that holds an email address, and sign-in details", () => {
     expect(safeUrl("https://user:pw@example.com/a?utm_content=a@b.co")).toBe("https://example.com/a");
+    expect(safeUrl("https://example.com/a?utm_content=ok&utm_content=a@b.co")).toBe("https://example.com/a");
   });
   it("returns nothing for something that isn't a URL", () => expect(safeUrl("")).toBe(""));
 });

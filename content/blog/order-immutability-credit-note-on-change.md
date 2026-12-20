@@ -1,17 +1,17 @@
 ---
 title: "Order Immutability and Credit Notes: Keeping Dive Center Records Accurate"
 seoTitle: "Order Immutability and Credit Notes"
-description: "Why RidgeHQ never rewrites a paid order: changes are recorded as credit notes, so dive center bookings, payments, and revenue reports always reconcile."
+description: "Why RidgeHQ never rewrites a paid order: refunds and price changes become credit notes, so bookings, payments and revenue reports always reconcile."
 slug: "order-immutability-credit-note-on-change"
 canonical_url: "https://www.ridgehq.app/blog/order-immutability-credit-note-on-change"
 tags: ["dive center operations", "data integrity", "booking management", "financial record keeping", "credit notes", "SaaS"]
 date: "2026-09-18"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Technology"
 draft: false
 ---
 
-_Bookings change all the time. Your financial records shouldn't silently change with them. RidgeHQ treats a paid order as immutable and records every change as a [credit note](/platform/payments), so the history of each [booking](/platform/bookings-pos) stays verifiable._
+_Bookings change all the time. Your financial records shouldn't silently change with them. RidgeHQ treats a paid order as immutable and records cancellations and price changes as a [credit note](/platform/payments), so the history of each [booking](/platform/bookings-pos) stays verifiable._
 
 ## The Problem with Overwriting Records
 
@@ -21,7 +21,7 @@ In a spreadsheet or a basic booking tool, the easy way to handle a change is to 
 
 ## How Credit-Note-on-Change Works
 
-RidgeHQ takes the approach accountants already expect: a settled order is never rewritten. When a paid order changes, the platform records a credit note against it instead of silently editing the amounts. Moving a guest to another session at the same price changes no money, so it goes into the audit log without a credit note. The original order stays exactly as it was issued, and the credit note shows the adjustment.
+RidgeHQ takes the approach accountants already expect: a settled order is never rewritten. When a paid order is cancelled or its price changes, the platform records a credit note against it instead of silently editing the amounts. Moving a guest to another session at the same price changes no money, so it goes into the audit log without a credit note. The original order stays exactly as it was issued, and the credit note shows the adjustment.
 
 The result is an append-only history for each booking. Anyone reviewing the order later can see what was originally sold and every adjustment made since, rather than only the latest state.
 
@@ -51,11 +51,11 @@ Starting on a platform where paid orders are immutable from day one means you do
 
 ## Key takeaways
 
-- RidgeHQ never rewrites a paid order; changes are recorded as credit notes against the original.
+- RidgeHQ never rewrites a paid order; cancellations and price changes are recorded as credit notes against the original.
 - Each booking keeps an append-only history of what was sold and every adjustment since.
 - Cancellations, refunds, and access to payments and credit notes are restricted by role and enforced on the server.
 - AI money-moving actions are audited and confirmed but not auto-reversible, matching the immutable order model.
 
 ---
 
-_Book a demo to see how a reschedule, a cancellation, and the resulting credit note look in your own booking flow._
+_Book a demo to see how a cancellation and the resulting credit note look in your own booking flow._

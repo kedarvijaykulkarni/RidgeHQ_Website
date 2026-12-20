@@ -36,4 +36,6 @@ test('API prices must match the pricing page', () => {
   assert.equal(priceProblems(api, page(99)).length, 1);
   assert.equal(priceProblems({}, page(89)).length, 1);
   assert.equal(priceProblems(api, []).length, 1);
+  const twice = { pricing: { currency: 'EUR', plans: [...api.pricing.plans, ...api.pricing.plans] } };
+  assert.deepEqual(priceProblems(twice, page(89)), ['a plan is listed twice in the API']);
 });

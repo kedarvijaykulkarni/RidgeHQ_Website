@@ -38,7 +38,9 @@ export function formatEstimate(n: number | null, prefix = "", suffix = ""): stri
   return `${prefix}${Math.round(n).toLocaleString("en-US")}${suffix}`;
 }
 
-const overbooked = (formula: string, n: number | null) => (formula === "utilisation" || formula === "fleetUse") && n !== null && n > 100;
+// Compared before rounding: 100.3% shows as 100% but is still too many.
+const overbooked = (formula: string, v: Values) =>
+  formula === "utilisation" ? v.taught > v.staff * v.hours : formula === "fleetUse" ? v.rented > v.units * v.hours : false;
 
 export interface EstimateResult {
   formula: keyof typeof FORMULAS;
@@ -113,7 +115,7 @@ export function EstimateCard({
             <dd className="num mt-1 text-[30px] leading-tight font-bold">
               {formatEstimate(FORMULAS[r.formula](values), r.prefix, r.suffix)}
             </dd>
-            {overbooked(r.formula, FORMULAS[r.formula](values)) ? <dd className="text-[13px] font-medium">More booked than available. Check the numbers.</dd> : null}
+            {overbooked(r.formula, values) ? <dd className="text-[13px] font-medium">More booked than available. Check the numbers.</dd> : null}
           </div>
         ))}
       </dl>

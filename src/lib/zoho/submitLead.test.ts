@@ -67,6 +67,8 @@ describe("zohoResult", () => {
   it("does not count a return URL that is only printed in the page", () => {
     expect(page(`<p>Error</p><input type="hidden" name="returnURL" value="${RETURN}">`)).toBe("unconfirmed");
     expect(page(`<a href="${RETURN}">Back</a>`)).toBe("unconfirmed");
+    expect(page(`<script type="application/json">{"location":"${RETURN}"}</script>`)).toBe("unconfirmed");
+    expect(page(`<script type="text/javascript">location.href="${RETURN}"</script>`)).toBe("accepted");
   });
   it("says unconfirmed for a page it doesn't know, and rejected for an error or a redirect elsewhere", () => {
     expect(page("<p>Something</p>")).toBe("unconfirmed");

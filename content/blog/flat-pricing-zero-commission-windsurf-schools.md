@@ -22,13 +22,13 @@ RidgeHQ is sold as a flat monthly subscription with no per-booking platform fee.
 
 ## What the Subscription Covers on a Windsurf Floor
 
-The subscription covers the operating system for the school, not a booking page bolted onto spreadsheets. Lessons, courses and rentals sit in one schedule (the Event Planner), with instructor assignments and wind, tide and weather suitability for the spot. Boards, rigs and wetsuits are tracked as rental gear, and a unit on a maintenance hold drops out of availability until it is back. The booking widget, the front-desk POS and partner bookings share one order model, and paid orders are never edited in place: a change is recorded as a credit note.
+The subscription covers the operating system for the school, not a booking page bolted onto spreadsheets. Lessons, courses and rentals sit in one schedule (the Event Planner), with instructor assignments and wind, tide and weather suitability for the spot. Boards, rigs and wetsuits are tracked as rental gear, and a unit on a maintenance hold drops out of availability until it is back. The booking widget, the front-desk POS and partner bookings share one order model, and paid orders are never edited in place: a cancellation or a change to the price is recorded as a credit note.
 
 Staff work inside seven fixed, server-enforced roles, and the AI Copilot helps with reading and scheduling within those roles.
 
 ## Keeping the Customer Relationship
 
-Predictable cost is half of it. The other half is who owns the customer. When a student books through your own site using the RidgeHQ booking widget, the booking, the customer record and the payment are yours. Online card payments go to your school's own account with a payment provider, and RidgeHQ takes 0% platform commission on those direct bookings on every plan. The provider's processing fees still apply, and which provider is live depends on your country, so ask us first.
+Predictable cost is half of it. The other half is who owns the customer. When a student books through your own site using the RidgeHQ booking widget, the booking, the customer record and the payment are yours. Online card payments go to your school's own account with a payment provider, and RidgeHQ takes 0% platform commission on those direct bookings on every plan. The provider's processing fees still apply, and online checkout is still being rolled out, so ask us whether it is available for your country.
 
 That customer record carries the student's bookings, waivers and history, so a returning student is someone you already know. A manage-booking link lets customers cancel or reschedule under your school's policy; refunds are not automatic and stay your decision.
 

@@ -26,7 +26,7 @@ export const missingTypes = (path, types) => requiredTypes(path).filter((t) => !
 
 /** Fields each public API answer must keep. `list[]` means a non-empty list whose items all have what follows. */
 export const API_FIELDS = {
-  '/api/public/product': ['lastUpdated', 'product.name', 'product.description', 'product.url', 'security.url', 'company.founder', 'routes.bookDemo', 'routes.pricing'],
+  '/api/public/product': ['lastUpdated', 'product.name', 'product.description', 'product.url', 'security.summary', 'security.url', 'idealCustomerProfile', 'poorFitCustomerProfile', 'company.founder', 'routes.bookDemo', 'routes.pricing'],
   '/api/public/features': ['lastUpdated', 'platformCapabilities[].title', 'platformCapabilities[].url', 'products[].title', 'products[].status', 'integrations[].name', 'integrations[].state'],
   '/api/public/industries': ['lastUpdated', 'industries[].name', 'industries[].slug', 'industries[].url'],
   '/api/public/pricing': ['lastUpdated', 'pricing.mode', 'pricing.currency', 'pricing.url', 'pricing.plans[].name', 'pricing.plans[].monthlyPrice'],
@@ -49,6 +49,8 @@ export function priceProblems(api, jsonld) {
   const offers = (jsonld ?? []).flatMap((n) => n['@graph'] ?? [n]).flatMap((n) => n.offers ?? []).filter((o) => o?.price !== undefined);
   const shown = new Map(offers.map((o) => [String(o.name).replace(/^RidgeHQ /, ''), `${Number(o.price)} ${o.priceCurrency}`]));
   const plans = api?.pricing?.plans ?? [];
+  const names = new Set(plans.map((p) => p.name));
+  if (names.size !== plans.length) return ['a plan is listed twice in the API'];
   if (!shown.size || shown.size !== plans.length) return [`${plans.length} plans in the API, ${shown.size} on the page`];
   return plans.filter((p) => shown.get(p.name) !== `${p.monthlyPrice} ${api.pricing.currency}`).map((p) => `${p.name}: API ${p.monthlyPrice}, page ${shown.get(p.name)}`);
 }

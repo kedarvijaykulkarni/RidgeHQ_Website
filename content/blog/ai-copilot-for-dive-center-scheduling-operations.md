@@ -6,7 +6,7 @@ slug: "ai-copilot-for-dive-center-scheduling-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-copilot-for-dive-center-scheduling-operations"
 tags: ["dive center operations", "scheduling software", "ai copilot", "dive logistics", "operational management"]
 date: "2026-09-13"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 pillar: "Technology"
 draft: false
 video:
@@ -60,7 +60,7 @@ An assistant that can change your schedule needs firm limits. RidgeHQ builds thr
 2. **Risk-tiered confirmation.** Medium- and high-risk actions require an explicit confirm round-trip. The copilot proposes; a person approves.
 3. **Undo where it is honest.** For actions that are reversible by nature—rescheduling a session, assigning or unassigning a participant, moving a rental or accommodation block—the system takes a snapshot before executing and can genuinely revert it.
 
-Money-moving actions are treated differently on purpose. A captured card payment or a confirmed order can't be silently undone from a snapshot, so those actions are audited and always confirmed, but not auto-reversible. That matches how orders work everywhere in RidgeHQ: a paid order is never edited in place, and changes are recorded as credit notes.
+Money-moving actions are treated differently on purpose. A captured card payment or a confirmed order can't be silently undone from a snapshot, so those actions are audited and always confirmed, but not auto-reversible. That matches how orders work everywhere in RidgeHQ: a paid order is never edited in place, and cancellations and price changes are recorded as credit notes.
 
 ## Accountability: Every AI Action Is on the Record
 

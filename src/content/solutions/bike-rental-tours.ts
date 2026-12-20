@@ -120,7 +120,7 @@ export const bikeRentalTours: PageContent = {
       bullets: [
         "Overlap checks on ride leader assignments",
         "Trips with a support driver and destination",
-        "Changes to a paid booking create a credit note"
+        "A cancelled paid booking creates a credit note"
       ],
       photo: {
         src: "BIKE-P3.webp",

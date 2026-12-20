@@ -144,7 +144,7 @@ export const automate: PageContent = {
       body: "Connect Claude or ChatGPT to your account over MCP. The token carries a staff role and follows the same confirm rules as the built-in Copilot, and you can revoke it at any time. It can't create or cancel a booking or refund money.",
       bullets: [
         "Revocable token with a staff role",
-        "The Copilot's scheduling and lookup tools, without the money ones",
+        "Lookups and scheduling, within the role's permissions",
         "Grow and Scale plans"
       ],
       links: [

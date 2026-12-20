@@ -58,7 +58,8 @@ export function checkLead(input: Iterable<[string, unknown]>): LeadCheck {
   const fields: LeadInput = {};
   const invalid: string[] = [];
   for (const [name, rule] of Object.entries(LEAD_FIELDS)) {
-    const value = (raw.get(name) ?? "").trim();
+    // A plain form post sends line breaks as CRLF, which would count twice.
+    const value = (raw.get(name) ?? "").replace(/\r\n?/g, "\n").trim();
     const missing = value === "" || value === "-None-";
     if (rule.required && missing) invalid.push(name);
     else if (value.length > rule.max) invalid.push(name);
@@ -86,6 +87,9 @@ export function isBot(input: Iterable<[string, unknown]>): boolean {
 /** Zoho's own confirmation page, shown when it doesn't redirect to `returnURL`. */
 const ZOHO_THANKS = /thank you for submitting your response/i;
 
+/** A script tag that holds data (JSON, a template) and never runs. */
+const DATA_SCRIPT = /^<script\b[^>]*\btype\s*=\s*["']?(?!module\b|(?:text|application)\/(?:java|ecma)script\b)[^"'\s>]/i;
+
 /**
  * What Zoho did with the lead. Accepted: it sends the visitor on to
  * `returnUrl` (HTTP redirect, or a page that redirects in script/meta), or it
@@ -99,7 +103,7 @@ export function zohoResult(res: { status: number; location: string | null; body:
   if (res.status >= 300 && res.status < 400) return sameTarget(res.location, returnUrl, ZOHO_WEB_TO_LEAD_URL) ? "accepted" : "rejected";
   if (res.status >= 200 && res.status < 300) {
     if (ZOHO_THANKS.test(res.body)) return "accepted";
-    const scripts = (res.body.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? []).filter((t) => /\blocation\b/.test(t));
+    const scripts = (res.body.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi) ?? []).filter((t) => /\blocation\b/.test(t) && !DATA_SCRIPT.test(t));
     const refresh = (res.body.match(/<meta\b[^>]*>/gi) ?? []).filter((t) => /http-equiv\s*=\s*["']?refresh/i.test(t));
     const urls = [...scripts, ...refresh].join("\n").replace(/\\\//g, "/").match(/https?:\/\/[^\s"'<>]+/g) ?? [];
     return urls.some((u) => sameTarget(u.replace(/&amp;/g, "&"), returnUrl, ZOHO_WEB_TO_LEAD_URL)) ? "accepted" : "unconfirmed";

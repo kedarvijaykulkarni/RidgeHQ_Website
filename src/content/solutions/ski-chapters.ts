@@ -116,7 +116,7 @@ export const playbook: PageContent = {
       step: "Run the numbers",
       title: "What an empty place costs over a season.",
       body: "A pupil who doesn't turn up still blocks a place you could have sold at the desk. Put in your own numbers. The formula is shown, nothing is hidden.",
-      bullets: ["Deposits or full payment at booking", "Waivers signed before the lesson, per pupil", "Changes recorded as credit notes"],
+      bullets: ["Deposits or full payment at booking", "Waivers signed before the lesson, per pupil", "Cancellations and price changes as credit notes"],
       links: [
         { label: "Chapter 3: no-shows", href: `${BASE}/no-shows` },
         { label: "No-show cost calculator", href: "/tools/no-show-cost-calculator" },
@@ -526,7 +526,7 @@ export const noShows: PageContent = {
   faqs: [
     {
       question: "Does RidgeHQ send reminders before a lesson?",
-      answer: "Yes, by email. A lesson booked more than a day ahead gets a reminder about 24 hours before it starts. SMS reminders are not available today.",
+      answer: "Yes, by email. Confirmed bookings with a buyer email get a reminder about 24 hours before the lesson. SMS reminders are not available today.",
     },
     {
       question: "Can we take payment or a deposit at booking?",

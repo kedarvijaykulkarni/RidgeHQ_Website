@@ -1,7 +1,7 @@
 ---
 title: "One Schedule for Dive Trips, Gear, and Divers"
 seoTitle: "Dive Center Scheduling for Trips, Gear, Divers"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-20"
 description: "What dive center software has to connect: trips with pilot and dive site, boat manifests from confirmed divers, gear by unit and size, certs and waivers."
 slug: "core-scheduling-for-activity-businesses"
 canonical_url: "https://www.ridgehq.app/blog/core-scheduling-for-activity-businesses"
@@ -28,7 +28,7 @@ Rental gear is tracked by unit and size, and a maintenance record removes a unit
 
 ## Orders, Payments and Records
 
-Online bookings and the front-desk POS share one order model, with deposits, promo codes and 0% platform commission on direct bookings. Paid orders are never edited in place: a change is recorded as a credit note. Partner and agent bookings are recorded with their commission for settlement.
+Online bookings and the front-desk POS share one order model, with deposits, promo codes and 0% platform commission on direct bookings. Paid orders are never edited in place: a cancellation or a change to the price is recorded as a credit note. Partner and agent bookings are recorded with their commission for settlement.
 
 ## Divers and Compliance
 
@@ -42,7 +42,7 @@ The AI Copilot answers questions about today's sessions, trips, waivers and gear
 
 - Trips, pilots, dive sites, manifests, gear and rooms run from one schedule.
 - Manifests come from confirmed divers, with certification level and kit sizes.
-- Bookings and POS share one order model, and paid orders change by credit note.
+- Bookings and POS share one order model, and paid orders are corrected by credit note.
 - Waivers, certifications and roles are part of the same system.
 
 ## Learn more

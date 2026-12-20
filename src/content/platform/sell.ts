@@ -108,7 +108,7 @@ export const sell: PageContent = {
       id: "a-counter-that-closes",
       step: "02 — Front desk",
       title: "A counter that closes the day for you.",
-      body: "Lessons, hire and retail go on one ticket. Every order keeps its origin, so the daily close shows what came from the website, the counter and partners, and a change to a paid order issues a credit note.",
+      body: "Lessons, hire and retail go on one ticket. Every order keeps its origin, so the daily close shows what came from the website, the counter and partners, and a cancellation or price change on a paid order issues a credit note.",
       bullets: [
         "Register open and close with cash reconciliation",
         "Revenue by origin: direct, walk-in, partner",

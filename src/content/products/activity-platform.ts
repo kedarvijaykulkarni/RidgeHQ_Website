@@ -76,7 +76,7 @@ export const activityPlatform: PageContent = {
       bullets: [
         "Dives, hire and retail on one ticket",
         "Agent bookings recorded with their commission",
-        "Paid orders change by credit note, never rewritten"
+        "Paid orders corrected by credit note, never rewritten"
       ],
       links: [
         {

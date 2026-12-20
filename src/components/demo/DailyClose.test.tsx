@@ -37,6 +37,7 @@ describe("daily close model", () => {
 
   it("computes the variance in cents and refuses a blank, negative or malformed amount", () => {
     expect(cashVariance("137", 157)).toBe(-20);
+    expect(cashVariance(".50", 0)).toBe(0.5);
     expect(cashVariance("157.10", 157)).toBe(0.1);
     for (const bad of ["", "-5", "1e2", "157.005"]) expect(cashVariance(bad, 157)).toBeNull();
     expect(formatMoney(-20, "EUR")).toBe("−€20.00");
