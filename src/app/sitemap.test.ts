@@ -8,6 +8,7 @@ import { verticals } from "@/lib/config/verticals";
 import { products } from "@/lib/config/products";
 import { platformPages } from "@/content/platform";
 import { visibleBlogPosts } from "@/lib/config/blog";
+import { toolPages } from "@/content/tools";
 import { useCases } from "@/lib/config/use-cases";
 import { comparisons } from "@/lib/config/comparisons";
 import { siteUrl } from "@/lib/config/site";
@@ -139,6 +140,7 @@ describe("sitemap", () => {
       ...platformPages.map((p) => p.path),
       ...visibleBlogPosts.map((p) => `/blog/${p.slug}`),
       ...useCases.map((u) => `/use-cases/${u.slug}`),
+      ...toolPages.map((p) => p.path),
       ...comparisons.map((c) => `/compare/${c.slug}`),
       ...caseStudies.map((cs) => `/case-studies/${cs.slug}`),
     ];

@@ -1,7 +1,7 @@
 ---
 title: "AI Copilot for Dive Center Scheduling and Operations"
 seoTitle: "AI Copilot for Dive Center Scheduling"
-description: "How RidgeHQ's AI copilot handles dive center scheduling and daily reads inside the operational core, with role gating, confirm steps, and a full audit trail."
+description: "How RidgeHQ's AI copilot handles dive center scheduling and daily reads inside the operational core, with role gating, confirm steps and an audit trail."
 slug: "ai-copilot-for-dive-center-scheduling-operations"
 canonical_url: "https://www.ridgehq.app/blog/ai-copilot-for-dive-center-scheduling-operations"
 tags: ["dive center operations", "scheduling software", "ai copilot", "dive logistics", "operational management"]
