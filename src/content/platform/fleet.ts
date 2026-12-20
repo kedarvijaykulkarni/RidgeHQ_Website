@@ -63,6 +63,7 @@ export const fleet: PageContent = {
     },
     {
       id: "types",
+      photo: { src: "PLATFORM-FLEET-P1.webp", alt: "A captain and an inspector check the longtail's engine at the pier." },
       step: "02 — What goes in the register",
       title: "Anything with a hull, an engine or wheels.",
       body: "Add an asset with a name, a type and a subtype like \"RIB\" or \"Minibus\", the passengers it carries, its registration number and the three dates that matter: licence expiry, insurance expiry and next inspection.",
@@ -87,6 +88,7 @@ export const fleet: PageContent = {
     },
     {
       id: "boats-transfers-rental-bikes",
+      photo: { src: "PLATFORM-FLEET-P2.webp", alt: "A staff member closes the tailgate of the transfer pickup loaded with gear." },
       title: "Boats, transfers, rental bikes",
       body: "The same register for a dive boat, a sailing school's keelboats or the van that takes rafters upriver.",
       links: [

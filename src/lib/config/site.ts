@@ -13,3 +13,6 @@
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.ridgehq.app'
 ).replace(/\/$/, '');
+
+/** RidgeHQ's phone line. An AI assistant answers: say so wherever the number is shown. */
+export const phone = { display: '+1 (786) 463-0863', href: 'tel:+17864630863', e164: '+17864630863' };

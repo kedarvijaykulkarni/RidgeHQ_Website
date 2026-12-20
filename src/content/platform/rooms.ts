@@ -34,6 +34,7 @@ export const rooms: PageContent = {
   sections: [
     {
       id: "types",
+      photo: { src: "PLATFORM-ROOMS-P1.webp", alt: "A housekeeper carries fresh towels into one of the numbered garden bungalows." },
       step: "01 — Room types & units",
       title: "Sell \"a garden bungalow\". Assign Garden 2.",
       body: "A room type carries the guest capacity. The units underneath are the actual rooms, each with its own max pax. Retire a unit and it is never offered for new dates; its history stays.",
@@ -82,6 +83,7 @@ export const rooms: PageContent = {
     },
     {
       id: "stayanddive-surf-weeks-camps",
+      photo: { src: "PLATFORM-ROOMS-P2.webp", alt: "Dive gear drying on a bungalow veranda next to the room key." },
       title: "Stay-and-dive, surf weeks, camps",
       body: "Sell a room on its own, or put an accommodation component inside a camp package so the nights and the lessons sit in one order.",
       links: [

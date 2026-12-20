@@ -42,6 +42,7 @@ export const integrationsPage: PageContent = {
     { id: "all", wide: true, title: "Every integration, with its status.", body: "What each one does today, and what it doesn't." },
     {
       id: "request",
+      photo: { src: "INTEGRATIONS-P1.webp", alt: "A card terminal, a printer, a radio and a laptop in a row on an outdoor centre's desk." },
       tone: "soft",
       title: "Need one that isn't here?",
       body: "Tell us which tool and what you'd use it for. Requests from operators help decide what gets built next.",

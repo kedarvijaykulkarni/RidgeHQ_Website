@@ -69,6 +69,7 @@ export const courses: PageContent = {
     },
     {
       id: "intakes",
+      photo: { src: "PLATFORM-COURSES-P1.webp", alt: "An instructor explains a hand signal to three students at the pool edge." },
       step: "02 — Intakes online",
       title: "\"Two spots left on Wednesday's course\" is on your website, live.",
       body: "Each course carries its intakes: a name, start and end dates and a capacity. Your booking page lists the active ones with spots left, greys out the full ones and asks for the participant details the course needs before checkout.",
@@ -106,6 +107,7 @@ export const courses: PageContent = {
     },
     {
       id: "dive-courses-surf-weeks",
+      photo: { src: "PLATFORM-COURSES-P2.webp", alt: "An empty beach classroom set up for the afternoon's theory session." },
       title: "Dive courses, surf weeks, sailing and ski lessons",
       body: "The same course tracker and booking flow, whichever sport the intake is for.",
       links: [

@@ -25,6 +25,7 @@ export const platformHub: PageContent = {
   sections: [
     {
       id: "parts",
+      photo: { src: "PLATFORM-P1.webp", alt: "A beach watersports centre opens: boards laid out, guests at the desk and wetsuits coming off the rack." },
       title: "Three parts, one set of records.",
       body: "Start with the part that hurts today. The other two read the same bookings from day one.",
       cards: [

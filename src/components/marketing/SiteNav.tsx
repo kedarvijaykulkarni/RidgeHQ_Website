@@ -1,11 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/marketing/ThemeToggle";
 import { mainNav } from "@/lib/config/navigation";
+import { phone } from "@/lib/config/site";
 
 const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -100,6 +101,10 @@ export function MobileNav() {
             </li>
           ))}
         </ul>
+        <a href={phone.href} className="tap flex items-center gap-2 rounded-md px-3 font-medium hover:bg-soft">
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          Call {phone.display}
+        </a>
         <div className="mt-2 flex items-center justify-between border-t border-line px-3 pt-2 sm:hidden">
           <span className="text-sm text-ink-2">Light or dark</span>
           <ThemeToggle />

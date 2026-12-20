@@ -57,10 +57,8 @@ export const bookDemoPage: PageContent = {
       id: "founder",
       tone: "soft",
       title: "You talk to the founder.",
-      body: "RidgeHQ is founder-led. The person on the call builds the product, so detailed questions get real answers, and the gaps you find go straight into the roadmap discussion.",
-      bullets: ["The same person helps you get set up", "An honest look at what isn't built yet"],
-      links: [{ label: "About RidgeHQ", href: "/about" }],
-      photo: { src: "BOOK-DEMO-P1.webp", alt: "Kedar Vijay Kulkarni, founder of RidgeHQ", portrait: true },
+      body: "No sales script and no hand-over. The person who builds RidgeHQ runs your demo, on a day shaped like yours.",
+      bullets: ["Detailed questions get real answers", "The same person helps you get set up", "The gaps you find go into the roadmap discussion"],
     },
   ],
   faqTitle: "Before you book a demo",
@@ -135,6 +133,7 @@ export const designPartnersPage: PageContent = {
     },
     {
       id: "why",
+      photo: { src: "DESIGN-PARTNERS-P1.webp", alt: "A dive center team sketches how their day should run around a table after work." },
       title: "Why a design partner program.",
       body: "Activity businesses lose hours every week being the link between a booking widget, a spreadsheet, a whiteboard and a group chat. The fastest way to remove that work is to build it alongside operators running real days. A small group means every partner works with the founder directly.",
       steps: [

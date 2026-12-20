@@ -1,6 +1,7 @@
 // Text of the company, AI and trust pages. Product statements come from the
 // app's own documentation (roles, audit log, Copilot, MCP, tenancy); don't
 // widen them here.
+import { phone } from "@/lib/config/site";
 import { planPriceSummary } from "@/lib/config/plans";
 import type { PageContent } from "./types";
 
@@ -88,7 +89,7 @@ export const contactPage: PageContent = {
     eyebrow: "Contact RidgeHQ",
     title: "Ask the person who builds it.",
     accent: "who builds it.",
-    lead: "Contact RidgeHQ with a question about the product, the pilot, security or a partnership. It's founder-led, so your message isn't sorted by a call center.",
+    lead: "Contact RidgeHQ with a question about the product, the pilot, security or a partnership. Write, and the founder reads it. Call, and our AI assistant answers and sets a time for a person to follow up.",
     primary: false,
     bullets: ["Say what you run and where", "Ask for the feature you can't live without", "If RidgeHQ isn't a fit, we'll tell you"],
     note: "For press, write to social@ridgehq.app or open the [press kit](/press).",
@@ -96,6 +97,7 @@ export const contactPage: PageContent = {
   sections: [
     {
       id: "routes",
+      photo: { src: "CONTACT-P1.webp", alt: "A rental shop owner types a message on the step of her shop at closing time." },
       tone: "soft",
       title: "Maybe the answer is already here.",
       cards: [
@@ -110,6 +112,7 @@ export const contactPage: PageContent = {
   ],
   faqTitle: "Before you write to RidgeHQ",
   faqs: [
+    { question: "Can I call RidgeHQ?", answer: `Yes, on ${phone.display}. It's a US number, so your carrier's rates for calling the US apply. An AI assistant answers and says so at the start. It answers questions about the product and agrees a time for a demo or a callback, which a person then confirms.` },
     { question: "I booked an activity with a business that uses RidgeHQ. Can you help?", answer: "Please contact that business directly. They hold your booking and decide on changes and refunds. We can't change a booking for you." },
     { question: "What should I put in the message?", answer: "What you run, roughly how many staff and bookings you have, the tools you use today, and the one thing that costs you the most time." },
     { question: "Can I sign up without talking to anyone?", answer: "No. Every plan starts with a demo. Setup is done with you, so we both need to know it fits first." },
@@ -145,6 +148,7 @@ export const aiCopilotPage: PageContent = {
     },
     {
       id: "reads",
+      photo: { src: "AI-COPILOT-P1.webp", alt: "A dive center manager reads the morning brief on a tablet while the crew loads cylinders." },
       title: "What you can ask.",
       body: "The answers come from the same records your team works on, not from a summary made last night.",
       cards: [

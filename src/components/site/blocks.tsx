@@ -1,4 +1,5 @@
 // Building blocks of the new marketing design. Server components.
+import { CallLine } from "@/components/site/CallLinks";
 import Link from "next/link";
 import { RichText } from "./RichText";
 import Image from "next/image";
@@ -180,6 +181,7 @@ export function FinalCta({
                 {secondary.label}
               </Link>
             </div>
+            <CallLine dark className="mt-4" />
           </div>
           {aside ? <div className="relative lg:col-span-6">{aside}</div> : null}
         </div>

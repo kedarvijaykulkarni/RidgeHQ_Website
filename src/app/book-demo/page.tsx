@@ -1,5 +1,6 @@
 import { CustomLeadForm } from "@/components/forms/CustomLeadForm";
 import { DesignPage } from "@/components/site/DesignPage";
+import { FounderCard } from "@/components/site/FounderCard";
 import { FlowDemo } from "@/components/widgets/Boards";
 import { IndustryCopilot } from "@/components/widgets/IndustryCopilot";
 import { bookDemoPage } from "@/content/sales";
@@ -59,6 +60,7 @@ export default function BookDemoPage() {
           />
         ),
         ai: <IndustryCopilot demo={diveCentersDemo} />,
+        founder: <FounderCard />,
       }}
     />
   );

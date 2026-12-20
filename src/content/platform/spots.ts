@@ -52,6 +52,7 @@ export const spots: PageContent = {
   sections: [
     {
       id: "detail",
+      photo: { src: "PLATFORM-SPOTS-P1.webp", alt: "A dive boat approaches the mooring buoy over the pinnacle at sunrise." },
       step: "01 — One page per spot",
       title: "What's heading to the Pinnacle, and what the water is doing there.",
       body: "Open a spot to see its upcoming sessions for the next 7 days, trips that visit it in the next 30, today's tides and the latest marine reading: waves, wind, water temperature and visibility.",
@@ -106,6 +107,7 @@ export const spots: PageContent = {
     },
     {
       id: "dive-sites-breaks-beaches",
+      photo: { src: "PLATFORM-SPOTS-P2.webp", alt: "Dive shop staff choose the day's site from the map on the whiteboard." },
       title: "Dive sites, breaks, beaches, launch points",
       body: "Anything with coordinates your sessions go to. The same spot record serves every calendar that uses it.",
       links: [
