@@ -1,13 +1,13 @@
 // Product demos on the industry pages, by page slug and section id. Every
 // business, person and number is fictional; every widget says "Demo data".
-import Link from "next/link";
 import type { Visuals } from "@/components/site/DesignPage";
 import { AssignBoard, ListBoard, NightsBoard, type BoardRow, type Cell } from "@/components/widgets/Boards";
 import { EstimateCard, type EstimateInput } from "@/components/widgets/Estimates";
 import type { PlannerCalendar } from "@/components/widgets/EventPlanner";
+import { IndustryCopilot } from "@/components/widgets/IndustryCopilot";
 import { LiveGear, LivePlanner } from "@/components/widgets/live";
 import { PriceBuilder, SeatSync } from "@/components/widgets/Sales";
-import { ConditionsBoard, CopilotStory, McpTranscript } from "@/components/widgets/Stories";
+import { ConditionsBoard } from "@/components/widgets/Stories";
 import { bikeRentalToursDemo } from "./demos/bike-rental-tours";
 import { boatRentalCoursesDemo } from "./demos/boat-rental-courses";
 import { diveCentersDemo } from "./demos/dive-centers";
@@ -30,21 +30,7 @@ const conditions = (d: IndustryDemo, message?: { to: string; text: string }) => 
 const rooms = (d: IndustryDemo, request: { label: string; from: number; nights: number }) => (
   <NightsBoard id="rooms" title="Accommodations · Room calendar" {...d.rooms!} request={request} />
 );
-const copilot = (d: IndustryDemo) => (
-  <CopilotStory id="copilot" {...d.story}>
-    <McpTranscript
-      lines={d.mcp}
-      note={
-        <>
-          A revocable token with a staff role, on the Grow and Scale plans.{" "}
-          <Link href="/docs" className="font-semibold text-white underline underline-offset-4">
-            MCP guide
-          </Link>
-        </>
-      }
-    />
-  </CopilotStory>
-);
+const copilot = (d: IndustryDemo) => <IndustryCopilot demo={d} />;
 
 /** Bookings × value × no-show rate × weeks. */
 function noShow(slug: string, symbol: string, v: { bookings?: number; value: number; min: number; max: number; step: number; rate?: number; weeks?: number; what?: string }) {

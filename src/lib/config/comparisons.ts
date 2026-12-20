@@ -20,6 +20,8 @@ export interface ComparisonRow {
   dimension: string;
   category: string; // how the compared category typically works
   ridgehq: string; // how RidgeHQ works
+  /** RidgeHQ lacks this, or has only part of it. Shown and filterable in the table. */
+  gap?: true;
 }
 
 export interface ComparisonVendor {
@@ -39,6 +41,8 @@ export interface ComparisonVendor {
 export interface Comparison {
   slug: string;
   title: string;
+  /** Search title, at most 50 characters; " | RidgeHQ" is added. */
+  metaTitle: string;
   /** Short label for the compared category, used as a table column header. */
   categoryLabel: string;
   heroHeadline: string;
@@ -61,69 +65,80 @@ export interface Comparison {
 export const comparisons: Comparison[] = [
   {
     slug: "commission-based-booking-platforms",
+    metaTitle: "Commission-Based Booking Platforms vs. a Flat Fee",
     title: "RidgeHQ vs. Commission-Based Booking Platforms",
     categoryLabel: "Commission-based platforms",
-    heroHeadline: "An AI copilot built into the operational core, not bolted onto a booking widget.",
+    heroHeadline: "A flat plan or a share of every booking?",
     heroTagline:
-      "Booking platforms in this category range from a $0/month, commission-only model to a $49–$295/month flat fee, and a few charge 0% on direct bookings too — pricing alone isn't a reliable differentiator. What's more consistently different is how deep automation goes: RidgeHQ's AI copilot and connected scheduling operate on the same live data your bookings, staff, and gear already use, rather than a chatbot layered on top of a separate booking tool.",
+      "Commission-based booking platforms charge in different ways: some take a percentage of each booking, some a flat monthly fee, and a few charge 0% on direct bookings too. So price alone won't settle it. Look at what happens after the booking: in RidgeHQ, the schedule, staff and gear work from that same order.",
     metaDescription:
       "RidgeHQ vs. commission-based booking platforms: a flat subscription with 0% commission on direct bookings, and an AI copilot built into scheduling.",
-    lastUpdated: "2026-10-12",
+    lastUpdated: "2026-12-20",
     categoryStrengths:
-      "Commission-based platforms are genuinely easier to start with — no upfront subscription cost in many cases, and often broader out-of-the-box marketplace/OTA distribution than a smaller, newer platform can offer. For a low-volume or seasonal operation, a low-fixed-cost model can be the cheaper option in absolute terms.",
+      "Commission-based platforms are genuinely easier to start with: no upfront subscription cost in many cases, and often broader out-of-the-box marketplace/OTA distribution than a smaller, newer platform can offer. For a low-volume or seasonal operation, a low-fixed-cost model can be the cheaper option in absolute terms.",
     ridgehqLimitations:
-      "RidgeHQ launches with fewer built-in OTA/marketplace connectors than an established platform. Stripe is the primary payment gateway; PayPal and Redsys exist as adapters alongside it, but aren't yet ready to rely on for checkout. If broad third-party marketplace distribution is your primary channel today, that gap is real and worth weighing.",
+      "RidgeHQ launches with fewer built-in OTA/marketplace connectors than an established platform. It also has fewer payment options, so ask us which provider is live for your country. If broad third-party marketplace distribution is your primary channel today, that gap is real and worth weighing.",
     rows: [
       {
         dimension: "Pricing model",
-        category: "Varies widely: some charge $0/month plus a commission (commonly 1.5%–6%) on each booking; others charge a flat monthly fee ($49–$295 is a common published range) with 0% commission on direct bookings.",
+        category: "Varies widely: some take a percentage of each booking, others charge a flat monthly fee, and some do both.",
         ridgehq: "Flat monthly subscription, 0% platform commission on direct website bookings.",
       },
       {
         dimension: "Cost at higher booking volume",
-        category: "Where a commission applies, cost scales with revenue — the more you sell, the more the platform earns. Flat-fee competitors in this category don't have this effect.",
-        ridgehq: "Cost stays flat regardless of booking volume — your growth doesn't increase what you pay the platform.",
+        category: "Where a commission applies, cost scales with revenue: the more you sell, the more the platform earns. Flat-fee competitors in this category don't have this effect.",
+        ridgehq: "Cost stays flat regardless of booking volume. Your growth doesn't increase what you pay the platform.",
       },
       {
         dimension: "OTA / marketplace distribution",
+        gap: true,
         category: "Often broad, established third-party marketplace integrations out of the box.",
-        ridgehq: "Fewer built-in connectors today — a real gap for operators relying heavily on marketplace channels.",
+        ridgehq: "Fewer built-in connectors today, a real gap for operators relying heavily on marketplace channels.",
       },
       {
         dimension: "Payment processing",
+        gap: true,
         category: "Varies by platform; several support multiple gateways.",
-        ridgehq: "Stripe only, at this stage.",
+        ridgehq: "Fewer options today. Ask us which provider is live for your country and currency.",
+      },
+      {
+        dimension: "Getting started",
+        gap: true,
+        category: "Often no upfront subscription, which suits low-volume and seasonal operations.",
+        ridgehq: "A monthly subscription, and a setup that starts with a demo.",
       },
     ],
     whoShouldChooseCategory:
       "An operator who sells primarily through third-party marketplaces/OTAs, has low or highly seasonal direct-booking volume, or needs broad payment-gateway options today.",
     whoShouldChooseRidgeHq:
-      "An operator with meaningful and growing direct-booking volume, for whom a percentage-of-revenue fee compounds into real money — and who values a predictable, flat cost regardless of a strong month.",
+      "An operator with meaningful and growing direct-booking volume, for whom a percentage-of-revenue fee compounds into real money, and who values a predictable, flat cost regardless of a strong month.",
   },
   {
     slug: "spreadsheets-and-manual-tools",
+    metaTitle: "Spreadsheets, WhatsApp, and Paper vs. Software",
     title: "RidgeHQ vs. Spreadsheets, WhatsApp, and Paper",
     categoryLabel: "Spreadsheets / manual tools",
-    heroHeadline: "The tools most activity businesses actually run on today.",
+    heroHeadline: "A spreadsheet, a group chat and a whiteboard, or one plan for the day?",
     heroTagline:
-      "Most activity businesses aren't switching from a competing platform — they're switching from a booking widget, a spreadsheet, a group chat, and a whiteboard, each updated by hand. This comparison is about that gap, not a specific vendor.",
+      "Most activity businesses aren't leaving another booking platform. They run on a booking widget, a spreadsheet, a group chat and a whiteboard, each updated by hand. This page is about that gap, and about when it's small enough to live with.",
     metaDescription:
-      "RidgeHQ vs. spreadsheets, WhatsApp, and paper: where a booking widget, group chat, and whiteboard updated by hand break down, and what connecting them changes.",
-    lastUpdated: "2026-10-06",
+      "Booking software vs. spreadsheets, WhatsApp, and paper: where updating by hand breaks down, when it's still enough, and what connecting it changes.",
+    lastUpdated: "2026-12-20",
     categoryStrengths:
-      "Spreadsheets and chat tools are free, familiar, and infinitely flexible — there's no subscription, no learning curve past what your team already knows, and no risk of a vendor going away. For a very small, low-volume operation, this can genuinely be enough.",
+      "Spreadsheets and chat tools are free, familiar, and infinitely flexible: there's no subscription, no learning curve past what your team already knows, and no risk of a vendor going away. For a very small, low-volume operation, this can genuinely be enough.",
     ridgehqLimitations:
-      "RidgeHQ requires a subscription and some setup time that a spreadsheet doesn't. If your booking volume is low enough that reconciling a spreadsheet by hand takes a few minutes a week rather than hours, the switch may not be worth it yet — check your own numbers with the Admin Time Cost Calculator rather than assume.",
+      "RidgeHQ requires a subscription and some setup time that a spreadsheet doesn't. If your booking volume is low enough that reconciling a spreadsheet by hand takes a few minutes a week rather than hours, the switch may not be worth it yet. Check your own numbers with the Admin Time Cost Calculator rather than assume.",
     rows: [
       {
         dimension: "Setup cost",
-        category: "None — usually already in place.",
+        gap: true,
+        category: "None, usually already in place.",
         ridgehq: "A subscription and initial setup, offset by removed manual admin time (see the Admin Time Cost Calculator).",
       },
       {
         dimension: "Keeping bookings, staff, and gear in sync",
-        category: "Manual — someone re-types or reconciles between tools.",
-        ridgehq: "Automatic — a booking updates the schedule, staff assignment, and resource plan from the same record.",
+        category: "Manual: someone re-types or reconciles between tools.",
+        ridgehq: "Automatic: a booking updates the schedule, staff assignment, and resource plan from the same record.",
       },
       {
         dimension: "Risk of double-booking or gear conflicts",
@@ -132,27 +147,28 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Reporting",
-        category: "Manual — built by hand from scattered records.",
+        category: "Manual, built by hand from scattered records.",
         ridgehq: "Generated from the same live operational data.",
       },
     ],
     whoShouldChooseCategory:
       "A very low-volume, single-operator business where manual reconciliation genuinely takes minutes, not hours, each week.",
     whoShouldChooseRidgeHq:
-      "An operator spending real, recurring staff time reconciling bookings, schedules, and gear across separate tools — quantify it first with the Admin Time Cost Calculator.",
+      "An operator spending real, recurring staff time reconciling bookings, schedules, and gear across separate tools. Quantify it first with the Admin Time Cost Calculator.",
     relatedToolSlug: "admin-time-cost-calculator",
     relatedToolTitle: "Admin Time Cost Calculator",
   },
   {
     slug: "dive-shop-360",
+    metaTitle: "RidgeHQ vs. Dive Shop 360 for Dive Centers",
     title: "RidgeHQ vs. Dive Shop 360",
     categoryLabel: "Dive Shop 360",
     heroHeadline: "RidgeHQ vs. Dive Shop 360: the shop counter or the dive day?",
     heroTagline:
       "Dive Shop 360 is a point-of-sale and e-commerce system built for dive shops. RidgeHQ is built around the day itself: sessions, boats, instructors, gear by size, and conditions. Which one fits depends on where your work is.",
     metaDescription:
-      "RidgeHQ vs. Dive Shop 360: published prices, retail, certifications, scheduling and gear side by side, with dated sources and where each is the better choice.",
-    lastUpdated: "2026-12-19",
+      "RidgeHQ vs. Dive Shop 360: prices, retail, certifications, scheduling and gear side by side, with dated sources and who should choose which.",
+    lastUpdated: "2026-12-20",
     vendor: {
       name: "Dive Shop 360",
       checkedOn: "2026-12-19",
@@ -179,11 +195,13 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Retail and e-commerce",
+        gap: true,
         category: "Point of sale on every plan, with vendor product catalogs. A native e-commerce website comes with Core.",
         ridgehq: "Front-desk POS for activities, rentals and shop items. No vendor catalogs or full online store.",
       },
       {
         dimension: "Certification agencies",
+        gap: true,
         category: "Lists PADI, SSI and SDI/TDI certification tracking on Core, and describes assigning PADI eLearning codes to students.",
         ridgehq: "Course completions are recorded on the customer's profile. PADI and SSI integrations are planned, not built.",
       },
@@ -210,10 +228,11 @@ export const comparisons: Comparison[] = [
       {
         dimension: "AI",
         category: "Describes AI-powered replies to customers through automated messaging.",
-        ridgehq: "An AI Copilot for your staff that reads the live schedule and asks before it changes anything (Grow and Scale).",
+        ridgehq: "An AI Copilot for your staff that reads the live schedule and asks before medium- and high-risk changes (Grow and Scale).",
       },
       {
         dimension: "Accounting",
+        gap: true,
         category: "Lists QuickBooks Online on Core and Avalara on Plus.",
         ridgehq: "CSV reports today. An accounting export is planned.",
       },
@@ -225,6 +244,7 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "sailia",
+    metaTitle: "RidgeHQ vs. Sailia for Sailing Schools",
     title: "RidgeHQ vs. Sailia",
     categoryLabel: "Sailia",
     heroHeadline: "RidgeHQ vs. Sailia: a flat plan or a share of bookings?",
@@ -232,11 +252,12 @@ export const comparisons: Comparison[] = [
       "Sailia is booking and management software for experience businesses, including sailing schools, climbing centres and aquaparks. Both products cover bookings, staff and waivers. The clearest differences are how you pay, and which kind of day each was built around.",
     metaDescription:
       "RidgeHQ vs. Sailia: percentage pricing against a flat monthly plan, plus memberships, integrations, scheduling and AI, with dated sources for every claim.",
-    lastUpdated: "2026-12-19",
+    lastUpdated: "2026-12-20",
     vendor: {
       name: "Sailia",
       checkedOn: "2026-12-19",
       relevantVerticalSlugs: ["sailing-schools"],
+      percentFee: { rate: 5, otherOptions: "the 3.5% rate from £100k a year, or a fixed fee agreed above £300k" },
       sources: [
         { title: "Sailia Pricing", url: "https://sailia.com/pricing" },
         { title: "Sailia Features", url: "https://sailia.com/features" },
@@ -265,6 +286,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Memberships",
+        gap: true,
         category: "Lists flexible memberships and subscriptions with automated renewals.",
         ridgehq: "Not a listed feature. Ask in the demo if your club depends on it.",
       },
@@ -275,6 +297,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Marketplaces",
+        gap: true,
         category: "Google Things to Do, GetYourGuide and TripAdvisor on all plans.",
         ridgehq: "Fewer built-in connections today. A channel manager is in development.",
       },
@@ -285,13 +308,14 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Accounting",
+        gap: true,
         category: "Xero, QuickBooks and FreeAgent.",
         ridgehq: "CSV reports today. An accounting export is planned.",
       },
       {
         dimension: "AI",
         category: "Lists AI tools built around your business. We haven't tested them.",
-        ridgehq: "An AI Copilot that reads the live schedule and asks before it changes anything (Grow and Scale).",
+        ridgehq: "An AI Copilot that reads the live schedule and asks before medium- and high-risk changes (Grow and Scale).",
       },
     ],
     whoShouldChooseCategory:
@@ -301,6 +325,7 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "viking-bookings",
+    metaTitle: "RidgeHQ vs. Viking Bookings for Kite Schools",
     title: "RidgeHQ vs. Viking Bookings",
     categoryLabel: "Viking Bookings",
     heroHeadline: "RidgeHQ vs. Viking Bookings: lessons, wind and how you pay",
@@ -308,7 +333,7 @@ export const comparisons: Comparison[] = [
       "Viking Bookings is booking and management software for watersports centers such as kitesurf, surf and sailing schools. It covers much of the same ground as RidgeHQ, so the decision mostly comes down to pricing and to what else your operation runs beyond lessons.",
     metaDescription:
       "RidgeHQ vs. Viking Bookings for kite and surf schools: 3% of revenue or a flat plan, instructor planning, gear, waivers and AI, with dated sources.",
-    lastUpdated: "2026-12-19",
+    lastUpdated: "2026-12-20",
     vendor: {
       name: "Viking Bookings",
       checkedOn: "2026-12-19",
@@ -322,7 +347,7 @@ export const comparisons: Comparison[] = [
       ],
     },
     categoryStrengths:
-      "It is built for lesson-based watersports schools. It lists automatic instructor matching, a customer portal where guests manage their own bookings, multi-lesson packages, kitesurfing milestones with theory pages, and multilingual waivers. Online payments work with PayPal, Stripe and Mollie.",
+      "It is built for lesson-based watersports schools. It lists automatic instructor matching, a customer portal where guests manage their own bookings, multi-lesson packages, kitesurfing milestones with theory pages, and multilingual waivers. It also lists three online payment providers.",
     ridgehqLimitations:
       "RidgeHQ doesn't match instructors to bookings automatically; you assign them, and overlaps are refused. It has fewer payment options today, so ask us which provider is live for your country. It is also a younger product, still onboarding its first operators.",
     rows: [
@@ -338,6 +363,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Planning instructors",
+        gap: true,
         category: "Drag-and-drop planning with automatic instructor matching.",
         ridgehq: "A weekly planner by activity, staff or trip. You assign instructors, and overlapping assignments are refused.",
       },
@@ -358,13 +384,14 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Lesson progress",
+        gap: true,
         category: "Kitesurfing milestones and ready-made theory pages.",
         ridgehq: "Multi-session courses on one roster, with certifications on the customer's profile. No ready-made theory content.",
       },
       {
         dimension: "AI",
         category: "Not mentioned on the pages we read.",
-        ridgehq: "An AI Copilot that reads the live schedule and asks before it changes anything (Grow and Scale).",
+        ridgehq: "An AI Copilot that reads the live schedule and asks before medium- and high-risk changes (Grow and Scale).",
       },
     ],
     whoShouldChooseCategory:

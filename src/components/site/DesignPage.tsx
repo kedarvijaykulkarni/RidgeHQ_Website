@@ -66,7 +66,7 @@ function OutcomeBox({ rows, note }: Outcome) {
 }
 
 function Cards({ cards }: { cards: CardItem[] }) {
-  const cols = cards.length === 2 || cards.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
+  const cols = cards.length === 4 && cards[0].photo ? "sm:grid-cols-2 lg:grid-cols-4" : cards.length === 2 || cards.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
   return (
     <div className={`mt-10 grid gap-6 ${cols}`}>
       {cards.map((c) => {
@@ -192,7 +192,7 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
               </div>
             ) : null}
           </div>
-          <ol className={`mt-10 grid gap-3 sm:grid-cols-2 ${s.steps.length > 5 ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
+          <ol className={`mt-10 grid gap-3 sm:grid-cols-2 ${s.steps.length > 5 ? "lg:grid-cols-3" : s.steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
             {s.steps.map((p, i) => (
               <li key={p.title} className="card flex flex-col p-5">
                 <p className="num text-xs font-semibold text-accent">Step {i + 1}</p>
@@ -207,13 +207,13 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-xs text-ink-3">Labels show how each step appears in the app, with demo data.</p>
+          {s.steps.some((p) => p.badge) ? <p className="mt-4 text-xs text-ink-3">Labels show how each step appears in the app, with demo data.</p> : null}
         </div>
       </section>
     );
 
   // Cards, dark Copilot bands and text-only sections run full width; the rest is text beside a visual.
-  if (s.cards || dark || (!visual && !s.photo)) {
+  if (s.cards || dark || s.wide || (!visual && !s.photo)) {
     return (
       <section id={s.id} data-theme={dark ? "dark" : undefined} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
         {glow}
@@ -238,7 +238,7 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
           {text}
           {s.photo && visual ? <Photo {...s.photo} className="mt-8 aspect-[3/2] max-w-md" sizes="(min-width: 480px) 448px, 100vw" /> : null}
         </div>
-        <div className={flip ? "lg:order-1" : ""}>{visual ?? (s.photo ? <Photo {...s.photo} className="aspect-[3/2]" /> : null)}</div>
+        <div className={flip ? "lg:order-1" : ""}>{visual ?? (s.photo ? <Photo src={s.photo.src} alt={s.photo.alt} className={s.photo.portrait ? "mx-auto aspect-square max-w-sm" : "aspect-[3/2]"} /> : null)}</div>
       </div>
     </section>
   );
@@ -252,6 +252,7 @@ export function DesignPage({
   closing,
   nav,
   list,
+  intro,
   children,
 }: {
   content: PageContent;
@@ -265,11 +266,17 @@ export function DesignPage({
   nav?: { label: string; href: string }[];
   /** Pages a hub lists: makes the page a CollectionPage with an ItemList. */
   list?: { name: string; href: string }[];
+  /** Section right after the hero, e.g. the plan cards. */
+  intro?: ReactNode;
   /** Extra sections before the FAQ. */
   children?: ReactNode;
 }) {
+  // A page whose hero holds a form keeps its photo under the text.
+  const form = c.hero.primary === false;
   const hero =
-    visuals.hero && c.hero.photo && c.hero.photoFirst ? (
+    form ? (
+      visuals.hero
+    ) : visuals.hero && c.hero.photo && c.hero.photoFirst ? (
       <div>
         <Photo {...c.hero.photo} priority />
         <div className="relative -mt-10 px-3 sm:-mt-20 sm:px-10">{visuals.hero}</div>
@@ -284,13 +291,14 @@ export function DesignPage({
       (visuals.hero ?? (c.hero.photo ? <Photo {...c.hero.photo} priority /> : null))
     );
   const dark = c.hero.tone === "dark";
-  const flips = c.sections.map((s) => !s.cards && !s.pairs && !s.steps && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
+  const primary = c.hero.primary ?? { label: "Book a Demo", href: "/book-demo" };
+  const flips = c.sections.map((s) => !s.cards && !s.pairs && !s.steps && !s.wide && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
   return (
     <>
       <StructuredData data={webPageJsonLd({ path: c.path, name: c.meta.title, description: c.meta.description, ...(list ? { type: "CollectionPage" as const, items: list } : {}) })} />
       {jsonLd ? <StructuredData data={jsonLd} /> : null}
 
-      <section data-theme={dark ? "dark" : undefined} className={`relative overflow-hidden pt-6 pb-14 md:pb-20 ${dark ? "bg-obsidian text-white" : ""}`}>
+      <section data-theme={dark ? "dark" : undefined} className={`relative overflow-clip pt-6 pb-14 md:pb-20 ${dark ? "bg-obsidian text-white" : ""}`}>
         {dark ? null : <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />}
         <div
           className={`pointer-events-none absolute -top-40 h-[520px] w-[520px] rounded-full ${dark ? "left-1/3 bg-accent-2/30 blur-[120px]" : "right-[-10%] bg-accent/10 blur-3xl"}`}
@@ -298,8 +306,8 @@ export function DesignPage({
         />
         <div className="container-rh relative">
           <PageBreadcrumbs trail={c.crumbs} />
-          <div className={`mt-6 grid items-center gap-10 md:mt-10 [&>*]:min-w-0 ${hero ? "lg:grid-cols-12 lg:gap-12" : ""}`}>
-            <div className={hero ? "lg:col-span-5" : "max-w-[760px]"}>
+          <div className={`mt-6 grid gap-10 md:mt-10 ${form ? "items-start" : "items-center"} [&>*]:min-w-0 ${hero ? "lg:grid-cols-12 lg:gap-12" : ""}`}>
+            <div className={hero ? `lg:col-span-5 ${form && !c.hero.photo ? "lg:sticky lg:top-24" : ""}` : c.hero.center ? "mx-auto max-w-[760px] text-center" : "max-w-[760px]"}>
               {nav ? (
                 <nav aria-label="Parts of the platform" className="mb-5">
                   <ul className="inline-flex rounded-full border border-line bg-bg p-1 text-sm font-medium">
@@ -324,18 +332,29 @@ export function DesignPage({
                 <Title text={c.hero.title} accent={c.hero.accent} className={dark ? "text-white/60" : "text-gradient"} />
               </h1>
               <p className="mt-5 text-[17px] leading-7 text-ink-2">{c.hero.lead}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/book-demo" className="btn-cta tap">
-                  Book a Demo <span aria-hidden="true">→</span>
-                </Link>
-                {c.hero.secondary ? (
-                  <Link href={c.hero.secondary.href} className="btn-ghost tap">
-                    {c.hero.secondary.label}
-                  </Link>
-                ) : null}
-              </div>
+              {c.hero.bullets ? <Bullets items={c.hero.bullets.map((b) => <RichText key={b} text={b} />)} /> : null}
+              {primary || c.hero.secondary ? (
+                <div className={`mt-8 flex flex-wrap items-center gap-3 ${c.hero.center ? "justify-center" : ""}`}>
+                  {primary ? (
+                    <Link href={primary.href} className="btn-cta tap">
+                      {primary.label} <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : null}
+                  {c.hero.secondary ? (
+                    <Link href={c.hero.secondary.href} className="btn-ghost tap">
+                      {c.hero.secondary.label}
+                    </Link>
+                  ) : null}
+                </div>
+              ) : null}
+              {c.hero.note ? (
+                <p className="mt-5 text-sm text-ink-2">
+                  <RichText text={c.hero.note} />
+                </p>
+              ) : null}
+              {form && c.hero.photo ? <Photo src={c.hero.photo.src} alt={c.hero.photo.alt} priority className="mt-8 aspect-[4/3]" /> : null}
               {c.hero.chips ? (
-                <ul className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-ink-2" aria-label="Key facts">
+                <ul className={`mt-6 flex flex-wrap gap-2 text-xs font-medium text-ink-2 ${c.hero.center ? "justify-center" : ""}`} aria-label="Key facts">
                   {c.hero.chips.map((chip) => (
                     <li key={chip} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5">
                       <span className="text-ok-text" aria-hidden="true">
@@ -365,12 +384,13 @@ export function DesignPage({
         </section>
       ) : null}
 
+      {intro}
       {c.sections.map((s, i) => (
         <SectionBlock key={s.id} s={s} visual={visuals[s.id]} flip={flips.slice(0, i + 1).filter(Boolean).length % 2 === 0} />
       ))}
       {children}
       <FaqSection title={c.faqTitle} faqs={c.faqs} />
-      <FinalCta title={c.cta.title} body={c.cta.body} secondary={c.cta.secondary} aside={closing ?? (c.cta.outcome ? <OutcomeBox {...c.cta.outcome} /> : undefined)} />
+      <FinalCta title={c.cta.title} body={c.cta.body} primary={c.cta.primary} secondary={c.cta.secondary} aside={closing ?? (c.cta.outcome ? <OutcomeBox {...c.cta.outcome} /> : undefined)} />
       {c.related ? (
         <section className="border-t border-line py-12" aria-labelledby="related-title">
           <div className="container-rh">

@@ -19,6 +19,8 @@ export interface CardItem {
 export interface PhotoItem {
   src: string;
   alt: string;
+  /** A person: shown square, so the head is never cropped. */
+  portrait?: boolean;
 }
 
 export interface ContentSection {
@@ -39,6 +41,8 @@ export interface ContentSection {
   note?: string;
   /** Page surface behind the section. Dark sections hold Copilot demos. */
   tone?: "soft" | "dark";
+  /** Text above a full-width visual, instead of beside it. */
+  wide?: boolean;
 }
 
 export interface FaqItem {
@@ -75,8 +79,15 @@ export interface PageContent {
     accent?: string;
     lead: string;
     tone?: "dark";
+    /** Centre the text of a hero without a widget. */
+    center?: boolean;
     chips?: string[];
+    bullets?: string[];
+    /** Main button; "Book a Demo" when left out, none when false (pages whose hero holds the form). */
+    primary?: LinkItem | false;
     secondary?: LinkItem;
+    /** Small print under the buttons. */
+    note?: string;
     photo?: PhotoItem;
     /** Full photo with the widget overlapping its lower edge, instead of behind the widget. */
     photoFirst?: boolean;
@@ -85,7 +96,7 @@ export interface PageContent {
   sections: ContentSection[];
   faqTitle: string;
   faqs: FaqItem[];
-  cta: { title: string; body: string; secondary?: LinkItem; outcome?: Outcome };
+  cta: { title: string; body: string; primary?: LinkItem; secondary?: LinkItem; outcome?: Outcome };
   /** ISO date of the last real content change; used as the sitemap lastmod. */
   /** Links after the closing panel. */
   related?: { title: string; groups: { label?: string; links: LinkItem[] }[] };

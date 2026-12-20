@@ -153,11 +153,13 @@ export function FinalCta({
   title,
   body,
   aside,
+  primary = { href: "/book-demo", label: "Book a Demo" },
   secondary = { href: "/design-partners", label: "Become a design partner" },
 }: {
   title: string;
   body: string;
   aside?: ReactNode;
+  primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
 }) {
   return (
@@ -171,8 +173,8 @@ export function FinalCta({
             </h2>
             <p className="mt-4 text-white/70">{body}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/book-demo" className="btn-cta tap">
-                Book a Demo
+              <Link href={primary.href} className="btn-cta tap">
+                {primary.label}
               </Link>
               <Link href={secondary.href} className="btn-ghost-dark tap">
                 {secondary.label}
