@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { siteUrl } from '@/lib/config/site';
+import type { CardGroup } from '@/lib/socialCard';
 
 export const homeTitle = 'Activity Booking & Scheduling Software | RidgeHQ';
 export const siteDescription =
@@ -63,6 +64,19 @@ export function pageSeo(path: string): Metadata {
 }
 
 /**
+ * The picture of a shared link, by page group. The homepage and articles have
+ * their own opengraph-image file, so they get none here.
+ */
+export function cardFor(path: string): CardGroup | undefined {
+  const [first, second] = path.split('/').filter(Boolean);
+  if (!first || (first === 'blog' && second)) return undefined;
+  if (['platform', 'solutions', 'products', 'pricing', 'compare', 'tools', 'blog'].includes(first)) return first as CardGroup;
+  if (first === 'integrations' || first === 'ai-copilot' || first === 'docs') return 'platform';
+  if (first === 'use-cases') return 'tools';
+  return 'company';
+}
+
+/**
  * Full metadata for a page of the new design: title, description, canonical,
  * and matching Open Graph and Twitter cards from one brief. A title that
  * already ends in "| RidgeHQ" is used as is; otherwise the suffix is added.
@@ -70,11 +84,13 @@ export function pageSeo(path: string): Metadata {
 export function pageMeta({ path, title, description }: { path: string; title: string; description: string }): Metadata {
   const full = title.endsWith('| RidgeHQ') ? title : `${title} | RidgeHQ`;
   const base = pageSeo(path);
+  const card = cardFor(path);
+  const images = card ? { images: [{ url: `/og/${card}`, width: 1200, height: 630, alt: full }] } : {};
   return {
     ...base,
     title: { absolute: full },
     description,
-    openGraph: { ...base.openGraph, title: full, description },
+    openGraph: { ...base.openGraph, title: full, description, ...images },
     // A page-level twitter object drops the inherited card image, so name it again.
     twitter: { ...defaultSeo.twitter, title: full, description, images: ['/twitter-image'] },
   };
