@@ -7,7 +7,7 @@ import { ArrowLink, Bullets, Eyebrow, FaqSection, FinalCta, Photo } from "@/comp
 import { AppBadge } from "@/components/widgets/app";
 import { RichText } from "@/components/site/RichText";
 import type { CardItem, ContentSection, Outcome, PageContent } from "@/content/types";
-import { webPageJsonLd } from "@/lib/webPageJsonLd";
+import { webPageJsonLd, type WebPageType } from "@/lib/webPageJsonLd";
 
 export type Visuals = Partial<Record<string, ReactNode>>;
 
@@ -67,10 +67,12 @@ function OutcomeBox({ rows, note }: Outcome) {
 
 function Cards({ cards }: { cards: CardItem[] }) {
   const cols = cards.length === 4 && cards[0].photo ? "sm:grid-cols-2 lg:grid-cols-4" : cards.length === 2 || cards.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
+  // One icon alone in a row looks like a mistake.
+  const icons = cards.filter((c) => c.link && ICONS[c.link.href]).length > 1;
   return (
     <div className={`mt-10 grid gap-6 ${cols}`}>
       {cards.map((c) => {
-        const Icon = c.link && !c.label && !c.photo ? ICONS[c.link.href] : undefined;
+        const Icon = icons && c.link && !c.label && !c.photo ? ICONS[c.link.href] : undefined;
         const inner = (
           <>
             {Icon ? (
@@ -252,6 +254,7 @@ export function DesignPage({
   closing,
   nav,
   list,
+  type,
   intro,
   children,
 }: {
@@ -266,6 +269,8 @@ export function DesignPage({
   nav?: { label: string; href: string }[];
   /** Pages a hub lists: makes the page a CollectionPage with an ItemList. */
   list?: { name: string; href: string }[];
+  /** Schema type of a page that isn't a plain WebPage or a hub. */
+  type?: WebPageType;
   /** Section right after the hero, e.g. the plan cards. */
   intro?: ReactNode;
   /** Extra sections before the FAQ. */
@@ -295,7 +300,7 @@ export function DesignPage({
   const flips = c.sections.map((s) => !s.cards && !s.pairs && !s.steps && !s.wide && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
   return (
     <>
-      <StructuredData data={webPageJsonLd({ path: c.path, name: c.meta.title, description: c.meta.description, ...(list ? { type: "CollectionPage" as const, items: list } : {}) })} />
+      <StructuredData data={webPageJsonLd({ path: c.path, name: c.meta.title, description: c.meta.description, ...(list ? { type: "CollectionPage" as const, items: list } : { type }) })} />
       {jsonLd ? <StructuredData data={jsonLd} /> : null}
 
       <section data-theme={dark ? "dark" : undefined} className={`relative overflow-clip pt-6 pb-14 md:pb-20 ${dark ? "bg-obsidian text-white" : ""}`}>
@@ -389,7 +394,7 @@ export function DesignPage({
         <SectionBlock key={s.id} s={s} visual={visuals[s.id]} flip={flips.slice(0, i + 1).filter(Boolean).length % 2 === 0} />
       ))}
       {children}
-      <FaqSection title={c.faqTitle} faqs={c.faqs} />
+      {c.faqs.length ? <FaqSection title={c.faqTitle} faqs={c.faqs} /> : null}
       <FinalCta title={c.cta.title} body={c.cta.body} primary={c.cta.primary} secondary={c.cta.secondary} aside={closing ?? (c.cta.outcome ? <OutcomeBox {...c.cta.outcome} /> : undefined)} />
       {c.related ? (
         <section className="border-t border-line py-12" aria-labelledby="related-title">

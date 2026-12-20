@@ -2,7 +2,7 @@
 title: "Ski School Waivers: Kids' Lessons, Multi-Day Courses and the Meeting Point"
 seoTitle: "Ski School Waivers for Kids and Courses"
 updatedAt: "2026-12-15"
-description: "How ski school software handles waivers when parents book lessons for children: per-student signatures, conditional questions and check-in at the meeting point."
+description: "How ski school software handles waivers when parents book for children: per-student signatures, conditional questions and check-in at the meeting point."
 slug: "managing-waivers-in-ski-school-software"
 canonical_url: "https://www.ridgehq.app/blog/managing-waivers-in-ski-school-software"
 tags: ["ski school software", "ski lesson booking software", "ski school tracking software", "waiver management", "ridgehq"]

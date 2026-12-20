@@ -1,15 +1,19 @@
-import fs from "fs";
 import type { Metadata } from "next";
-import path from "path";
 import { solutionPages, solutionSlug } from "@/content/solutions";
 import { CHAPTERS } from "@/content/solutions/ski-chapters";
 import { comparisons } from "@/lib/config/comparisons";
-import { tools } from "@/lib/config/tools";
+import { toolPages, toolSlug } from "@/content/tools";
 import { products } from "@/lib/config/products";
 import { platformPages, platformSlug } from "@/content/platform";
 import { useCases } from "@/lib/config/use-cases";
 import { generateMetadata as solutionMetadata } from "./solutions/[slug]/page";
 import { generateMetadata as compareMetadata } from "./compare/[slug]/page";
+import { generateMetadata as toolMetadata } from "./tools/[slug]/page";
+import { generateMetadata as postMetadata } from "./blog/[slug]/page";
+import { visibleBlogPosts } from "@/lib/config/blog";
+
+// ESM-only package; the metadata under test never renders an article.
+jest.mock("react-markdown", () => ({ __esModule: true, default: () => null }));
 
 // The highest search-intent pages: every one needs its own title and a
 // description that fits in a search result.
@@ -33,9 +37,9 @@ async function collect(): Promise<PageMeta[]> {
     const m: Metadata = await compareMetadata({ params: Promise.resolve({ slug: c.slug }) });
     pages.push({ path: `/compare/${c.slug}`, title: plainTitle(m.title), description: String(m.description), keyword: c.title.replace(/^RidgeHQ vs\. /, "") });
   }
-  for (const t of tools) {
-    const { metadata } = await import(`./tools/${t.slug}/page`);
-    pages.push({ path: `/tools/${t.slug}`, title: String(metadata.title), description: String(metadata.description), keyword: t.title });
+  for (const p of toolPages) {
+    const m: Metadata = await toolMetadata({ params: Promise.resolve({ slug: toolSlug(p) }) });
+    pages.push({ path: p.path, title: plainTitle(m.title), description: String(m.description), keyword: "" });
   }
   return pages;
 }
@@ -74,12 +78,6 @@ describe("search metadata", () => {
       .map((p) => `${p.path} [${p.keyword}]`);
     expect(missing).toEqual([]);
   });
-
-  it("covers every calculator page", () => {
-    const dir = path.join(__dirname, "tools");
-    const onDisk = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, "page.tsx")));
-    expect(pages.filter((p) => p.path.startsWith("/tools/")).length).toBe(onDisk.length);
-  });
 });
 
 // Every other indexable page: descriptions must fit a search result and the
@@ -116,6 +114,10 @@ describe("site-wide search metadata", () => {
     for (const { slug } of CHAPTERS) {
       const m: Metadata = await chapterMetadata({ params: Promise.resolve({ chapter: slug }) });
       out.push({ path: `/solutions/ski-schools/${slug}`, title: fullTitle(m.title), description: String(m.description) });
+    }
+    for (const { slug } of visibleBlogPosts) {
+      const m: Metadata = await postMetadata({ params: Promise.resolve({ slug }) });
+      out.push({ path: `/blog/${slug}`, title: fullTitle(m.title), description: String(m.description) });
     }
     return out;
   }

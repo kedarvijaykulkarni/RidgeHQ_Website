@@ -1,7 +1,11 @@
 import fs from "fs";
 import path from "path";
 import type { PageContent } from "./types";
+import { blogPage } from "./blog";
+import { aboutPage, aiCopilotPage, contactPage, docsPage, pressPage, securityPage } from "./company";
 import { compareHub, comparePages } from "./compare";
+import { toolPages, toolsHub } from "./tools";
+import { useCasePages, useCasesHub } from "./use-cases";
 import { integrationsPage } from "./integrations";
 import { pricingPage } from "./pricing";
 import { productPages, productSlug } from "./products";
@@ -35,6 +39,17 @@ const pages: PageContent[] = [
   designPartnersPage,
   referralPage,
   caseStudiesPage,
+  toolsHub,
+  ...toolPages,
+  useCasesHub,
+  ...useCasePages,
+  blogPage,
+  aboutPage,
+  contactPage,
+  aiCopilotPage,
+  docsPage,
+  securityPage,
+  pressPage,
 ];
 const known = new Set([...sitemap().map((e) => new URL(e.url).pathname), "/case-studies"]);
 
@@ -50,7 +65,8 @@ describe("page content", () => {
     const text = JSON.stringify(p);
     expect(`${p.meta.title} | RidgeHQ`.length).toBeLessThanOrEqual(60);
     expect(p.meta.description.length).toBeLessThanOrEqual(155);
-    expect(p.faqs.length).toBeGreaterThanOrEqual(3);
+    // The blog index is a list of articles and has no FAQ.
+    if (p !== blogPage) expect(p.faqs.length).toBeGreaterThanOrEqual(3);
     expect(new Set(p.sections.map((s) => s.id)).size).toBe(p.sections.length);
     expect(p.sections.flatMap((s) => s.cards ?? []).filter((c) => !c.title || !c.body)).toEqual([]);
     const links = [...text.matchAll(/"href":"([^"]+)"|\]\((\/[^)]+)\)/g)].map((m) => (m[1] ?? m[2]).split("#")[0]);

@@ -243,7 +243,7 @@ export function McpTranscript({ lines, note }: { lines: { who: "You" | "Assistan
   return (
     <div className="card-dark p-5 text-white">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold">Your assistant, over MCP</h3>
+        <p className="text-sm font-semibold">Your assistant, over MCP</p>
         <span className="demo-badge-dark text-white/70">Demo data</span>
       </div>
       <div className="mt-4 space-y-2 rounded-lg border border-white/10 bg-black/40 p-4 font-mono text-[12px] leading-5 [overflow-wrap:anywhere]">

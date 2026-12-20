@@ -1,7 +1,7 @@
 ---
 title: "Role-Based Permissions: Control Staff Actions in Your Dive Center SaaS"
 seoTitle: "Role-Based Staff Permissions for Dive Centers"
-description: "How RidgeHQ's seven staff roles control who can see and change bookings, reports, settings, waivers, and AI actions, enforced on the server for every request."
+description: "How RidgeHQ's seven staff roles control who can see and change bookings, reports, settings, waivers and AI actions, enforced on the server every time."
 slug: "role-based-permissions-dive-center-saas"
 canonical_url: "https://www.ridgehq.app/blog/role-based-permissions-dive-center-saas"
 tags: ["dive operations", "dive center management", "staff permissions", "saas for dive shops", "role-based access"]

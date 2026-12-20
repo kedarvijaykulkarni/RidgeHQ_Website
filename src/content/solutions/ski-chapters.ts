@@ -130,7 +130,7 @@ export const playbook: PageContent = {
       bullets: [
         "Same role permissions as the person asking",
         "Medium- and high-risk changes wait for a confirm, and every action is logged",
-        "Booking, cancellation and refund actions are not available to outside assistants over MCP",
+        "Outside assistants on MCP can't create or cancel a booking, or refund money",
       ],
       links: [{ label: "Everything the Copilot can do", href: "/ai-copilot" }],
       tone: "dark",
@@ -644,7 +644,7 @@ export const aiReady: PageContent = {
       bullets: [
         "Scoped to a staff role, revocable at any time",
         "Everyday scheduling changes are confirmed before they run",
-        "No booking, cancellation or refund actions over MCP",
+        "No creating or cancelling bookings, and no refunds, over MCP",
         "Grow and Scale plans, with a RidgeHQ account",
       ],
       links: [{ label: "MCP setup guide", href: "/docs" }],

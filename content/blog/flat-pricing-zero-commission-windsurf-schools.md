@@ -2,7 +2,7 @@
 title: "Windsurf School Booking Software With a Flat Monthly Price"
 seoTitle: "Windsurf School Booking Software, Flat Price"
 updatedAt: "2026-12-15"
-description: "Flat monthly pricing for windsurf, wingfoil and SUP schools: predictable software costs, 0% platform commission on direct bookings, payments to your own Stripe."
+description: "Flat monthly pricing for windsurf, wingfoil and SUP schools: predictable software costs and 0% platform commission on direct bookings."
 slug: "flat-pricing-zero-commission-windsurf-schools"
 canonical_url: "https://www.ridgehq.app/blog/flat-pricing-zero-commission-windsurf-schools"
 tags: ["windsurf school booking software", "windsurf schools online booking system", "flat monthly pricing", "direct bookings", "ridgehq"]
