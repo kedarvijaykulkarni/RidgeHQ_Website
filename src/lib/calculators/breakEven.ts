@@ -15,15 +15,13 @@ export interface BreakEvenResult {
  * Returns Infinity when the contribution margin is zero or negative
  * (every booking sold at or below its variable cost) — there is no
  * finite volume that breaks even. With no fixed costs there is nothing to
- * recover, so the answer is 0. The sums use whole hundredths of a cent:
- * 19.99 - 9.99 is 9.999… in floating point, which would ask for one booking too
- * many, and an average can have fractions of a cent.
+ * recover, so the answer is 0. Floating-point noise is
+ * rounded away (19.99 - 9.99 is 9.999…), or it would ask for one booking too many.
  */
 export function calculateBreakEven(inputs: BreakEvenInputs): BreakEvenResult {
-  const whole = (n: number) => Math.round(n * 10_000);
-  const margin = whole(inputs.avgBookingValue) - whole(inputs.variableCostPerBooking);
-  const fixed = whole(inputs.fixedCostsPerMonth);
+  const clean = (n: number) => Number(n.toPrecision(12));
+  const contributionMargin = clean(inputs.avgBookingValue - inputs.variableCostPerBooking);
   const breakEvenBookingsPerMonth =
-    fixed <= 0 ? 0 : margin > 0 ? fixed / margin : Infinity;
-  return { contributionMargin: margin / 10_000, breakEvenBookingsPerMonth };
+    inputs.fixedCostsPerMonth <= 0 ? 0 : contributionMargin > 0 ? clean(inputs.fixedCostsPerMonth / contributionMargin) : Infinity;
+  return { contributionMargin, breakEvenBookingsPerMonth };
 }

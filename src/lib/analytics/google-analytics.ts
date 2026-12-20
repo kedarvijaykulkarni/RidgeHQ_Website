@@ -30,7 +30,7 @@ export function safeUrl(url: string): string {
     const u = new URL(url);
     for (const key of [...u.searchParams.keys()]) {
       // A key can be repeated. Plain campaign names only: no @, + or leftover % encoding.
-      if (!CAMPAIGN.test(key) || u.searchParams.getAll(key).some((v) => !/^[\w .~|-]*$/.test(v))) u.searchParams.delete(key);
+      if (!CAMPAIGN.test(key) || u.searchParams.getAll(key).some((v) => !/^[\p{L}\p{M}\p{N}_ .~|-]*$/u.test(v))) u.searchParams.delete(key);
     }
     return u.origin + u.pathname + u.search;
   } catch {
