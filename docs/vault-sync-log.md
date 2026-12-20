@@ -377,3 +377,11 @@ QR-linked signing gets one roadmap section per post, linking to the canonical wa
 **Owner approval (2026-12-19):** publish `/referral`. No terms were supplied and the vault has none (`goals.md` plans a referral engine after pilot proof), so the page says the program isn't open, promises no reward and collects interest through the existing lead form. Leads arrive with a prefilled message that mentions the referral program.
 
 **Open for the owner:** reward type and amount, who is eligible, when it pays, and a launch date.
+
+## 2026-12-20: Phone line on the website
+
+**Owner request (2026-12-20):** show +1 (786) 463-0863 across the site. Source of the number: `src/lib/config/site.ts`.
+
+**What the copy may say** (vault `voice-pilot/agents/inbound.md`, `OWNER-ACTIONS.md`): an AI assistant answers and says so, it answers product questions, and it agrees a time for a demo or a callback that a person confirms. Transfer to a person is off, so the site does not promise it. No opening hours are claimed.
+
+**Open for the owner:** action 7 (ten inbound test calls) has no logged result, and the vault places the website link after it. The privacy policy does not mention phone calls.

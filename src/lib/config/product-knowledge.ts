@@ -17,7 +17,7 @@ import { integrations } from "./integrations";
 import { marketingConfig } from "./marketing";
 import { generalFaqs } from "./faq";
 import { PLAN_CURRENCY, planPriceSummary, plans } from "./plans";
-import { siteUrl } from "./site";
+import { phone, siteUrl } from "./site";
 
 export const productKnowledge = {
   lastUpdated: "2026-12-20",
@@ -88,6 +88,7 @@ export const productKnowledge = {
     headquarters: "Thane, Mumbai, India",
     founderLinkedIn: "https://www.linkedin.com/in/kedarvijaykulkarni/",
     pressKitUrl: `${siteUrl}/press`,
+    phone: `${phone.display} (answered by an AI assistant that can arrange a demo or a callback)`,
   },
 
   security: {

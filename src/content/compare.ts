@@ -22,6 +22,7 @@ interface Extra {
 
 const EXTRA: Record<string, Extra> = {
   "commission-based-booking-platforms": {
+    photo: { src: "COMPARE-COMMISSION-P1.webp", alt: "A kayak centre owner takes a card payment from a couple at the beach counter." },
     accent: "a share of every booking?",
     chips: ["Direct bookings", "Marketplaces", "Pricing models"],
     priceTitle: "Work out what the percentage costs you.",
@@ -35,6 +36,7 @@ const EXTRA: Record<string, Extra> = {
     ],
   },
   "spreadsheets-and-manual-tools": {
+    photo: { src: "COMPARE-SPREADSHEETS-P1.webp", alt: "Staff at a sailing club wipe the old schedule off the whiteboard." },
     accent: "or one plan for the day?",
     chips: ["Double entry", "Conflicts", "Reports"],
     priceTitle: "Put a number on the re-typing.",
@@ -48,6 +50,7 @@ const EXTRA: Record<string, Extra> = {
     ],
   },
   "dive-shop-360": {
+    photo: { src: "COMPARE-DS360-P2.webp", alt: "A dive shop owner and a colleague move the customer ledger onto a laptop." },
     accent: "the shop counter or the dive day?",
     chips: ["Dive", "Retail POS", "Courses"],
     priceTitle: "Put in what you pay today.",
@@ -58,6 +61,7 @@ const EXTRA: Record<string, Extra> = {
     card: { label: "Dive centers", body: "For dive shops weighing a retail-first system against one built around the dive day." },
   },
   sailia: {
+    photo: { src: "COMPARE-SAILIA-P2.webp", alt: "A chief instructor enters the dinghy inspection log on a laptop in the club office." },
     accent: "a flat plan or a share of bookings?",
     chips: ["Sailing", "Fleet", "Courses"],
     priceTitle: "Price it on your own season.",
@@ -196,6 +200,7 @@ export const compareHub: PageContent = {
     },
     {
       id: "named",
+      photo: { src: "COMPARE-P1.webp", alt: "A whiteboard, a booking book and a phone on one side of the desk, a single laptop on the other." },
       title: "Comparing a specific tool?",
       body: "These pages use only what each company publishes, with the sources and the date we read them.",
       cards: comparisons.flatMap((c) => {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { CallLine } from "@/components/site/CallLinks";
 
 export const metadata = {
   title: "Thank You",
@@ -22,7 +23,8 @@ export default function ThankYouPage() {
           <p className="mt-4 text-lg text-ink-2">
             Thank you for reaching out to RidgeHQ. A member of our founding team will review your details and get back to you shortly.
           </p>
-          <div className="pt-8">
+          <CallLine className="mt-4" />
+          <div className="pt-6">
             <Link href="/" className="btn-ghost tap">
               Return to Homepage
             </Link>

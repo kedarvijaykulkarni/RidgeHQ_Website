@@ -446,6 +446,7 @@ export const toolsHub: PageContent = {
   sections: [
     {
       id: "leaks",
+      photo: { src: "TOOLS-P1.webp", alt: "A surf school owner works through the day's slips with a calculator after the last lesson." },
       tone: "soft",
       title: "Where does the money go?",
       body: "Start here if the season was busy and the account doesn't show it.",

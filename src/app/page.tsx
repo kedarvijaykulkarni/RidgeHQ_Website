@@ -1,3 +1,4 @@
+import { CallLine } from "@/components/site/CallLinks";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -87,6 +88,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="mt-3 text-sm text-ink-3">A live demo, set up with your own activities and gear.</p>
+            <CallLine className="mt-1" />
             <KeyFacts className="mt-6 hidden sm:flex" />
           </div>
           <div className="lg:col-span-7">

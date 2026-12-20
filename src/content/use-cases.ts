@@ -94,6 +94,7 @@ export const useCasePages: PageContent[] = [
     sections: [
       {
         id: "problem",
+        photo: { src: "USE-INSTRUCTOR-P1.webp", alt: "One ski instructor stands between two groups that both expect her." },
         tone: "soft",
         title: "Why the rota breaks on busy mornings.",
         body: "A lesson needs the right person, not just a free one. While that match lives in someone's head, it fails when that person is busiest.",
@@ -166,6 +167,7 @@ export const useCasePages: PageContent[] = [
     sections: [
       {
         id: "problem",
+        photo: { src: "USE-EQUIPMENT-P1.webp", alt: "A tour guide finds two empty places on the kayak rack while guests wait with paddles." },
         tone: "soft",
         title: "Why gear gets promised twice.",
         body: "Booking tools count reservations. A rack holds objects, and only a list of objects knows that the last medium went out an hour ago.",

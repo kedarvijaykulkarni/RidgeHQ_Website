@@ -75,6 +75,7 @@ export const partners: PageContent = {
     },
     {
       id: "attach",
+      photo: { src: "PLATFORM-PARTNERS-P1.webp", alt: "A travel-desk agent phones in a booking from the pier." },
       step: "03 — On the booking",
       title: "One optional field on the booking form.",
       body: "When the travel desk phones in a guest, staff pick the partner while booking. The order carries the partner from then on, so commission and settlement follow without a spreadsheet.",
@@ -95,6 +96,7 @@ export const partners: PageContent = {
     },
     {
       id: "partners-are-one-channel",
+      photo: { src: "PLATFORM-PARTNERS-P2.webp", alt: "A resort receptionist hands a printed booking slip across the counter." },
       title: "Partners are one channel among several",
       body: "Your website widget, the front desk and partner bookings all sell from the same availability.",
       links: [

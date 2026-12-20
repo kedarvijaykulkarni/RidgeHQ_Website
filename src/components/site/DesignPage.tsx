@@ -1,3 +1,4 @@
+import { CallCard } from "@/components/site/CallLinks";
 import { BarChart3, Bot, CalendarDays, CreditCard, Globe, Handshake, Package, Plug, Ship, Users, Wrench, Zap, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -357,6 +358,7 @@ export function DesignPage({
                   <RichText text={c.hero.note} />
                 </p>
               ) : null}
+              {form ? <CallCard /> : null}
               {form && c.hero.photo ? <Photo src={c.hero.photo.src} alt={c.hero.photo.alt} priority className="mt-8 aspect-[4/3]" /> : null}
               {c.hero.chips ? (
                 <ul className={`mt-6 flex flex-wrap gap-2 text-xs font-medium text-ink-2 ${c.hero.center ? "justify-center" : ""}`} aria-label="Key facts">

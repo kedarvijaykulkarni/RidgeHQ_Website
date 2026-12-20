@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/marketing/Header";
 import { Footer } from "@/components/marketing/Footer";
+import { FloatingCall } from "@/components/site/CallLinks";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { defaultSeo } from "@/lib/config/seo";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -13,7 +14,7 @@ import { CTAEventTracker } from "@/components/analytics/CTAEventTracker";
 import { ClickTracker } from "@/components/analytics/ClickTracker";
 import { AIReferralTracker } from "@/components/analytics/AIReferralTracker";
 
-import { siteUrl } from "@/lib/config/site";
+import { phone, siteUrl } from "@/lib/config/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -39,6 +40,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <FloatingCall />
         <StructuredData
           data={{
             "@context": "https://schema.org",
@@ -66,6 +68,7 @@ export default function RootLayout({
                   {
                     "@type": "ContactPoint",
                     "contactType": "sales",
+                    "telephone": phone.e164,
                     "url": `${siteUrl}/book-demo`,
                     "availableLanguage": "English"
                   },
@@ -95,7 +98,7 @@ export default function RootLayout({
                 "jobTitle": "Founder",
                 "worksFor": { "@id": `${siteUrl}/#organization` },
                 "url": "https://www.linkedin.com/in/kedarvijaykulkarni/",
-                "sameAs": ["https://www.linkedin.com/in/kedarvijaykulkarni/"]
+                "sameAs": ["https://www.linkedin.com/in/kedarvijaykulkarni/", "https://github.com/kedarvijaykulkarni"]
               },
               {
                 "@type": "WebSite",

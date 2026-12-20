@@ -148,7 +148,7 @@ export function CustomLeadForm({
   );
 
   return (
-    <div id="lead-form" className="card mx-auto w-full max-w-2xl overflow-hidden shadow-[0_30px_60px_-30px_rgb(11_13_18_/_0.35)]">
+    <div id="lead-form" className="card scroll-mt-24 mx-auto w-full max-w-2xl overflow-hidden shadow-[0_30px_60px_-30px_rgb(11_13_18_/_0.35)]">
       <div className="border-b border-line px-5 py-4 md:px-6">
         <h2 className="text-lg font-bold text-ink">{title}</h2>
         <p className="mt-1 text-sm text-ink-2">{description}</p>
