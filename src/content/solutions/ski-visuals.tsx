@@ -229,7 +229,7 @@ export const skiVisuals: Record<string, Visuals> = {
     hero: (
       <ListBoard
         id="hero-roster"
-        title="Roster · Kids Group · Level 2"
+        title="Léa's phone · Kids Group · Level 2"
         meta="09:30 · Médran · Léa D. · 8/8, 3 shown"
         columns={["Pupil", "Age", "Level"]}
         rows={[

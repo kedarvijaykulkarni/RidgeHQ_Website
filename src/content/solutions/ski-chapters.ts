@@ -70,6 +70,7 @@ export const playbook: PageContent = {
     lead: "This ski school playbook covers the hardest parts of the winter: selling on every channel without double-selling a place, running the 08:45 rush from one board, keeping the revenue a no-show takes, and making sure an AI assistant gives the right answer about your school.",
     chips: ["One Saturday in Verbier", "0% commission on direct bookings", "Try every example"],
     secondary: { label: "Start chapter 1", href: `${BASE}/multi-channel-sales` },
+    photoFirst: true,
     photo: { src: "SKI-PLAYBOOK-P1.webp", alt: "Ski instructors with level signs gather families at the morning meeting point." },
   },
   sections: [
@@ -199,6 +200,7 @@ export const multiChannelSales: PageContent = {
     lead: "Ski school booking happens everywhere at once. Families book at 22:00 from the chalet. Walk-ins queue at 08:45. Hotel concierges call in groups. When all of them sell the same sessions, the desk never sells a place the website already sold, and nobody re-keys a booking.",
     chips: ["CHF 0 platform commission on direct bookings", "Payment provider fees apply on any platform"],
     secondary: { label: "Next: chapter 2", href: `${BASE}/morning-assignment` },
+    photoFirst: true,
     photo: { src: "SKI-MULTICHANNEL-P1.webp", alt: "Parents book ski lessons on a laptop in their chalet the evening before." },
   },
   sections: [
@@ -339,6 +341,7 @@ export const morningAssignment: PageContent = {
     lead: "Ski instructor scheduling is decided between 07:30 and 09:30. The desk sells the last places, families ask for a language, and every group needs an instructor at the meeting point. RidgeHQ puts levels, languages and assignments on one board. Your director makes the calls.",
     chips: ["Overlapping assignments refused", "Levels on the roster", "Languages on profiles"],
     secondary: { label: "Next: chapter 3", href: `${BASE}/no-shows` },
+    photoFirst: true,
     photo: { src: "SKI-MORNING-P1.webp", alt: "An instructor checks her roster on her phone as her group of children lines up at the meeting point." },
   },
   sections: [
@@ -465,6 +468,7 @@ export const noShows: PageContent = {
     lead: "Ski school no-shows cost more than the lesson: the instructor is paid, the group runs, and the place stays empty. This chapter shows what that costs, and the three habits that keep places filled: paid up front, reminded the day before, resold when someone drops out.",
     chips: ["Paid up front", "Reminded the day before", "Resold when plans change"],
     secondary: { label: "Run your numbers", href: "#numbers" },
+    photoFirst: true,
     photo: { src: "SKI-NOSHOWS-P1.webp", alt: "An instructor with a Level 2 sign lines up a kids group at the meeting point, one place empty." },
   },
   sections: [
@@ -588,6 +592,7 @@ export const aiReady: PageContent = {
     lead: "AI for ski schools works from two sides. When a parent asks an assistant which school in the resort teaches six-year-olds in English, the answer is built from what's public about you. And once AI works inside your own system, it should never move a lesson without you. Check both in ten minutes.",
     chips: ["Medium- and high-risk changes wait for you", "Every AI action logged"],
     secondary: { label: "Start the self-check", href: "#self-check" },
+    photoFirst: true,
     photo: { src: "SKI-AIREADY-P1.webp", alt: "A father asks his phone about ski lessons on the resort's main street at dusk." },
   },
   sections: [

@@ -34,14 +34,15 @@ function withReading(page: PageContent, slug: string): PageContent {
     { label: "Compare", links: comparisonsForVertical(slug).map((c) => ({ label: c.title, href: `/compare/${c.slug}` })) },
     { label: "Guides", links: postsForIndustry(slug).slice(0, 6).map((p) => ({ label: p.title, href: `/blog/${p.slug}` })) },
   ];
-  const linked = new Set(page.related?.groups.flatMap((g) => g.links.map((l) => l.href)));
-  return {
-    ...page,
-    related: {
-      title: page.related?.title ?? "Keep exploring",
-      groups: [...(page.related?.groups ?? []), ...groups.map((g) => ({ ...g, links: g.links.filter((l) => !linked.has(l.href)) })).filter((g) => g.links.length)],
-    },
-  };
+  const merged = (page.related?.groups ?? []).map((g) => ({ ...g, links: [...g.links] }));
+  const linked = new Set(merged.flatMap((g) => g.links.map((l) => l.href)));
+  for (const g of groups) {
+    const links = g.links.filter((l) => !linked.has(l.href));
+    const same = merged.find((m) => m.label === g.label);
+    if (same) same.links.push(...links);
+    else if (links.length) merged.push({ ...g, links });
+  }
+  return { ...page, related: { title: page.related?.title ?? "Keep exploring", groups: merged } };
 }
 
 export default async function SolutionPage({ params }: Params) {

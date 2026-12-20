@@ -127,7 +127,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         actions={[
           {
-            label: "Simulate: Kenji signs the medical form",
+            label: "Kenji signs the medical form",
             patch: { kenji: ["Kenji W.", "Open Water", "BCD L · Suit L", ok("Signed")] },
             result: "Kenji signed. The manifest lists every diver with level and kit size.",
           },
@@ -239,7 +239,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         actions={[
           {
-            label: "Simulate check-out · €90",
+            label: "Check-out · €90",
             patch: {
               board: ["Board 160 L #WB-04", "€45", info("On hire until 13:00")],
               rig: ["Rig 5.3 m #S-53C", "€35", info("On hire until 13:00")],
@@ -248,7 +248,7 @@ export const solutionVisuals: Record<string, Visuals> = {
             result: "Checked out. The three units have left availability until 13:00.",
           },
           {
-            label: "Simulate return · footstrap torn",
+            label: "Return · footstrap torn",
             patch: {
               board: ["Board 160 L #WB-04", "Back 21 Dec", warn("In maintenance")],
               rig: ["Rig 5.3 m #S-53C", "€35", ok("Available")],
@@ -285,7 +285,7 @@ export const solutionVisuals: Record<string, Visuals> = {
           filterLabel="Vessels"
           actions={[
             {
-              label: "Simulate: log Needles Light's inspection",
+              label: "Log Needles Light's inspection",
               patch: { light: ["Needles Light · yacht 34 ft", "19 Dec 2027", ok("Valid"), ok("Valid")] },
               result: "Inspection logged. The overdue flag is gone.",
             },
@@ -366,7 +366,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         filters={["Signed", "To sign"]}
         filterLabel="Waiver"
-        actions={[{ label: "Simulate: Lina's parent signs", patch: { lina: ["Lina S.", "6", "Level 2", ok("Signed")] }, result: "All six waivers are signed." }]}
+        actions={[{ label: "Lina's parent signs", patch: { lina: ["Lina S.", "6", "Level 2", ok("Signed")] }, result: "All six waivers are signed." }]}
       />
     ),
     s3: (
@@ -383,7 +383,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         actions={[
           {
-            label: "Simulate: mark today's attendance",
+            label: "Mark today's attendance",
             patch: {
               emma: ["Emma R.", ok("Present"), "—", "—"],
               lina: ["Lina S.", ok("Present"), "—", "—"],
@@ -447,7 +447,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         filterLabel="Origin"
         actions={[
           {
-            label: "Simulate: an agent books six seats",
+            label: "An agent books six seats",
             add: [row("1048", [{ text: "RQ-1048", mono: true }, "Demo Beas Camps", { text: "Agent", tone: "ai" }, "6", "₹9,000"], "Agent")],
             result: "RQ-1048 is on the trip, with ₹900 commission recorded for the agent.",
           },
@@ -495,7 +495,7 @@ export const solutionVisuals: Record<string, Visuals> = {
           row("kabir", ["Kabir M.", "18 Dec 21:30", ok("Signed")]),
           row("ishaan", ["Ishaan M.", "—", warn("To sign")]),
         ]}
-        actions={[{ label: "Simulate: Ishaan signs at the desk", patch: { ishaan: ["Ishaan M.", "19 Dec 08:41", ok("Signed")] }, result: "4 of 4 waivers signed. The roster is ready to print." }]}
+        actions={[{ label: "Ishaan signs at the desk", patch: { ishaan: ["Ishaan M.", "19 Dec 08:41", ok("Signed")] }, result: "4 of 4 waivers signed. The roster is ready to print." }]}
       />
     ),
     ai: copilot(outdoorWhitewaterDemo),
@@ -520,12 +520,12 @@ export const solutionVisuals: Record<string, Visuals> = {
         filterLabel="Type"
         actions={[
           {
-            label: "Simulate: hire #DK-07 · €45",
+            label: "Hire #DK-07 · €45",
             patch: { dk07: ["Double kayak #DK-07", "2", info("Booked 10:00–13:00")] },
             result: "#DK-07 is booked 10:00–13:00. Tours and the desk both see it as taken.",
           },
           {
-            label: "Simulate: log damage on return",
+            label: "Log damage on return",
             patch: { dk07: ["Double kayak #DK-07", "2", warn("Seat strap · back 21 Dec")] },
             result: "A maintenance record keeps #DK-07 out of availability until it's returned.",
           },
@@ -609,7 +609,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         filters={["e-MTB", "Gravel", "Road"]}
         filterLabel="Type"
         actions={[
-          { label: "Simulate: hire #E-M-04 · €55", patch: { em04: ["e-MTB #E-M-04", "M", "€55", info("Booked 09:30–17:30")] }, result: "#E-M-04 is booked for the day. The rider gets that bike, not “a medium”." },
+          { label: "Hire #E-M-04 · €55", patch: { em04: ["e-MTB #E-M-04", "M", "€55", info("Booked 09:30–17:30")] }, result: "#E-M-04 is booked for the day. The rider gets that bike, not “a medium”." },
         ]}
         footer="Deposits are taken with the booking payment. Card pre-authorisation holds aren't supported today."
       />
@@ -696,7 +696,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         actions={[
           {
-            label: "Simulate: Marko fills in the form",
+            label: "Marko fills in the form",
             patch: {
               level: ["Licence level", "Category C", ok("Meets category B")],
               number: ["Licence number", "Stored", ok("On the booking")],
@@ -704,7 +704,7 @@ export const solutionVisuals: Record<string, Visuals> = {
             },
             result: "Level and licence number are stored with the booking.",
           },
-          { label: "Simulate: pay the €66 deposit", patch: { deposit: ["Deposit (30%)", "€66.00", ok("Paid")] }, result: "Confirmed. €154.00 is due at the pontoon." },
+          { label: "Pay the €66 deposit", patch: { deposit: ["Deposit (30%)", "€66.00", ok("Paid")] }, result: "Confirmed. €154.00 is due at the pontoon." },
         ]}
         footer="RidgeHQ collects the details. Your team checks the licence itself at handover."
       />
@@ -722,7 +722,7 @@ export const solutionVisuals: Record<string, Visuals> = {
         ]}
         filters={["Needs attention", "Clear"]}
         filterLabel="Vessels"
-        actions={[{ label: "Simulate: log Adria 1's inspection", patch: { a1: ["RIB 5.8 m “Adria 1”", "8", "19 Dec 2027", ok("30 Jun 2027")] }, result: "Inspection logged. Next one due 19 Dec 2027." }]}
+        actions={[{ label: "Log Adria 1's inspection", patch: { a1: ["RIB 5.8 m “Adria 1”", "8", "19 Dec 2027", ok("30 Jun 2027")] }, result: "Inspection logged. Next one due 19 Dec 2027." }]}
       />
     ),
     s3: (

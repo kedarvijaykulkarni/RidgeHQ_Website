@@ -78,6 +78,8 @@ export interface PageContent {
     chips?: string[];
     secondary?: LinkItem;
     photo?: PhotoItem;
+    /** Full photo with the widget overlapping its lower edge, instead of behind the widget. */
+    photoFirst?: boolean;
   };
   facts?: [label: string, value: string][];
   sections: ContentSection[];

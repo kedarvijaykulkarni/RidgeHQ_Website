@@ -199,7 +199,7 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
                 <h3 className="mt-2 font-semibold">{p.title}</h3>
                 <p className="mt-2 flex-1 text-[14px] leading-6 text-ink-2">{p.body}</p>
                 {p.badge ? (
-                  <p className="mt-4" data-theme="light">
+                  <p className="mt-4 w-fit rounded-full bg-white" data-theme="light">
                     <span className="sr-only">In the app: </span>
                     <AppBadge tone={i === s.steps!.length - 1 ? "success" : "info"}>{p.badge}</AppBadge>
                   </p>
@@ -215,7 +215,7 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
   // Cards, dark Copilot bands and text-only sections run full width; the rest is text beside a visual.
   if (s.cards || dark || (!visual && !s.photo)) {
     return (
-      <section id={s.id} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
+      <section id={s.id} data-theme={dark ? "dark" : undefined} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
         {glow}
         <div className="container-rh relative">
           <div className="max-w-[720px]">{text}</div>
@@ -269,7 +269,12 @@ export function DesignPage({
   children?: ReactNode;
 }) {
   const hero =
-    visuals.hero && c.hero.photo ? (
+    visuals.hero && c.hero.photo && c.hero.photoFirst ? (
+      <div>
+        <Photo {...c.hero.photo} priority />
+        <div className="relative -mt-10 px-3 sm:-mt-20 sm:px-10">{visuals.hero}</div>
+      </div>
+    ) : visuals.hero && c.hero.photo ? (
       // The photo shows behind the widget, as on the design.
       <div className="relative lg:pt-10">
         <Photo {...c.hero.photo} priority className="aspect-[16/7] lg:absolute lg:top-0 lg:-right-8 lg:aspect-auto lg:h-[70%] lg:w-3/5" />
