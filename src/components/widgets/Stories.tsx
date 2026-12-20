@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { announce, prefersReducedMotion } from "@/components/kit/rh";
 import { AppBadge, AppWindow } from "./app";
+import { useStory } from "./live";
 import { ActivityLog, CopilotPanel, type CopilotAction, type LogEntry } from "./Copilot";
 
 type Entry = Omit<LogEntry, "onUndo"> & { undo?: string };
@@ -12,7 +13,10 @@ export interface StoryAction extends CopilotAction {
   log: string;
 }
 
-/** Copilot panel with its log. Medium-risk actions can be undone; high-risk ones can't. */
+/** The demo tools the app can reverse. Blocking gear, editing a customer or opening a register has no undo. */
+const UNDOABLE = new Set(["reschedule_session"]);
+
+/** Copilot panel with its log. Only reversible actions offer Undo. */
 export function CopilotStory({
   id,
   question,
@@ -38,6 +42,7 @@ export function CopilotStory({
   children?: React.ReactNode;
 }) {
   const [entries, setEntries] = useState<Entry[]>(() => log.map((l, i) => ({ id: `s${i}`, ...l })));
+  const story = useStory();
   const shown: LogEntry[] = entries.map(({ undo, ...e }) => ({
     ...e,
     onUndo: undo
@@ -46,6 +51,7 @@ export function CopilotStory({
             { id: `${e.id}-undo`, time, who: "Staff", text: `Undo · ${undo} reversed` },
             ...l.map((x) => (x.id === e.id ? { ...x, undo: undefined } : x)),
           ]);
+          story?.set(e.id, false);
           announce(`Undone. ${undo} reversed.`);
         }
       : undefined,
@@ -61,7 +67,8 @@ export function CopilotStory({
         actions={actions}
         onConfirm={(actionId) => {
           const a = actions.find((x) => x.id === actionId)!;
-          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: a.risk === "medium" ? a.tool : undefined }, ...l]);
+          story?.set(a.id, true);
+          setEntries((l) => [{ id: a.id, time, who: "AI", text: a.log, undo: UNDOABLE.has(a.tool) ? a.tool : undefined }, ...l]);
         }}
       />
       <div className={`flex flex-col gap-6 ${stacked ? "" : "lg:col-span-5"}`}>
@@ -86,7 +93,8 @@ export function ConditionsBoard({
   id,
   place,
   stats,
-  layer,
+  layer: first,
+  layers = [first],
   session,
   bookingStop = false,
   message,
@@ -95,6 +103,8 @@ export function ConditionsBoard({
   place: string;
   stats: [label: string, value: string][];
   layer: ConditionLayer;
+  /** More forecasts to switch between; the first is shown first. */
+  layers?: ConditionLayer[];
   /** Session checked against the limit: its hour must be one of the points. */
   session: { title: string; hour: string };
   bookingStop?: boolean;
@@ -103,6 +113,9 @@ export function ConditionsBoard({
 }) {
   const [stopped, setStopped] = useState(false);
   const [sent, setSent] = useState(false);
+  const [picked, setPicked] = useState(0);
+  const layer = layers[picked];
+  const limited = layer.max !== undefined || layer.min !== undefined;
   const outside = (v: number) => (layer.max !== undefined && v > layer.max) || (layer.min !== undefined && v < layer.min);
   const value = layer.points.find(([h]) => h === session.hour)![1];
   const top = Math.max(...layer.points.map((p) => p[1]), layer.max ?? 0) * 1.1;
@@ -118,8 +131,29 @@ export function ConditionsBoard({
             </div>
           ))}
         </dl>
+        {layers.length > 1 ? (
+          <div className="mt-3 flex gap-1 rounded-lg bg-app-bg p-1" role="group" aria-label="Forecast">
+            {layers.map((l, i) => (
+              <button
+                key={l.label}
+                type="button"
+                aria-pressed={i === picked}
+                onClick={() => setPicked(i)}
+                className="min-h-11 flex-1 rounded-md text-[13px] text-app-muted aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-app-text aria-pressed:shadow-sm"
+              >
+                {l.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <p className="mt-4 text-[12px] font-semibold text-app-muted">
+          {limited ? (
+            <>
           {layer.label} against your limit ({[layer.min && `min ${layer.min}`, layer.max && `max ${layer.max}`].filter(Boolean).join(", ")} {layer.unit})
+            </>
+          ) : (
+            `${layer.label}, ${layer.unit}`
+          )}
         </p>
         <div className="relative mt-2">
           {layer.max !== undefined ? (
@@ -146,7 +180,7 @@ export function ConditionsBoard({
             ))}
           </ul>
         </div>
-        {outside(value) ? (
+        {!limited ? null : outside(value) ? (
           <p className="mt-3 rounded-lg border border-st-warning/40 bg-st-warning/5 px-3 py-2.5 text-[13px]">
             <AppBadge tone="warning" className="mr-1.5">
               Outside limits

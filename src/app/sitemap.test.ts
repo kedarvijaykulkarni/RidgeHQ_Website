@@ -3,6 +3,7 @@ import path from "path";
 import sitemap from "./sitemap";
 import nextConfig from "../../next.config";
 import { BLOG_REDIRECTS } from "@/lib/config/blog-redirects";
+import { skiChapters } from "@/content/solutions/ski-chapters";
 import { verticals } from "@/lib/config/verticals";
 import { products } from "@/lib/config/products";
 import { platformPages } from "@/content/platform";
@@ -133,6 +134,7 @@ describe("sitemap", () => {
     // Each [slug] route renders exactly its config's entries (generateStaticParams).
     const dynamicRoutes = [
       ...verticals.map((v) => `/solutions/${v.slug}`),
+      ...skiChapters.map((p) => p.path),
       ...products.map((p) => `/products/${p.slug}`),
       ...platformPages.map((p) => p.path),
       ...visibleBlogPosts.map((p) => `/blog/${p.slug}`),

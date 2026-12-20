@@ -5,7 +5,7 @@ import { footerNav, mainNav } from './navigation';
 const app = path.join(__dirname, '../../app');
 const exists = (href: string) => {
   const dir = path.join(app, href);
-  return fs.existsSync(path.join(dir, 'page.tsx')) || fs.existsSync(path.join(dir, '..', '[slug]', 'page.tsx'));
+  return fs.existsSync(path.join(dir, 'page.tsx')) || ['[slug]', '[chapter]'].some((d) => fs.existsSync(path.join(dir, '..', d, 'page.tsx')));
 };
 
 describe('site navigation', () => {

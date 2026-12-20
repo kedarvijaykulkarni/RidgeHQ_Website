@@ -1,7 +1,8 @@
 import fs from "fs";
 import type { Metadata } from "next";
 import path from "path";
-import { verticals } from "@/lib/config/verticals";
+import { solutionPages, solutionSlug } from "@/content/solutions";
+import { CHAPTERS } from "@/content/solutions/ski-chapters";
 import { comparisons } from "@/lib/config/comparisons";
 import { tools } from "@/lib/config/tools";
 import { products } from "@/lib/config/products";
@@ -19,11 +20,14 @@ interface PageMeta {
   keyword: string;
 }
 
+/** The page's own title, without the " | RidgeHQ" suffix. */
+const plainTitle = (t: Metadata["title"]) => String((t as { absolute?: string })?.absolute ?? t).replace(/ \| RidgeHQ$/, "");
+
 async function collect(): Promise<PageMeta[]> {
   const pages: PageMeta[] = [];
-  for (const v of verticals) {
-    const m: Metadata = await solutionMetadata({ params: Promise.resolve({ slug: v.slug }) });
-    pages.push({ path: `/solutions/${v.slug}`, title: String(m.title), description: String(m.description), keyword: v.searchKeyword });
+  for (const p of solutionPages) {
+    const m: Metadata = await solutionMetadata({ params: Promise.resolve({ slug: solutionSlug(p) }) });
+    pages.push({ path: p.path, title: plainTitle(m.title), description: String(m.description), keyword: p.hero.eyebrow });
   }
   for (const c of comparisons) {
     const m: Metadata = await compareMetadata({ params: Promise.resolve({ slug: c.slug }) });
@@ -63,8 +67,9 @@ describe("search metadata", () => {
   it("puts the target keyword in the title and description", () => {
     const missing = pages
       .filter((p) => {
-        const k = p.keyword.toLowerCase();
-        return !p.title.toLowerCase().includes(k) || !p.description.toLowerCase().includes(k);
+        // Every word counts, in any order: "Online booking system for kitesurf schools" covers the term too.
+        const words = p.keyword.toLowerCase().split(" ");
+        return [p.title, p.description].some((text) => words.some((w) => !text.toLowerCase().includes(w)));
       })
       .map((p) => `${p.path} [${p.keyword}]`);
     expect(missing).toEqual([]);
@@ -87,9 +92,6 @@ describe("site-wide search metadata", () => {
     "platform", "products", "ai-copilot", "ai", "docs", "tools", "use-cases",
     "compare", "integrations", "pricing", "solutions", "blog", "contact",
     "book-demo", "design-partners", "referral", "about", "press", "security", "privacy", "terms",
-    "solutions/ski-schools/playbook", "solutions/ski-schools/multi-channel-sales",
-    "solutions/ski-schools/morning-assignment", "solutions/ski-schools/no-shows",
-    "solutions/ski-schools/ai-ready",
   ];
 
   async function collectAll(): Promise<{ path: string; title: string; description: string }[]> {
@@ -109,6 +111,11 @@ describe("site-wide search metadata", () => {
         const m: Metadata = await generateMetadata({ params: Promise.resolve({ slug: item.slug }) });
         out.push({ path: `/${dir}/${item.slug}`, title: fullTitle(m.title), description: String(m.description) });
       }
+    }
+    const { generateMetadata: chapterMetadata } = await import("./solutions/ski-schools/[chapter]/page");
+    for (const { slug } of CHAPTERS) {
+      const m: Metadata = await chapterMetadata({ params: Promise.resolve({ chapter: slug }) });
+      out.push({ path: `/solutions/ski-schools/${slug}`, title: fullTitle(m.title), description: String(m.description) });
     }
     return out;
   }

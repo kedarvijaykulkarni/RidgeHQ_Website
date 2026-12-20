@@ -72,7 +72,7 @@ export const automation: PageContent = {
       step: "AI with brakes",
       title: "The Copilot proposes. The risk level decides how hard it asks.",
       accent: "The risk level decides how hard it asks.",
-      body: "Reads and suggestions run straight away. Medium-risk changes wait for a confirm and can be undone for an hour. Money-moving actions get a red confirm, because they can't be undone.",
+      body: "Reads and suggestions run straight away. Medium-risk changes wait for a confirm, and the reversible ones, like moving a session, can be undone for an hour. Money-moving actions get a red confirm, because they can't be undone.",
       links: [
         {
           label: "MCP guide",
