@@ -155,10 +155,67 @@ function SectionBlock({ s, visual, flip }: { s: ContentSection; visual?: ReactNo
     />
   ) : null;
 
+  if (s.pairs)
+    return (
+      <section id={s.id} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
+        <div className="container-rh grid items-center gap-10 lg:grid-cols-12 [&>*]:min-w-0">
+          <div className="lg:col-span-5">
+            {text}
+            {s.photo ? <Photo {...s.photo} className="mt-8 aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" /> : null}
+          </div>
+          <ol className="grid gap-4 lg:col-span-7">
+            {s.pairs.map((p) => (
+              <li key={p.before} className="card grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-ink-3 uppercase">Before</p>
+                  <p className="mt-2 text-[15px] text-ink-2">{p.before}</p>
+                </div>
+                <div className="border-t border-line pt-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+                  <p className="text-xs font-semibold tracking-wider text-ok-text uppercase">With RidgeHQ</p>
+                  <p className="mt-2 text-[15px] font-medium">{p.after}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    );
+  if (s.steps)
+    return (
+      <section id={s.id} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
+        <div className="container-rh">
+          <div className="grid items-end gap-8 lg:grid-cols-12 [&>*]:min-w-0">
+            <div className="lg:col-span-7">{text}</div>
+            {s.photo ? (
+              <div className="lg:col-span-5">
+                <Photo {...s.photo} className="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
+            ) : null}
+          </div>
+          <ol className={`mt-10 grid gap-3 sm:grid-cols-2 ${s.steps.length > 5 ? "lg:grid-cols-3" : "lg:grid-cols-5"}`}>
+            {s.steps.map((p, i) => (
+              <li key={p.title} className="card flex flex-col p-5">
+                <p className="num text-xs font-semibold text-accent">Step {i + 1}</p>
+                <h3 className="mt-2 font-semibold">{p.title}</h3>
+                <p className="mt-2 flex-1 text-[14px] leading-6 text-ink-2">{p.body}</p>
+                {p.badge ? (
+                  <p className="mt-4 w-fit rounded-full bg-white" data-theme="light">
+                    <span className="sr-only">In the app: </span>
+                    <AppBadge tone={i === s.steps!.length - 1 ? "success" : "info"}>{p.badge}</AppBadge>
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-xs text-ink-3">Labels show how each step appears in the app, with demo data.</p>
+        </div>
+      </section>
+    );
+
   // Cards, dark Copilot bands and text-only sections run full width; the rest is text beside a visual.
   if (s.cards || dark || (!visual && !s.photo)) {
     return (
-      <section id={s.id} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
+      <section id={s.id} data-theme={dark ? "dark" : undefined} className={`${surface} scroll-mt-20 py-16 md:py-24`}>
         {glow}
         <div className="container-rh relative">
           <div className="max-w-[720px]">{text}</div>
@@ -211,9 +268,23 @@ export function DesignPage({
   /** Extra sections before the FAQ. */
   children?: ReactNode;
 }) {
-  const hero = visuals.hero ?? (c.hero.photo ? <Photo {...c.hero.photo} priority /> : null);
+  const hero =
+    visuals.hero && c.hero.photo && c.hero.photoFirst ? (
+      <div>
+        <Photo {...c.hero.photo} priority />
+        <div className="relative -mt-10 px-3 sm:-mt-20 sm:px-10">{visuals.hero}</div>
+      </div>
+    ) : visuals.hero && c.hero.photo ? (
+      // The photo shows behind the widget, as on the design.
+      <div className="relative lg:pt-10">
+        <Photo {...c.hero.photo} priority className="aspect-[16/7] lg:absolute lg:top-0 lg:-right-8 lg:aspect-auto lg:h-[70%] lg:w-3/5" />
+        <div className="relative -mt-8 px-2 lg:mt-0 lg:px-0">{visuals.hero}</div>
+      </div>
+    ) : (
+      (visuals.hero ?? (c.hero.photo ? <Photo {...c.hero.photo} priority /> : null))
+    );
   const dark = c.hero.tone === "dark";
-  const flips = c.sections.map((s) => !s.cards && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
+  const flips = c.sections.map((s) => !s.cards && !s.pairs && !s.steps && s.tone !== "dark" && Boolean(visuals[s.id] || s.photo));
   return (
     <>
       <StructuredData data={webPageJsonLd({ path: c.path, name: c.meta.title, description: c.meta.description, ...(list ? { type: "CollectionPage" as const, items: list } : {}) })} />
@@ -300,6 +371,34 @@ export function DesignPage({
       {children}
       <FaqSection title={c.faqTitle} faqs={c.faqs} />
       <FinalCta title={c.cta.title} body={c.cta.body} secondary={c.cta.secondary} aside={closing ?? (c.cta.outcome ? <OutcomeBox {...c.cta.outcome} /> : undefined)} />
+      {c.related ? (
+        <section className="border-t border-line py-12" aria-labelledby="related-title">
+          <div className="container-rh">
+            <h2 id="related-title" className="text-lg font-bold">
+              {c.related.title}
+            </h2>
+            <div className="mt-5 grid gap-8 md:grid-cols-3">
+              {c.related.groups.map((g, i) => (
+                <div key={g.label ?? i} className={g.label ? "" : "md:col-span-3"}>
+                  {g.label ? <h3 className="text-xs font-semibold tracking-wider text-ink-3 uppercase">{g.label}</h3> : null}
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {g.links.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-medium text-ink-2 hover:border-ink hover:text-ink"
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

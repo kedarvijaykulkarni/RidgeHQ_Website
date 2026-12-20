@@ -31,6 +31,8 @@ export interface ContentSection {
   body?: string;
   bullets?: string[];
   links?: LinkItem[];
+  pairs?: Pair[];
+  steps?: FlowStepItem[];
   photo?: PhotoItem;
   cards?: CardItem[];
   /** Small print under the section. */
@@ -50,6 +52,18 @@ export interface Outcome {
   note?: string;
 }
 
+/** "Before" and "with RidgeHQ", side by side. */
+export interface Pair {
+  before: string;
+  after: string;
+}
+/** One step of a numbered flow, with the label the app shows at that point. */
+export interface FlowStepItem {
+  title: string;
+  body: string;
+  badge?: string;
+}
+
 export interface PageContent {
   path: string;
   meta: { title: string; description: string };
@@ -64,6 +78,8 @@ export interface PageContent {
     chips?: string[];
     secondary?: LinkItem;
     photo?: PhotoItem;
+    /** Full photo with the widget overlapping its lower edge, instead of behind the widget. */
+    photoFirst?: boolean;
   };
   facts?: [label: string, value: string][];
   sections: ContentSection[];
@@ -71,6 +87,8 @@ export interface PageContent {
   faqs: FaqItem[];
   cta: { title: string; body: string; secondary?: LinkItem; outcome?: Outcome };
   /** ISO date of the last real content change; used as the sitemap lastmod. */
+  /** Links after the closing panel. */
+  related?: { title: string; groups: { label?: string; links: LinkItem[] }[] };
   updated: string;
 }
 

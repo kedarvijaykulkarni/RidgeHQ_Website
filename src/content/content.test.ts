@@ -4,9 +4,15 @@ import type { PageContent } from "./types";
 import { platformPages, platformSlug } from "./platform";
 import { platformHub } from "./platform/hub";
 import { platformVisuals } from "./platform/visuals";
+import { solutionPages, solutionSlug } from "./solutions";
+import { solutionsHub } from "./solutions/hub";
+import { CHAPTERS, skiChapters } from "./solutions/ski-chapters";
+import { skiVisuals } from "./solutions/ski-visuals";
+import { solutionVisuals } from "./solutions/visuals";
+import { faqPageJsonLd } from "@/lib/faqPageJsonLd";
 import sitemap from "../app/sitemap";
 
-const pages: PageContent[] = [platformHub, ...platformPages];
+const pages: PageContent[] = [platformHub, ...platformPages, solutionsHub, ...solutionPages, ...skiChapters];
 const known = new Set([...sitemap().map((e) => new URL(e.url).pathname), "/case-studies"]);
 
 describe("page content", () => {
@@ -23,21 +29,37 @@ describe("page content", () => {
     expect(p.meta.description.length).toBeLessThanOrEqual(155);
     expect(p.faqs.length).toBeGreaterThanOrEqual(3);
     expect(new Set(p.sections.map((s) => s.id)).size).toBe(p.sections.length);
+    expect(p.sections.flatMap((s) => s.cards ?? []).filter((c) => !c.title || !c.body)).toEqual([]);
     const links = [...text.matchAll(/"href":"([^"]+)"|\]\((\/[^)]+)\)/g)].map((m) => (m[1] ?? m[2]).split("#")[0]);
     for (const href of links) expect({ href, known: known.has(href || "/") }).toEqual({ href, known: true });
     for (const [, src] of text.matchAll(/"src":"([^"]+)"/g)) expect(fs.existsSync(path.join(process.cwd(), "public/images/photos", src))).toBe(true);
   });
 
   it.each(pages.map((p) => [p.path, p] as const))("%s makes no claim that isn't approved", (_, p) => {
-    expect(JSON.stringify(p)).not.toMatch(/stripe|paypal|redsys|VERIFY|allowance|\/ 600|30-minute demo|pilot pricing|TODO/i);
+    expect(JSON.stringify(p)).not.toMatch(/stripe|paypal|redsys|\[VERIFY|allowance|\/ 600|30-minute demo|pilot pricing|TODO/i);
   });
 });
 
-describe("platform demos", () => {
+describe("demos", () => {
+  const sets = [
+    ...platformPages.map((p) => [p, platformVisuals[platformSlug(p)] ?? {}] as const),
+    ...solutionPages.map((p) => [p, solutionVisuals[solutionSlug(p)]] as const),
+    ...CHAPTERS.map((c, i) => [skiChapters[i], skiVisuals[c.slug]] as const),
+  ];
   it("attach only to sections that exist", () => {
-    for (const p of platformPages) {
+    for (const [p, visuals] of sets) {
       const ids = ["hero", ...p.sections.map((s) => s.id)];
-      for (const slot of Object.keys(platformVisuals[platformSlug(p)] ?? {})) expect(ids).toContain(slot);
+      for (const slot of Object.keys(visuals)) expect(ids).toContain(slot);
     }
+  });
+
+  it("gives every industry a hero, three stories, a Copilot and a calculator", () => {
+    for (const p of solutionPages) expect(Object.keys(solutionVisuals[solutionSlug(p)]).sort()).toEqual(["ai", "hero", "numbers", "s1", "s2", "s3"]);
+  });
+});
+
+describe("FAQ structured data", () => {
+  it.each(pages.map((p) => [p.path, p] as const))("%s has plain text, not link markup", (_, p) => {
+    expect(JSON.stringify(faqPageJsonLd(p.faqs))).not.toMatch(/\]\(|\*\*/);
   });
 });

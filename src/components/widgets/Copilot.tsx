@@ -102,6 +102,10 @@ function ConfirmCard({ action, onConfirm }: { action: CopilotAction; onConfirm?:
   );
 }
 
+/** Low-risk tools in the demos run straight away; the other tools in a question only read. */
+const LOW = new Set(["suggest_reschedule_for_weather", "toggle_ecommerce_visibility"]);
+const toolRisk = (tool: string): Risk => (LOW.has(tool) ? "low" : "read");
+
 /** The app's Copilot panel: what it read, what it found, and the actions waiting for a yes. */
 export function CopilotPanel({
   id,
@@ -151,7 +155,7 @@ export function CopilotPanel({
                   className="flex items-center gap-1 rounded-md border border-app-border p-2 font-mono text-[11px] text-app-muted [overflow-wrap:anywhere]"
                 >
                   {t}
-                  <span className={`app-risk ${RISK_CLASS.read}`}>read</span>
+                  <span className={`app-risk ${RISK_CLASS[toolRisk(t)]}`}>{toolRisk(t)}</span>
                   <span className="ml-auto text-st-success-text">
                     <span aria-hidden="true">✓</span>
                     <span className="sr-only">completed</span>

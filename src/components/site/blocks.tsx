@@ -1,5 +1,6 @@
 // Building blocks of the new marketing design. Server components.
 import Link from "next/link";
+import { RichText } from "./RichText";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { StructuredData } from "@/components/seo/StructuredData";
@@ -136,7 +137,9 @@ export function FaqSection({ title, faqs, intro }: { title: string; faqs: FAQ[];
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-ink-2">{f.answer}</p>
+              <p className="mt-3 text-ink-2">
+                <RichText text={f.answer} />
+              </p>
             </details>
           ))}
         </div>

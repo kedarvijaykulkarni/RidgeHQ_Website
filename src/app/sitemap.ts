@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
-import { verticals } from '@/lib/config/verticals'
+import { solutionPages } from '@/content/solutions'
+import { skiChapters } from '@/content/solutions/ski-chapters'
 import { products } from '@/lib/config/products'
 import { platformPages } from '@/content/platform'
 import { visibleBlogPosts } from '@/lib/config/blog'
@@ -51,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ['/compare', '2026-12-19'],
       ['/integrations', '2026-12-15'],
       ['/pricing', '2026-12-19'],
-      ['/solutions', '2026-10-06'],
+      ['/solutions', '2026-12-20'],
       ['/blog', '2026-12-15'],
       ['/contact', '2026-12-15'],
       ['/book-demo', '2026-12-19'],
@@ -77,17 +78,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : {}),
   }))
 
-  const solutionRoutes = verticals.map((v) => ({
-    url: `${baseUrl}/solutions/${v.slug}`,
-    lastModified: v.lastUpdated,
+  const solutionRoutes = solutionPages.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }))
 
-  // Ski-school playbook chapters (Wave 4b): static pages under /solutions/ski-schools.
-  const skiPlaybookRoutes = ['playbook', 'multi-channel-sales', 'morning-assignment', 'no-shows', 'ai-ready'].map((topic) => ({
-    url: `${baseUrl}/solutions/ski-schools/${topic}`,
-    lastModified: '2026-12-19',
+  const skiPlaybookRoutes = skiChapters.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: p.updated,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))
