@@ -54,7 +54,7 @@ export function CallCard() {
       </span>
       <span className="min-w-0">
         <span className="block text-sm text-ink-2">Rather talk? Call us</span>{" "}
-        <span className="num block text-lg font-bold">{phone.display}</span>{" "}
+        <span className="block text-lg font-bold">{phone.display}</span>{" "}
         <span className="block text-sm text-ink-2">Our AI assistant answers questions and sets a time for a demo or a callback.</span>
       </span>
     </a>

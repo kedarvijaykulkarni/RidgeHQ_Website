@@ -35,7 +35,7 @@ export function FounderCard() {
             Kedar is a software engineer with more than 20 years of experience, based in Thane, Mumbai, India. That includes booking software for watersports and travel, payment systems, and AI tools in daily use.
           </p>
           <p>
-            Kedar builds and runs RidgeHQ alone, with AI coding assistants. On the call you can ask why something works the way it does, or why it isn&apos;t there yet, and get the answer from the person who decided it.
+            Kedar builds and runs RidgeHQ alone, with AI coding assistants. In the demo you can ask why something works the way it does, or why it isn&apos;t there yet, and get the answer from the person who decided it.
           </p>
           <div>
             <p className="text-sm font-semibold text-ink">Follow RidgeHQ</p>
