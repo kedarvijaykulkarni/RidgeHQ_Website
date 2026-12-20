@@ -267,7 +267,7 @@ export const skiVisuals: Record<string, Visuals> = {
           { formula: "groupPlaces", label: "Group places per morning" },
           { formula: "groupRevenue", label: "Group revenue if full", prefix: "CHF " },
         ]}
-        how="Instructors left for groups × pupils per group."
+        how="Instructors left for groups (rounded to whole people) × pupils per group."
         source="ski-morning"
       />
     ),
